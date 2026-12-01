@@ -1,4 +1,5 @@
 import { Diamond } from "#/components/misc/Diamond";
+import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { getActivityBySlug } from "#/lib/data/get-activity-by-slug";
 import { getMotifBySlug } from "#/lib/data/get-motif-by-slug";
 import type { tracksParsed } from "#/lib/load";
@@ -186,18 +187,9 @@ export const TrackRow = ({
                                 })}
                             </ul>
                         ) : (
-                            <p className="italic text-[15px] text-text/50 my-[6px]">
-                                No motifs have been heard in this track.
-                                Disagree?{" "}
-                                <a
-                                    href="https://github.com/NekoDrone/orchestrios"
-                                    className="text-accent hover:text-text"
-                                    target="_blank"
-                                >
-                                    Submit a change
-                                </a>
-                                .
-                            </p>
+                            <SubmitChangeCallout className="italic text-[15px] text-text/50 my-[6px]">
+                                This track does not feature any motifs.
+                            </SubmitChangeCallout>
                         )}
 
                         {track.links && (

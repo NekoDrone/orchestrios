@@ -1,9 +1,10 @@
 import { Diamond } from "#/components/misc/Diamond";
 import { SectionHead } from "#/components/misc/SectionHead";
+import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { getReleaseBySlug } from "#/lib/data/get-release-by-slug";
 import { unwrap } from "#/lib/result";
 import { humaniseSourceType } from "#/lib/utils/data";
-import { Route } from "#/routes/_layout/track/$trackSlug";
+import { Route } from "#/routes/_layout/rework/track/$trackSlug";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
@@ -56,19 +57,9 @@ const PlaysIn = () => {
                     );
                 })
             ) : (
-                <div>
-                    <span className="italic text-sm text-subtext-0 tracking-wide">
-                        ...nowhere! This track does not play in an activity.
-                        Disagree?{" "}
-                        <a
-                            href="https://github.com/NekoDrone/orchestrios"
-                            target="_blank"
-                            className="text-accent hover:text-text"
-                        >
-                            Submit a change
-                        </a>
-                    </span>
-                </div>
+                <SubmitChangeCallout>
+                    ...nowhere! This track does not play in an activity.
+                </SubmitChangeCallout>
             )}
         </div>
     );
@@ -77,9 +68,9 @@ const PlaysIn = () => {
 const Sources = () => {
     const track = Route.useLoaderData();
     return (
-        track.links && (
-            <div className="pb-4 flex flex-col gap-2">
-                {track.links.map((l) => {
+        <div className="pb-4 flex flex-col gap-2">
+            {track.links && track.links.length > 0 ? (
+                track.links.map((l) => {
                     return (
                         <div className="flex gap-3 items-center">
                             <Diamond filled={true} size={4} />
@@ -93,8 +84,12 @@ const Sources = () => {
                             </a>
                         </div>
                     );
-                })}
-            </div>
-        )
+                })
+            ) : (
+                <SubmitChangeCallout>
+                    No sources have been listed for this track.
+                </SubmitChangeCallout>
+            )}
+        </div>
     );
 };

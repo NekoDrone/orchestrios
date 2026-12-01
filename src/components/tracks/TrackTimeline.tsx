@@ -1,7 +1,7 @@
 import { SectionHead } from "#/components/misc/SectionHead";
 import { Tooltip } from "#/components/misc/Tooltip";
 import { durationToNum, numToDuration } from "#/lib/utils";
-import { Route } from "#/routes/_layout/track/$trackSlug";
+import { Route } from "#/routes/_layout/rework/track/$trackSlug";
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 
@@ -15,18 +15,19 @@ export const TrackTimeline = () => {
     for (let t = 0; t < duration; t += 60) minutes.push(t);
     minutes.push(duration);
 
-    // if no motif, guarantee rendering track line
+    // if no motif, guarantee rendering track line. No timestamps, so no diamond marks.
     const motifsCopy = [...motifs];
     if (motifsCopy.length === 0)
         motifsCopy.push({
             motif: {
                 name: track.title,
                 aka: [],
-                description: "Placeholder for track title",
+                description:
+                    "This track does not feature any motifs, if you were hoping to find any",
                 related: [],
             },
             origin: false,
-            at: [{ start: 0, end: undefined }],
+            at: [],
             motifSlug: "",
         });
 
@@ -78,18 +79,26 @@ export const TrackTimeline = () => {
                                     showCaret={false}
                                     tooltipClassName="translate-y-1/2 bg-surface1 py-1 px-1 border-overlay-0 border-2 mb-4 -translate-x-1/4"
                                 >
-                                    <Link
-                                        className="font-sans uppercase tracking-[0.2em] text-subtext-1 text-xs whitespace-nowrap hover:text-accent transition-colors"
-                                        to="/motif/$motifSlug"
-                                        params={{ motifSlug: m.motifSlug }}
-                                    >
-                                        {m.motif.name}
-                                    </Link>
+                                    {/* The no-motif placeholder row has no motif page to link to. */}
+                                    {m.motifSlug === "" ? (
+                                        <span className="font-sans uppercase tracking-[0.2em] text-subtext-1 text-xs whitespace-nowrap">
+                                            {m.motif.name}
+                                        </span>
+                                    ) : (
+                                        <Link
+                                            className="font-sans uppercase tracking-[0.2em] text-subtext-1 text-xs whitespace-nowrap hover:text-accent transition-colors"
+                                            to="/motif/$motifSlug"
+                                            params={{ motifSlug: m.motifSlug }}
+                                        >
+                                            {m.motif.name}
+                                        </Link>
+                                    )}
                                 </Tooltip>
                                 <div className="relative flex items-center border-l border-overlay-0 h-full">
                                     <span className="h-px w-full bg-overlay-0" />
                                     {m.at.map((t) => (
                                         <TrackNodeDiamond
+                                            key={`${t.start}-${t.end ?? ""}`}
                                             timestamp={t}
                                             duration={duration}
                                         />
@@ -121,8 +130,7 @@ export const TrackTimeline = () => {
                 </div>
 
                 <div className="pt-4 text-end text-xs text-subtext-0 tracking-wider">
-                    hover over the nodes to see the precise timestamp a motif
-                    occurs in
+                    hover over the nodes for timestamps
                 </div>
             </div>
         </section>

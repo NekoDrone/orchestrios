@@ -23,6 +23,7 @@ import { Route as LayoutMotifMotifSlugRouteImport } from './routes/_layout/motif
 import { Route as LayoutReworkIndexRouteImport } from './routes/_layout/rework/index'
 import { Route as LayoutReworkTracksRouteImport } from './routes/_layout/rework/tracks'
 import { Route as LayoutTrackTrackSlugRouteImport } from './routes/_layout/track/$trackSlug'
+import { Route as LayoutReworkTrackTrackSlugRouteImport } from './routes/_layout/rework/track/$trackSlug'
 
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
@@ -94,6 +95,12 @@ const LayoutTrackTrackSlugRoute = LayoutTrackTrackSlugRouteImport.update({
   path: '/track/$trackSlug',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutReworkTrackTrackSlugRoute =
+  LayoutReworkTrackTrackSlugRouteImport.update({
+    id: '/rework/track/$trackSlug',
+    path: '/rework/track/$trackSlug',
+    getParentRoute: () => LayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/rework/tracks': typeof LayoutReworkTracksRoute
   '/track/$trackSlug': typeof LayoutTrackTrackSlugRoute
   '/rework/': typeof LayoutReworkIndexRoute
+  '/rework/track/$trackSlug': typeof LayoutReworkTrackTrackSlugRoute
 }
 export interface FileRoutesByTo {
   '/about': typeof LayoutAboutRoute
@@ -124,6 +132,7 @@ export interface FileRoutesByTo {
   '/rework/tracks': typeof LayoutReworkTracksRoute
   '/track/$trackSlug': typeof LayoutTrackTrackSlugRoute
   '/rework': typeof LayoutReworkIndexRoute
+  '/rework/track/$trackSlug': typeof LayoutReworkTrackTrackSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -141,6 +150,7 @@ export interface FileRoutesById {
   '/_layout/rework/tracks': typeof LayoutReworkTracksRoute
   '/_layout/track/$trackSlug': typeof LayoutTrackTrackSlugRoute
   '/_layout/rework/': typeof LayoutReworkIndexRoute
+  '/_layout/rework/track/$trackSlug': typeof LayoutReworkTrackTrackSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/rework/tracks'
     | '/track/$trackSlug'
     | '/rework/'
+    | '/rework/track/$trackSlug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/about'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/rework/tracks'
     | '/track/$trackSlug'
     | '/rework'
+    | '/rework/track/$trackSlug'
   id:
     | '__root__'
     | '/_layout'
@@ -189,6 +201,7 @@ export interface FileRouteTypes {
     | '/_layout/rework/tracks'
     | '/_layout/track/$trackSlug'
     | '/_layout/rework/'
+    | '/_layout/rework/track/$trackSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -295,6 +308,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutTrackTrackSlugRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/rework/track/$trackSlug': {
+      id: '/_layout/rework/track/$trackSlug'
+      path: '/rework/track/$trackSlug'
+      fullPath: '/rework/track/$trackSlug'
+      preLoaderRoute: typeof LayoutReworkTrackTrackSlugRouteImport
+      parentRoute: typeof LayoutRoute
+    }
   }
 }
 
@@ -312,6 +332,7 @@ interface LayoutRouteChildren {
   LayoutReworkTracksRoute: typeof LayoutReworkTracksRoute
   LayoutTrackTrackSlugRoute: typeof LayoutTrackTrackSlugRoute
   LayoutReworkIndexRoute: typeof LayoutReworkIndexRoute
+  LayoutReworkTrackTrackSlugRoute: typeof LayoutReworkTrackTrackSlugRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
@@ -328,6 +349,7 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutReworkTracksRoute: LayoutReworkTracksRoute,
   LayoutTrackTrackSlugRoute: LayoutTrackTrackSlugRoute,
   LayoutReworkIndexRoute: LayoutReworkIndexRoute,
+  LayoutReworkTrackTrackSlugRoute: LayoutReworkTrackTrackSlugRoute,
 }
 
 const LayoutRouteWithChildren =

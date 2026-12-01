@@ -1,10 +1,11 @@
 import { Diamond } from "#/components/misc/Diamond";
 import { SectionHead } from "#/components/misc/SectionHead";
+import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { getTrackCountByMotifSlug } from "#/lib/data/get-track-count-by-motif-slug";
 import { unwrapOr } from "#/lib/result";
 import type { TrackMotifResolved } from "#/lib/types/data/track";
+import { Route } from "#/routes/_layout/rework/track/$trackSlug";
 import { numToDuration } from "#/lib/utils";
-import { Route } from "#/routes/_layout/track/$trackSlug";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
@@ -14,11 +15,17 @@ export const TrackMotifs = () => {
     return (
         <div>
             <SectionHead label="Motifs" num={2} className="w-full mb-2" />
-            <div className="divide-y divide-overlay-0 flex flex-col items-center">
-                {track.motifs.map((m) => {
-                    return <Motif motif={m} />;
-                })}
-            </div>
+            {track.motifs.length > 0 ? (
+                <div className="divide-y divide-overlay-0 flex flex-col items-center">
+                    {track.motifs.map((m) => {
+                        return <Motif motif={m} />;
+                    })}
+                </div>
+            ) : (
+                <SubmitChangeCallout>
+                    This track does not feature any motifs.
+                </SubmitChangeCallout>
+            )}
         </div>
     );
 };

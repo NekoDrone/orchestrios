@@ -1,4 +1,5 @@
 import { Diamond } from "#/components/misc/Diamond";
+import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { Breadcrumb } from "#/components/nav/Breadcrumb";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { SearchResult } from "#/components/search/SearchResult";
@@ -243,18 +244,11 @@ const NoResults = ({
                 ? `Nothing of that kind matches “${query}”.`
                 : `Nothing in the songbook matches “${query}”.`}
         </p>
-        <p className="mt-2 text-[16px] text-text/50">
-            Every word has to match somewhere, so try fewer words. Think
-            something is missing?{" "}
-            <a
-                href="https://github.com/NekoDrone/orchestrios"
-                className="text-accent hover:text-text transition-colors"
-                target="_blank"
-                rel="noreferrer"
-            >
-                Submit a change
-            </a>
-            .
-        </p>
+        <SubmitChangeCallout
+            prompt="Think something is missing?"
+            className="mt-2 text-[16px] text-text/50"
+        >
+            Every word has to match somewhere, so try fewer words.
+        </SubmitChangeCallout>
     </div>
 );
