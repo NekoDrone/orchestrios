@@ -1,37 +1,55 @@
-import { Emblem } from "#/components/misc/Emblem";
-import { RuleMark } from "#/components/misc/RuleMark";
+import {
+    SongbookCounters,
+    SongbookFacts
+} from "#/components/landing/SongbookStats";
+import { ArcEmblem } from "#/components/misc/ArcEmblem";
+import { ArcRule } from "#/components/misc/ArcRule";
+import { TextLink } from "#/components/misc/TextLink";
 import { PageWrapper } from "#/components/page/PageWrapper";
+import { getSongbookStats } from "#/lib/data/get-songbook-stats";
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_layout/")({ component: Home });
+export const Route = createFileRoute("/_layout/")({
+    loader: () => getSongbookStats(),
+    component: Home
+});
 
 function Home() {
+    const stats = Route.useLoaderData();
+
     return (
         <PageWrapper variant="full">
-            <section className="pb-24 pt-16 text-center">
-                <Emblem />
+            <section className="pt-14 text-center">
+                <ArcEmblem />
 
-                <h1 className="mt-7 font-serif text-[clamp(46px,7.5vw,84px)] font-medium uppercase leading-[1.05] tracking-[0.13em] indent-[0.13em]">
-                    Parachoral
+                <h1 className="mt-8 bg-linear-to-b from-text from-45% to-info bg-clip-text font-serif text-[clamp(32px,8.5vw,92px)] font-light uppercase leading-[1.05] tracking-widest indent-[0.1em] sm:tracking-[0.16em] sm:indent-[0.16em] text-transparent">
+                    Orchestrios
                 </h1>
 
-                <RuleMark />
+                <ArcRule width={420} className="mx-auto mt-6" />
 
-                <p className="mt-5 font-sans text-[11px] font-light uppercase tracking-[0.42em] indent-[0.42em] text-accent">
-                    A songbook of the Destiny universe
+                <p className="mt-6 font-sans text-[11px] font-light uppercase tracking-[0.42em] indent-[0.42em] text-info">
+                    Eorzea's Newest Songbook
                 </p>
-                <p className="mx-auto mt-6 max-w-[560px] text-[19px] leading-relaxed">
-                    A celebration and extolment of the music in the best game
-                    franchise ever made, Destiny. Every track is painstakingly
-                    tagged, noted, and catalogued with all of its marginalia.
-                    Each motif and idea found and brought into the light from
-                    the dark. An archive of over a decade's worth of joy, grief,
-                    sorrow, anger, fear, knowledge, and hope.
-                </p>
-                <p className="mt-5 text-[17px] uppercase tracking-widest indent-[0.42em] text-accent">
-                    Ex Una Voce, Chorus
+
+                <p className="mx-auto mt-7 max-w-[560px] text-[19px] leading-relaxed text-text/90">
+                    A reimagining of the{" "}
+                    <TextLink href="https://eorzeasongbook.com/">
+                        Eorzea Songbook
+                    </TextLink>
+                    . Find the origins and placements of all the little tunes
+                    that get stuck in your head when you're running around
+                    the critically acclaimed MMORPG Final Fantasy XIV.
                 </p>
             </section>
+
+            <section aria-label="The songbook in numbers" className="mt-20">
+                <SongbookCounters stats={stats} />
+            </section>
+
+            <div className="mt-24 pb-28">
+                <SongbookFacts stats={stats} />
+            </div>
         </PageWrapper>
     );
 }

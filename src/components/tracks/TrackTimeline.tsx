@@ -1,7 +1,7 @@
 import { SectionHead } from "#/components/misc/SectionHead";
 import { Tooltip } from "#/components/misc/Tooltip";
 import { durationToNum, numToDuration } from "#/lib/utils";
-import { Route } from "#/routes/_layout/rework/track/$trackSlug";
+import { Route } from "#/routes/_layout/track/$trackSlug";
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 

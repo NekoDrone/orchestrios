@@ -1,7 +1,7 @@
 import { Diamond } from "#/components/misc/Diamond";
 import { RuleMark } from "#/components/misc/RuleMark";
-import { Breadcrumb } from "#/components/nav/Breadcrumb";
 import { PageWrapper } from "#/components/page/PageWrapper";
+import { TrackCredits } from "#/components/tracks/TrackCredits";
 import { TrackMotifActivitiesWrapper } from "#/components/tracks/TrackMotifsActivitiesWrapper";
 import { TrackTimeline } from "#/components/tracks/TrackTimeline";
 import { getTrackBySlug } from "#/lib/data/get-track-by-slug";
@@ -63,6 +63,15 @@ export const Route = createFileRoute("/_layout/track/$trackSlug")({
             </div>
         );
     },
+    head: ({ loaderData }) => ({
+        meta: [
+            {
+                title: loaderData
+                    ? `Orchestrios - ${loaderData.title}`
+                    : "Orchestrios - Track not found",
+            },
+        ],
+    }),
     component: RouteComponent,
 });
 
@@ -75,7 +84,6 @@ function RouteComponent() {
 
     return (
         <PageWrapper variant="half">
-            <Breadcrumb />
             <section className="pt-20 max-w-[1080px] flex flex-col items-center">
                 <div className="font-sans font-light text-[11px] text-subtext-0 uppercase tracking-[0.24em] flex gap-4 items-center">
                     <span>
@@ -87,21 +95,10 @@ function RouteComponent() {
                         {String(track.order).padStart(3, "0")}
                     </span>
                 </div>
-                <h2 className="tracking-wide text-7xl font-normal uppercase mt-4">
+                <h2 className="tracking-wide text-7xl font-normal uppercase mt-4 text-center text-balance">
                     {track.title}
                 </h2>
-                <div className="italic text-subtext-1 mt-3 flex gap-2 tracking-wide text-[16px] font-light">
-                    {track.composers.map((c, i) =>
-                        i === track.composers.length - 1 ? (
-                            <span key={c}>{c}</span>
-                        ) : (
-                            <Fragment key={c}>
-                                <span>{c}</span>
-                                <span>·</span>
-                            </Fragment>
-                        ),
-                    )}
-                </div>
+                <TrackCredits />
             </section>
             <RuleMark width={600} className="mx-auto" />
             <section className="pt-8 max-w-[1080px] flex flex-col items-center gap-6">

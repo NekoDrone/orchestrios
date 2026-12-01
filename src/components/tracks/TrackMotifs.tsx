@@ -4,7 +4,7 @@ import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { getTrackCountByMotifSlug } from "#/lib/data/get-track-count-by-motif-slug";
 import { unwrapOr } from "#/lib/result";
 import type { TrackMotifResolved } from "#/lib/types/data/track";
-import { Route } from "#/routes/_layout/rework/track/$trackSlug";
+import { Route } from "#/routes/_layout/track/$trackSlug";
 import { numToDuration } from "#/lib/utils";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";

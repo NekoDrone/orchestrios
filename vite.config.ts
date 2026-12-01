@@ -16,14 +16,9 @@ import { slugFromPath } from "./src/lib/utils/data";
 // Nothing links to a track page yet, so link crawling alone would not find them.
 // Enumerate every track from the data directory instead — build-time only.
 // Mirrors the globs in `src/lib/load.ts`, including stray (release-less) tracks.
-// The `/rework` copies are prerendered alongside until the rework is promoted.
-const trackPages = globSync([
-    "data/tracks/*/*.yaml",
-    "data/tracks/*.yaml",
-]).flatMap((path) => [
-    { path: `/track/${slugFromPath(path)}` },
-    { path: `/rework/track/${slugFromPath(path)}` },
-]);
+const trackPages = globSync(["data/tracks/*/*.yaml", "data/tracks/*.yaml"]).map(
+    (path) => ({ path: `/track/${slugFromPath(path)}` }),
+);
 
 const config = defineConfig({
     resolve: { tsconfigPaths: true },

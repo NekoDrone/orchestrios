@@ -4,7 +4,7 @@ import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { getReleaseBySlug } from "#/lib/data/get-release-by-slug";
 import { unwrap } from "#/lib/result";
 import { humaniseSourceType } from "#/lib/utils/data";
-import { Route } from "#/routes/_layout/rework/track/$trackSlug";
+import { Route } from "#/routes/_layout/track/$trackSlug";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 

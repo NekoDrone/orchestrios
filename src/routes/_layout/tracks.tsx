@@ -1,18 +1,17 @@
 import { CountUp } from "#/components/animated/CountUp";
-import { Breadcrumb } from "#/components/nav/Breadcrumb";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { SortStrategy, Toolbar } from "#/components/page/Toolbar";
 import { TrackSpine } from "#/components/tracks/TrackSpine";
 import { ByRelease } from "#/components/tracks/TracksSection/ByRelease";
 import { getReleaseSections } from "#/lib/data/get-release-sections";
 import type { ReleaseSection } from "#/lib/data/get-release-sections";
-import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
 import { tracksParsed } from "#/lib/load";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_layout/tracks")({
+    head: () => ({ meta: [{ title: "Orchestrios - Tracks" }] }),
     component: RouteComponent,
 });
 
@@ -22,7 +21,6 @@ function RouteComponent() {
     const [sortStrategy, setSortStrategy] = useState<SortStrategy>(
         SortStrategy.RELEASE,
     );
-    useAtmosphereColor("#c7a65b18");
 
     // One derivation, shared by the spine and the list so they cannot drift.
     const deferredQuery = useDeferredValue(query);
@@ -37,10 +35,9 @@ function RouteComponent() {
 
     return (
         <PageWrapper variant="half">
-            <Breadcrumb />
             <section className="pt-8 max-w-[1080px]">
                 <p className="font-light font-sans text-accent uppercase tracking-[0.42em] text-[11px] m-0">
-                    Arranged by
+                    Sorted by
                 </p>
                 <h1 className="font-medium text-[42px] tracking-wide">
                     Tracks
@@ -53,9 +50,7 @@ function RouteComponent() {
                         duration={1}
                         startOnView={false}
                     />{" "}
-                    tracks across Destiny's history. Each of them bringing to
-                    life the way a Guardian feels in a particular moment. This
-                    is every one of them.
+                    tracks heard by the Warrior of Light.
                 </p>
                 <Toolbar
                     query={query}
