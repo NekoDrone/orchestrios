@@ -1,10 +1,11 @@
-/** `--color-haze` at 13% — the resting tint of the top atmosphere. */
 export const DEFAULT_ATMOSPHERE_COLOR = "rgba(97, 126, 180, 0.13)";
 
-/** Per-release tint, keyed on release slug. Unlisted releases fall back to the default. */
-export const RELEASE_ATMORPHSERE_COLOR: Record<string, string> = {} as const;
+export const DEFAULT_BOTTOM_ATMOSPHERE_COLOR = "#c7a65b12";
 
-export const isRgbColor = (value: string) => /^rgba?\(/i.test(value.trim());
+export const MOTHERCRYSTAL_ATMOSPHERE_COLOR = "#18a9f721";
+
+/** Per-release tint, keyed by release slug. Unlisted releases fall back to default. */
+export const RELEASE_ATMORPHSERE_COLOR: Record<string, string> = {} as const;
 
 export const hexToRgba = (hex: string, opacity?: number): string => {
     let normalized = hex.replace("#", "").trim();

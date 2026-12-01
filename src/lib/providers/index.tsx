@@ -8,8 +8,9 @@ export const Providers = ({ children }: { children: ReactNode }) => {
         <IconContext.Provider
             value={{ size: 16, weight: "light", color: "currentColor" }}
         >
-            <MotionConfig reducedMotion="user" />
-            <AtmosphereProvider>{children}</AtmosphereProvider>
+            <MotionConfig reducedMotion="user">
+                <AtmosphereProvider>{children}</AtmosphereProvider>
+            </MotionConfig>
         </IconContext.Provider>
     );
 };

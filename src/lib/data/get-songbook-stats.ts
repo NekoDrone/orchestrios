@@ -1,0 +1,96 @@
+import {
+    activitiesParsed,
+    albumsParsed,
+    motifsMap,
+    motifsParsed,
+    tracksParsed
+} from "#/lib/load";
+import { durationToNum } from "#/lib/utils";
+
+type TrackRef = { slug: string; title: string; duration: string };
+type Tally = { name: string; count: number };
+
+export type SongbookStats = {
+    counts: {
+        tracks: number;
+        motifs: number;
+        activities: number;
+        albums: number;
+        releases: number;
+        composers: number;
+        seconds: number;
+    };
+    longest?: TrackRef;
+    shortest?: TrackRef;
+    topComposer?: Tally;
+    busiestRelease?: Tally;
+    topMotif?: Tally & { slug: string };
+    sharedCompositions: number;
+};
+
+const tally = (keys: Array<string>): Array<Tally> => {
+    const counts = new Map<string, number>();
+    keys.forEach((k) => counts.set(k, (counts.get(k) ?? 0) + 1));
+    return [...counts]
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+};
+
+const toRef = (t: (typeof tracksParsed)[number]): TrackRef => ({
+    slug: t.slug,
+    title: t.title,
+    duration: t.duration
+});
+
+/**
+ * Counts and superlatives for the landing page, worked out from our actual data.
+ */
+export const getSongbookStats = (): SongbookStats => {
+    const released = tracksParsed.filter(
+        (t) => t.release.slug !== "unreleased"
+    );
+    const byLength = [...tracksParsed].sort(
+        (a, b) =>
+            durationToNum(a.duration) - durationToNum(b.duration) ||
+            a.title.localeCompare(b.title)
+    );
+
+    const composers = tally(tracksParsed.flatMap((t) => t.composers));
+    const releases = tally(released.map((t) => t.release.name));
+    const motifs = tally(
+        tracksParsed.flatMap((t) => [
+            ...new Set(t.motifs.map((m) => m.motifSlug))
+        ])
+    ).filter((m) => motifsMap.has(m.name));
+
+    const topMotif = motifs.at(0);
+
+    return {
+        counts: {
+            tracks: tracksParsed.length,
+            motifs: motifsParsed.length,
+            activities: activitiesParsed.length,
+            albums: albumsParsed.length,
+            releases: releases.length,
+            composers: composers.length,
+            seconds: tracksParsed.reduce(
+                (sum, t) => sum + durationToNum(t.duration),
+                0
+            )
+        },
+        longest:
+            byLength.length > 1
+                ? toRef(byLength[byLength.length - 1])
+                : undefined,
+        shortest: byLength.length > 1 ? toRef(byLength[0]) : undefined,
+        topComposer: composers.at(0),
+        busiestRelease: releases.length > 1 ? releases[0] : undefined,
+        topMotif: topMotif && {
+            slug: topMotif.name,
+            name: motifsMap.get(topMotif.name)?.name ?? topMotif.name,
+            count: topMotif.count
+        },
+        sharedCompositions: tracksParsed.filter((t) => t.composers.length > 1)
+            .length
+    };
+};

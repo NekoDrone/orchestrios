@@ -1,6 +1,7 @@
 import { Atmosphere } from "#/components/misc/Atmosphere";
 import { FinalBarline } from "#/components/misc/FinalBarline";
 import { RuleMark } from "#/components/misc/RuleMark";
+import { useAtmosphere } from "#/lib/hooks/useAtmosphere";
 import { toRomanYear } from "#/lib/utils";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -28,6 +29,8 @@ const ELSEWHERE_LINKS = [
 ] as const;
 
 export const Footer = () => {
+    const { bottomColor } = useAtmosphere();
+
     return (
         <footer className="px-7 pb-8 text-text relative">
             <div className="mx-auto max-w-[1080px]">
@@ -133,7 +136,7 @@ export const Footer = () => {
             <Atmosphere
                 variant="bottom"
                 positioning="absolute"
-                color="#c7a65b12"
+                color={bottomColor}
             />
         </footer>
     );

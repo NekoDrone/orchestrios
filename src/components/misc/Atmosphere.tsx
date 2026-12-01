@@ -1,16 +1,12 @@
-import {
-    DEFAULT_ATMOSPHERE_COLOR,
-    hexToRgba,
-    isRgbColor,
-} from "#/lib/utils/color";
+import { DEFAULT_ATMOSPHERE_COLOR, hexToRgba } from "#/lib/utils/color";
 import type { CSSProperties } from "react";
 
 const resolveColor = (color: string, opacity?: number) =>
-    isRgbColor(color) ? color : hexToRgba(color, opacity);
+    color.trim().startsWith("#") ? hexToRgba(color, opacity) : color;
 
 const edgeDefaults = {
     top: { position: "50% -8%", height: "480px" },
-    bottom: { position: "50% 108%", height: "480px" },
+    bottom: { position: "50% 108%", height: "480px" }
 } as const;
 
 export const Atmosphere = ({
@@ -22,7 +18,7 @@ export const Atmosphere = ({
     positioning = "fixed",
     fade = "65%",
     height,
-    className = "",
+    className = ""
 }: {
     variant?: "top" | "bottom";
     color?: string;
@@ -52,7 +48,7 @@ export const Atmosphere = ({
                 {
                     ...(variant === "bottom" ? { height: resolvedHeight } : {}),
                     "--atmosphere-color": resolved,
-                    backgroundImage: `radial-gradient(${size} at ${resolvedPosition}, var(--atmosphere-color), transparent ${fade})`,
+                    backgroundImage: `radial-gradient(${size} at ${resolvedPosition}, var(--atmosphere-color), transparent ${fade})`
                 } as CSSProperties
             }
         />
