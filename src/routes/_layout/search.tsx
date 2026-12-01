@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_layout/search")({
                 : undefined,
         type: isSearchKind(search.type) ? search.type : undefined,
     }),
-    head: () => ({ meta: [{ title: "Search · parachoral.fm" }] }),
+    head: () => ({ meta: [{ title: "Orchestrios - Search" }] }),
     component: RouteComponent,
 });
 

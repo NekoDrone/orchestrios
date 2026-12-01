@@ -16,7 +16,7 @@ export const Route = createRootRoute({
                 content: "width=device-width, initial-scale=1",
             },
             {
-                title: "parachoral.fm - The Destiny Songbook",
+                title: "Orchestrios - Eorzea's Newest Songbook",
             },
         ],
         links: [
