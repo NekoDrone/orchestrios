@@ -6,27 +6,6 @@
 @import "tailwindcss";
 
 @theme {
-    --color-crust: #060810;
-    --color-base: #0b0e15;
-    --color-surface0: #10141d;
-    --color-surface1: #161b27;
-
-    --color-overlay-0: #1e222c;
-    --color-overlay-1: #2b303c;
-    --color-overlay-2: #454b5a;
-
-    --color-subtext-0: #726c60;
-    --color-subtext-1: #a59f90;
-    --color-text: #e7e0d0;
-
-    --color-accent: #c7a65b;
-    --color-accent-alt: #d9bc76;
-
-    --color-positive: #74b892;
-    --color-negative: #d5615c;
-
-    --color-haze: #617eb4;
-
     --font-serif:
         "Cormorant Garamond Variable", Georgia, "Times New Roman", serif;
     --font-sans: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
@@ -36,11 +15,135 @@
     --animate-spin-slow: spin-slow 150s linear infinite;
     --animate-spin-slower: spin-slow 110s linear infinite reverse;
 
+    /* the landing emblem's light, swelling and fading */
+    --animate-breathe: breathe 9s ease-in-out infinite;
+
+    @keyframes breathe {
+        0%,
+        100% {
+            opacity: 0.55;
+            scale: 0.97;
+        }
+        50% {
+            opacity: 1;
+            scale: 1.03;
+        }
+    }
+
     @keyframes spin-slow {
         to {
             transform: rotate(360deg);
         }
     }
+}
+
+/*
+ * Colour is three layers deep:
+ *
+ *   1. Palettes   --color-arc-{dark,light}-*   raw values, never change
+ *   2. Active     --color-canvas, -surface…    which palette is live
+ *   3. Legacy     --color-base, -accent…       previous iteration's names,
+ *                                              expressed through layer 2
+ *
+ * Utilities read layers 2 and 3 through var(), so swapping the palette means
+ * repointing layer 2 on <html>, e.g.
+ *
+ *   root.style.setProperty("--color-canvas", "var(--color-arc-light-canvas)")
+ *
+ * and everything downstream, legacy tokens included, follows.
+ *
+ * Palettes are `static` so every value is emitted, even ones no utility uses
+ * yet, otherwise a palette that's only swapped in at runtime would be missing.
+ */
+
+/* Arc of Light · dark — night, hairline, prism */
+@theme static {
+    --color-arc-dark-canvas: #07090f;
+    --color-arc-dark-surface: #0b0e17;
+    --color-arc-dark-surface-alt: #11151f;
+    --color-arc-dark-overlay: #2a3046;
+    --color-arc-dark-overlay-alt: #3a4260;
+    --color-arc-dark-subtext: #a5adc4;
+    --color-arc-dark-text: #eef1fa;
+    --color-arc-dark-positive: #8fd4b0;
+    --color-arc-dark-negative: #f09aae;
+    --color-arc-dark-info: #9fc1ff;
+    --color-arc-dark-warning: #f2c27a;
+}
+
+/* Arc of Light · light — frosted glass, cool ink */
+@theme static {
+    --color-arc-light-canvas: #e6e9f2;
+    --color-arc-light-surface: #f7f8fc;
+    --color-arc-light-surface-alt: #eef1f8;
+    --color-arc-light-overlay: #d5dae8;
+    --color-arc-light-overlay-alt: #bec5d9;
+    --color-arc-light-subtext: #4e5672;
+    --color-arc-light-text: #121628;
+    --color-arc-light-positive: #1b664b;
+    --color-arc-light-negative: #a02f4f;
+    --color-arc-light-info: #2a51a6;
+    --color-arc-light-warning: #7a4d00;
+}
+
+/* Active palette — repoint these to swap themes */
+@theme static {
+    --color-canvas: var(--color-arc-dark-canvas);
+    --color-surface: var(--color-arc-dark-surface);
+    --color-surface-alt: var(--color-arc-dark-surface-alt);
+    --color-overlay: var(--color-arc-dark-overlay);
+    --color-overlay-alt: var(--color-arc-dark-overlay-alt);
+    --color-subtext: var(--color-arc-dark-subtext);
+    --color-text: var(--color-arc-dark-text);
+    --color-positive: var(--color-arc-dark-positive);
+    --color-negative: var(--color-arc-dark-negative);
+    --color-info: var(--color-arc-dark-info);
+    --color-warning: var(--color-arc-dark-warning);
+}
+
+/* Legacy tokens — previous iteration's names, built from the active palette.
+ * Steps the new palette doesn't have are mixed from its neighbours, so they
+ * keep their place in the ramp in either palette. `text`, `positive` and
+ * `negative` share their name with the active palette and need no alias.
+ * The previous gold accent has no Arc counterpart; it becomes `info`.
+ */
+@theme {
+    --color-crust: var(--color-canvas);
+    --color-base: var(--color-surface);
+    --color-surface0: var(--color-surface-alt);
+    --color-surface1: color-mix(
+        in oklab,
+        var(--color-surface-alt),
+        var(--color-overlay) 25%
+    );
+
+    --color-overlay-0: color-mix(
+        in oklab,
+        var(--color-surface-alt),
+        var(--color-overlay) 60%
+    );
+    --color-overlay-1: var(--color-overlay);
+    --color-overlay-2: var(--color-overlay-alt);
+
+    --color-subtext-0: color-mix(
+        in oklab,
+        var(--color-subtext),
+        var(--color-canvas) 35%
+    );
+    --color-subtext-1: var(--color-subtext);
+
+    --color-accent: var(--color-info);
+    --color-accent-alt: color-mix(
+        in oklab,
+        var(--color-info),
+        var(--color-text) 30%
+    );
+
+    --color-haze: color-mix(
+        in oklab,
+        var(--color-info),
+        var(--color-canvas) 35%
+    );
 }
 
 @layer base {
@@ -92,6 +195,7 @@
         transform: translateX(100%);
     }
 }
+
 @keyframes slide-out-left {
     to {
         transform: translateX(-30%);
@@ -103,14 +207,17 @@ html:active-view-transition-type(slide-left) {
     &::view-transition-old(root) {
         animation: 220ms ease both slide-out-left;
     }
+
     &::view-transition-new(root) {
         animation: 220ms ease both slide-in-right;
     }
 }
+
 html:active-view-transition-type(slide-right) {
     &::view-transition-old(root) {
         animation: 220ms ease both slide-out-right;
     }
+
     &::view-transition-new(root) {
         animation: 220ms ease both slide-in-left;
     }
