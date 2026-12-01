@@ -15,25 +15,29 @@ export const TrackTimeline = () => {
     for (let t = 0; t < duration; t += 60) minutes.push(t);
     minutes.push(duration);
 
-    // if no motif, guarantee rendering track line. No timestamps, so no diamond marks.
-    const motifsCopy = [...motifs];
-    if (motifsCopy.length === 0)
-        motifsCopy.push({
+    // The track itself always leads the score: a bare line with no diamond
+    // marks, followed by one row per motif (if any).
+    const rows = [
+        {
             motif: {
                 name: track.title,
                 aka: [],
                 description:
-                    "This track does not feature any motifs, if you were hoping to find any",
+                    motifs.length === 0
+                        ? "This track does not feature any motifs, if you were hoping to find any"
+                        : "The track in full; its motifs follow below",
                 related: [],
             },
             origin: false,
             at: [],
             motifSlug: "",
-        });
+        },
+        ...motifs,
+    ];
 
     return (
         <section className="px-0 pt-[56px] pb-[8px] flex flex-col gap-2 items-center justify-center">
-            <SectionHead label="The Score" num={1} />
+            <SectionHead label="Timeline" num={1} />
             <div
                 className="w-[90%] mx-auto"
                 style={
@@ -56,9 +60,9 @@ export const TrackTimeline = () => {
                     </div>
 
                     <div className="grid grid-cols-[var(--label-w)_1fr] gap-x-(--gap) w-full">
-                        {motifsCopy.map((m) => (
+                        {rows.map((m) => (
                             <div
-                                key={m.motif.name}
+                                key={m.motifSlug}
                                 className={
                                     "grid grid-cols-subgrid col-span-2 gap-6 min-h-12 items-center" +
                                     (m.origin ? " relative isolate z-10" : "")
@@ -80,14 +84,14 @@ export const TrackTimeline = () => {
                                     className="flex items-center min-w-0"
                                     tooltipClassName="translate-y-1/2 bg-surface1 py-1 px-1 border-overlay-0 border-2 mb-4 -translate-x-1/4"
                                 >
-                                    {/* The no-motif placeholder row has no motif page to link to. */}
+                                    {/* The track row has no motif page to link to. */}
                                     {m.motifSlug === "" ? (
-                                        <span className="font-sans uppercase tracking-[0.2em] text-subtext-1 text-xs leading-snug wrap-break-word">
+                                        <span className="font-sans uppercase tracking-[0.2em] text-text text-xs leading-snug wrap-break-word">
                                             {m.motif.name}
                                         </span>
                                     ) : (
                                         <Link
-                                            className="font-sans uppercase tracking-[0.2em] text-subtext-1 text-xs leading-snug wrap-break-word hover:text-accent transition-colors"
+                                            className="pl-3 font-sans uppercase tracking-[0.2em] text-subtext-0 text-[10px] leading-snug wrap-break-word hover:text-accent transition-colors"
                                             to="/motif/$motifSlug"
                                             params={{ motifSlug: m.motifSlug }}
                                         >

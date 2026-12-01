@@ -22,7 +22,7 @@ export const TrackActivities = () => {
 const PlaysIn = () => {
     const track = Route.useLoaderData();
     return (
-        <div className="pb-4 flex flex-col gap-2">
+        <div className="pb-12 flex flex-col gap-2">
             {track.playsIn.length > 0 ? (
                 track.playsIn.map((a) => {
                     const activityRelease = unwrap(

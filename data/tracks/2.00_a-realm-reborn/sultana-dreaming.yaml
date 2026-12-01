@@ -11,5 +11,4 @@ order: 11
 duration: "7:05"
 motifs:
   - motifSlug: return-of-the-hero
-    # TODO: placeholder timestamp, listen and fix.
-    at: ["0:00-0:12"]
+    at: ["4:00-4:23"]
