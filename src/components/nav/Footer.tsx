@@ -111,8 +111,9 @@ export const Footer = () => {
                 <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-5 pt-8">
                     <div>
                         <p className="max-w-[56ch] text-sm leading-relaxed text-subtext-1">
-                            All audio is © 2010 – 2024, Square Enix Co. Ltd.
-                            Orchestrios is unaffiliated fan work.
+                            All audio is © 2010 – {new Date().getFullYear()},
+                            Square Enix Co. Ltd. Orchestrios is unaffiliated fan
+                            work.
                         </p>
                         <p className="mt-3 font-sans text-[10.5px] uppercase tracking-[0.3em] text-subtext-0">
                             Live, Die, Know.
