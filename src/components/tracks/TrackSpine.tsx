@@ -1,7 +1,7 @@
 import { Diamond } from "#/components/misc/Diamond";
 import type { ReleaseSection } from "#/lib/data/get-release-sections";
 import { useActiveSection } from "#/lib/hooks/useActiveSection";
-import { releaseNumeralLabel, releaseSectionId } from "#/lib/utils/release";
+import { releasePatchLabel, releaseSectionId } from "#/lib/utils/release";
 import { motion, useReducedMotion } from "motion/react";
 import { useMemo } from "react";
 
@@ -82,7 +82,7 @@ export const TrackSpine = ({
                         }
                     >
                         <span aria-hidden="true">
-                            {releaseNumeralLabel(release)}
+                            {releasePatchLabel(release)}
                         </span>
                         <span className="sr-only">{release.name}</span>
                     </button>

@@ -7,8 +7,6 @@ import { ArcRule } from "#/components/misc/ArcRule";
 import { TextLink } from "#/components/misc/TextLink";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { getSongbookStats } from "#/lib/data/get-songbook-stats";
-import { useBottomAtmosphereColor } from "#/lib/hooks/useAtmosphere";
-import { MOTHERCRYSTAL_ATMOSPHERE_COLOR } from "#/lib/utils/color";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_layout/rework/")({
@@ -18,7 +16,6 @@ export const Route = createFileRoute("/_layout/rework/")({
 
 function Home() {
     const stats = Route.useLoaderData();
-    useBottomAtmosphereColor(MOTHERCRYSTAL_ATMOSPHERE_COLOR);
 
     return (
         <PageWrapper variant="full">
@@ -42,7 +39,7 @@ function Home() {
                     </TextLink>
                     . Find the origins and placements of all the little tunes
                     that get stuck in your head when you're running around
-                    Etheirys.
+                    the critically acclaimed MMORPG Final Fantasy XIV.
                 </p>
             </section>
 

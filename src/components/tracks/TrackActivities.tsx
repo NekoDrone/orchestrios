@@ -61,7 +61,7 @@ const PlaysIn = () => {
                         ...nowhere! This track does not play in an activity.
                         Disagree?{" "}
                         <a
-                            href="https://github.com/NekoDrone/parachoral"
+                            href="https://github.com/NekoDrone/orchestrios"
                             target="_blank"
                             className="text-accent hover:text-text"
                         >

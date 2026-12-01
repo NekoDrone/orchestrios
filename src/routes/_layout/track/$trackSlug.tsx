@@ -8,6 +8,7 @@ import { getTrackBySlug } from "#/lib/data/get-track-by-slug";
 import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
 import { tracksMap } from "#/lib/load";
 import { toRomanNumeral } from "#/lib/utils";
+import { releasePatchLabel } from "#/lib/utils/release";
 import {
     DEFAULT_ATMOSPHERE_COLOR,
     RELEASE_ATMORPHSERE_COLOR,
@@ -68,7 +69,6 @@ export const Route = createFileRoute("/_layout/track/$trackSlug")({
 function RouteComponent() {
     const track = Route.useLoaderData();
     const { release } = track;
-    const releaseCardinality = Number.parseInt(release.slug.split("_")[0]);
     const atmosphereColor =
         RELEASE_ATMORPHSERE_COLOR[release.slug] ?? DEFAULT_ATMOSPHERE_COLOR;
     useAtmosphereColor(atmosphereColor);
@@ -79,10 +79,7 @@ function RouteComponent() {
             <section className="pt-20 max-w-[1080px] flex flex-col items-center">
                 <div className="font-sans font-light text-[11px] text-subtext-0 uppercase tracking-[0.24em] flex gap-4 items-center">
                     <span>
-                        {releaseCardinality === 0
-                            ? "Prelude"
-                            : toRomanNumeral(releaseCardinality)}{" "}
-                        - {track.release.name}
+                        {releasePatchLabel(release)} - {track.release.name}
                     </span>
                     <Diamond filled size={5} />
                     <span>

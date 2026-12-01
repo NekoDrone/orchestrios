@@ -1,7 +1,7 @@
 import { TrackRow } from "#/components/tracks/TrackRow";
 import type { tracksParsed } from "#/lib/load";
 import type { Release } from "#/lib/types/data/releases";
-import { releaseNumeralLabel, releaseSectionId } from "#/lib/utils/release";
+import { releasePatchLabel, releaseSectionId } from "#/lib/utils/release";
 import { motion } from "motion/react";
 
 export const ByRelease = ({
@@ -30,7 +30,7 @@ export const ByRelease = ({
         >
             <header className="flex align-baseline items-center gap-4 mb-2">
                 <span className="text-accent font-mono w-16 shrink-0 text-[13px]">
-                    {releaseNumeralLabel(release)}
+                    {releasePatchLabel(release)}
                 </span>
                 {/* TODO: Resolve full release object, then change this h2 to a link component that brings you to the release page. */}
                 <h2 className="font-medium text-2xl m-0">{release.name}</h2>

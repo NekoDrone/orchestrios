@@ -1,5 +1,5 @@
 import { getTrackBySlug } from "#/lib/data/get-track-by-slug";
-import { toRomanNumeral } from "#/lib/utils";
+import { releasePatchLabel } from "#/lib/utils/release";
 import type { Enumify } from "#/lib/utils";
 import { useLocation } from "@tanstack/react-router";
 
@@ -27,12 +27,8 @@ export const Breadcrumb = () => {
                 "Breadcrumb could not find track even though you were in tracks page. Did you supply a valid track name?",
             );
         const release = track.value.release;
-        const releaseCardinality = Number.parseInt(release.slug.split("_")[0]);
         breadcrumbText.push(
-            `${releaseCardinality === 0
-                ? "Prelude"
-                : toRomanNumeral(releaseCardinality)
-            } - ${release.shorthand}`,
+            `${releasePatchLabel(release)} - ${release.shorthand}`,
         );
         breadcrumbText.push(track.value.title);
     }

@@ -190,7 +190,7 @@ export const TrackRow = ({
                                 No motifs have been heard in this track.
                                 Disagree?{" "}
                                 <a
-                                    href="https://github.com/NekoDrone/parachoral"
+                                    href="https://github.com/NekoDrone/orchestrios"
                                     className="text-accent hover:text-text"
                                     target="_blank"
                                 >
