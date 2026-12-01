@@ -15,21 +15,6 @@
     --animate-spin-slow: spin-slow 150s linear infinite;
     --animate-spin-slower: spin-slow 110s linear infinite reverse;
 
-    /* the landing emblem's light, swelling and fading */
-    --animate-breathe: breathe 9s ease-in-out infinite;
-
-    @keyframes breathe {
-        0%,
-        100% {
-            opacity: 0.55;
-            scale: 0.97;
-        }
-        50% {
-            opacity: 1;
-            scale: 1.03;
-        }
-    }
-
     @keyframes spin-slow {
         to {
             transform: rotate(360deg);
