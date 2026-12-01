@@ -2,13 +2,16 @@
     "$schema": "node_modules/wrangler/config-schema.json",
     "name": "orchestrios",
     "compatibility_date": "2026-07-25",
-    // `main`, `assets.binding`, `assets.directory`, and `nodejs_compat` are injected
-    // by the Nitro cloudflare-module preset into .output/server/wrangler.json at build
-    // time; it warns that it is overriding `assets`, but merges the keys below.
-    // Canonical URLs have no trailing slash, matching the generated sitemap.
-    "assets": { "html_handling": "drop-trailing-slash" },
+    "assets": {
+        "html_handling": "drop-trailing-slash"
+    },
     "routes": [
-        { "pattern": "orchestrios.elpis.garden", "custom_domain": true }
+        {
+            "pattern": "orchestrios.elpis.garden",
+            "custom_domain": true
+        }
     ],
-    "observability": { "enabled": true }
+    "observability": {
+        "enabled": true
+    }
 }
