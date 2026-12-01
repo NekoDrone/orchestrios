@@ -1,7 +1,7 @@
-# Important: While the first entry is MotS, this file tracks game/expansion releases, not soundtrack/album releases.
+# Important: This file tracks game/expansion releases, not soundtrack/album releases. Before Meteor is the exception.
 # For that, go to /data/albums/*.yaml.
 - slug: 1.00_vanilla
-  name: Final Fantasy XIV (1.0)
+  name: Before Meteor (1.0)
   year: 2010
   shorthand: XIV
 - slug: 2.00_a-realm-reborn
