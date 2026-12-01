@@ -1,4 +1,5 @@
 import { Atmosphere } from "#/components/misc/Atmosphere";
+import { Crystal } from "#/components/misc/Crystal";
 import { FinalBarline } from "#/components/misc/FinalBarline";
 import { RuleMark } from "#/components/misc/RuleMark";
 import { useAtmosphere } from "#/lib/hooks/useAtmosphere";
@@ -11,20 +12,20 @@ const BOOK_LINKS = [
     { label: "Motifs", to: "/motifs" },
     { label: "Releases", to: "/releases" },
     { label: "Albums", to: "/albums" },
-    { label: "About", to: "/about" },
+    { label: "About", to: "/about" }
 ] as const;
 
 const ELSEWHERE_LINKS = [
     { label: "Square Enix", href: "https://www.finalfantasyxiv.com/" },
     {
         label: "Bluesky",
-        href: "https://bsky.app/profile/serenity.elpis.garden",
+        href: "https://bsky.app/profile/serenity.elpis.garden"
     },
     { label: "Twitter (X)", href: "https://x.com/the_goldweaver" },
     {
         label: "Source on GitHub",
-        href: "https://github.com/NekoDrone/orchestrios",
-    },
+        href: "https://github.com/NekoDrone/orchestrios"
+    }
 ] as const;
 
 export const Footer = () => {
@@ -108,15 +109,23 @@ export const Footer = () => {
                 </div>
                 <RuleMark />
                 <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-5 pt-8">
-                    <p className="max-w-[56ch] text-sm leading-relaxed text-subtext-1">
-                        All audio is © 2010 – 2024, Square Enix Co. Ltd.
-                        Orchestrios is unaffiliated fan work.
-                    </p>
+                    <div>
+                        <p className="max-w-[56ch] text-sm leading-relaxed text-subtext-1">
+                            All audio is © 2010 – 2024, Square Enix Co. Ltd.
+                            Orchestrios is unaffiliated fan work.
+                        </p>
+                        <p className="mt-3 font-sans text-[10.5px] uppercase tracking-[0.3em] text-subtext-0">
+                            Live, Die, Know.
+                        </p>
+                    </div>
                     <div className="flex items-end flex-col gap-2">
                         <p className="font-mono text-[12px] font-light tracking-[0.4em] text-subtext-0">
                             {toRomanYear(new Date())}
                         </p>
                     </div>
+                </div>
+                <div className="mt-12 flex justify-center">
+                    <Crystal height={28} />
                 </div>
             </div>
             <Atmosphere
