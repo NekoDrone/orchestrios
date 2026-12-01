@@ -3,8 +3,10 @@ import {
     albumsParsed,
     motifsMap,
     motifsParsed,
+    releasesParsed,
     tracksParsed
 } from "#/lib/load";
+import type { Release } from "#/lib/types/data/releases";
 import { durationToNum } from "#/lib/utils";
 
 type TrackRef = { slug: string; title: string; duration: string };
@@ -26,6 +28,8 @@ export type SongbookStats = {
     busiestRelease?: Tally;
     topMotif?: Tally & { slug: string };
     sharedCompositions: number;
+    /** The newest release in `data/releases.yaml`, by patch number. */
+    latestRelease?: Release;
 };
 
 const tally = (keys: Array<string>): Array<Tally> => {
@@ -41,6 +45,15 @@ const toRef = (t: (typeof tracksParsed)[number]): TrackRef => ({
     title: t.title,
     duration: t.duration
 });
+
+/** Release slugs start with their patch (`2.10_…`), so a numeric sort orders them. */
+const latestRelease = (): Release | undefined => {
+    const collator = new Intl.Collator(undefined, { numeric: true });
+    return releasesParsed
+        .filter((r) => /^\d/.test(r.slug))
+        .toSorted((a, b) => collator.compare(a.slug, b.slug))
+        .at(-1);
+};
 
 /**
  * Counts and superlatives for the landing page, worked out from our actual data.
@@ -91,6 +104,7 @@ export const getSongbookStats = (): SongbookStats => {
             count: topMotif.count
         },
         sharedCompositions: tracksParsed.filter((t) => t.composers.length > 1)
-            .length
+            .length,
+        latestRelease: latestRelease()
     };
 };

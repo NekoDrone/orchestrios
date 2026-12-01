@@ -29,7 +29,10 @@ const PlaysIn = () => {
                         getReleaseBySlug(a.activity.releaseSlug),
                     );
                     return (
-                        <div className="border border-overlay-0 bg-surface0 px-4 py-4 flex flex-col gap-1">
+                        <div
+                            key={a.activitySlug}
+                            className="border border-overlay-0 bg-surface0 px-4 py-4 flex flex-col gap-1"
+                        >
                             <Link
                                 to="/activity/$activitySlug"
                                 params={{ activitySlug: a.activitySlug }}
@@ -72,7 +75,7 @@ const Sources = () => {
             {track.links && track.links.length > 0 ? (
                 track.links.map((l) => {
                     return (
-                        <div className="flex gap-3 items-center">
+                        <div key={l.url} className="flex gap-3 items-center">
                             <Diamond filled={true} size={4} />
                             <a
                                 href={l.url}

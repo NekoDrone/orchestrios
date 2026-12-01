@@ -9,3 +9,6 @@ composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 49
 duration: "2:07"
+motifs:
+  - motifSlug: return-of-the-hero
+    at: ["1:15-1:27"]

@@ -10,3 +10,7 @@ composers: [Masayoshi Soken]
 arrangers: [Yoshitaka Suzuki]
 order: 34
 duration: "1:40"
+motifs:
+  - motifSlug: return-of-the-hero
+    # TODO: placeholder timestamp, listen and fix.
+    at: ["0:00-0:12"]

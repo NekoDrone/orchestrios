@@ -60,7 +60,7 @@ export const TrackTimeline = () => {
                             <div
                                 key={m.motif.name}
                                 className={
-                                    "grid grid-cols-subgrid col-span-2 gap-6 h-12 items-center" +
+                                    "grid grid-cols-subgrid col-span-2 gap-6 min-h-12 items-center" +
                                     (m.origin ? " relative isolate z-10" : "")
                                 }
                             >
@@ -77,16 +77,17 @@ export const TrackTimeline = () => {
                                         </span>
                                     }
                                     showCaret={false}
+                                    className="flex items-center min-w-0"
                                     tooltipClassName="translate-y-1/2 bg-surface1 py-1 px-1 border-overlay-0 border-2 mb-4 -translate-x-1/4"
                                 >
                                     {/* The no-motif placeholder row has no motif page to link to. */}
                                     {m.motifSlug === "" ? (
-                                        <span className="font-sans uppercase tracking-[0.2em] text-subtext-1 text-xs whitespace-nowrap">
+                                        <span className="font-sans uppercase tracking-[0.2em] text-subtext-1 text-xs leading-snug wrap-break-word">
                                             {m.motif.name}
                                         </span>
                                     ) : (
                                         <Link
-                                            className="font-sans uppercase tracking-[0.2em] text-subtext-1 text-xs whitespace-nowrap hover:text-accent transition-colors"
+                                            className="font-sans uppercase tracking-[0.2em] text-subtext-1 text-xs leading-snug wrap-break-word hover:text-accent transition-colors"
                                             to="/motif/$motifSlug"
                                             params={{ motifSlug: m.motifSlug }}
                                         >

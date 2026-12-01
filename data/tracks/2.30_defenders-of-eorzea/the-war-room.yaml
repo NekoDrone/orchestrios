@@ -9,3 +9,7 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 26
 duration: "4:01"
+motifs:
+  - motifSlug: return-of-the-hero
+    # TODO: placeholder timestamp, listen and fix.
+    at: ["0:00-0:12"]

@@ -2,6 +2,7 @@ import { CountUp } from "#/components/animated/CountUp";
 import { TextLink } from "#/components/misc/TextLink";
 import type { SongbookStats } from "#/lib/data/get-songbook-stats";
 import { durationToNum } from "#/lib/utils";
+import { releasePatchLabel } from "#/lib/utils/release";
 import type { ReactNode } from "react";
 
 /*
@@ -46,6 +47,25 @@ export const SongbookCounters = ({ stats }: { stats: SongbookStats }) => {
                 </div>
             ))}
         </dl>
+    );
+};
+
+/** "Catalogued until 8.0 Evercold": how far into the game the songbook reaches. */
+export const SongbookCataloguedUntil = ({
+    stats
+}: {
+    stats: SongbookStats;
+}) => {
+    const { latestRelease } = stats;
+    if (!latestRelease) return null;
+
+    return (
+        <p className="text-center font-sans text-[12.5px] font-light uppercase tracking-[0.32em] indent-[0.32em] text-subtext">
+            Catalogued until{" "}
+            <span className="text-info underline decoration-info/50 underline-offset-4">
+                {releasePatchLabel(latestRelease)} {latestRelease.name}
+            </span>
+        </p>
     );
 };
 

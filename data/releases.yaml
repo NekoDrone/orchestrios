@@ -28,127 +28,127 @@
   name: Before the Fall
   year: 2015
   shorthand: ARR5
-- slug: 3.00_heavensward
-  name: Heavensward
-  year: 2015
-  shorthand: HW
-- slug: 3.10_as-goes-light-so-goes-darkness
-  name: As Goes Light, So Goes Darkness
-  year: 2015
-  shorthand: HW1
-- slug: 3.20_the-gears-of-change
-  name: The Gears of Change
-  year: 2016
-  shorthand: HW2
-- slug: 3.30_revenge-of-the-horde
-  name: Revenge of the Horde
-  year: 2016
-  shorthand: HW3
-- slug: 3.40_soul-surrender
-  name: Soul Surrender
-  year: 2016
-  shorthand: HW4
-- slug: 3.50_the-far-edge-of-fate
-  name: The Far Edge of Fate
-  year: 2017
-  shorthand: HW5
-- slug: 4.00_stormblood
-  name: Stormblood
-  year: 2017
-  shorthand: SB
-- slug: 4.10_the-legend-returns
-  name: The Legend Returns
-  year: 2017
-  shorthand: SB1
-- slug: 4.20_rise-of-a-new-sun
-  name: Rise of a New Sun
-  year: 2018
-  shorthand: SB2
-- slug: 4.30_under-the-moonlight
-  name: Under the Moonlight
-  year: 2018
-  shorthand: SB3
-- slug: 4.40_prelude-in-violet
-  name: Prelude in Violet
-  year: 2018
-  shorthand: SB4
-- slug: 4.50_a-requiem-for-heroes
-  name: A Requiem for Heroes
-  year: 2019
-  shorthand: SB5
-- slug: 5.00_shadowbringers
-  name: Shadowbringers
-  year: 2019
-  shorthand: SHB
-- slug: 5.10_vows-of-virtue-deeds-of-cruelty
-  name: Vows of Virtue, Deeds of Cruelty
-  year: 2019
-  shorthand: SHB1
-- slug: 5.20_echoes-of-a-fallen-star
-  name: Echoes of a Fallen Star
-  year: 2020
-  shorthand: SHB2
-- slug: 5.30_reflections-in-crystal
-  name: Reflections in Crystal
-  year: 2020
-  shorthand: SHB3
-- slug: 5.40_futures-rewritten
-  name: Futures Rewritten
-  year: 2020
-  shorthand: SHB4
-- slug: 5.50_death-unto-dawn
-  name: Death unto Dawn
-  year: 2021
-  shorthand: SHB5
-- slug: 6.00_endwalker
-  name: Endwalker
-  year: 2021
-  shorthand: EW
-- slug: 6.10_newfound-adventure
-  name: Newfound Adventure
-  year: 2022
-  shorthand: EW1
-- slug: 6.20_buried-memory
-  name: Buried Memory
-  year: 2022
-  shorthand: EW2
-- slug: 6.30_gods-revel-lands-tremble
-  name: Gods Revel, Lands Tremble
-  year: 2023
-  shorthand: EW3
-- slug: 6.40_the-dark-throne
-  name: The Dark Throne
-  year: 2023
-  shorthand: EW4
-- slug: 6.50_growing-light
-  name: Growing Light
-  year: 2023
-  shorthand: EW5
-- slug: 7.00_dawntrail
-  name: Dawntrail
-  year: 2024
-  shorthand: DT
-- slug: 7.10_crossroads
-  name: Crossroads
-  year: 2024
-  shorthand: DT1
-- slug: 7.20_seekers-of-eternity
-  name: Seekers of Eternity
-  year: 2025
-  shorthand: DT2
-- slug: 7.30_the-promise-of-tomorrow
-  name: The Promise of Tomorrow
-  year: 2025
-  shorthand: DT3
-- slug: 7.40_into-the-mist
-  name: Into the Mist
-  year: 2025
-  shorthand: DT4
-- slug: 7.50_trail-to-the-heavens
-  name: Trail to the Heavens
-  year: 2026
-  shorthand: DT5
-- slug: 8.00_evercold
-  name: Evercold
-  year: 2027
-  shorthand: EC
+# - slug: 3.00_heavensward
+#   name: Heavensward
+#   year: 2015
+#   shorthand: HW
+# - slug: 3.10_as-goes-light-so-goes-darkness
+#   name: As Goes Light, So Goes Darkness
+#   year: 2015
+#   shorthand: HW1
+# - slug: 3.20_the-gears-of-change
+#   name: The Gears of Change
+#   year: 2016
+#   shorthand: HW2
+# - slug: 3.30_revenge-of-the-horde
+#   name: Revenge of the Horde
+#   year: 2016
+#   shorthand: HW3
+# - slug: 3.40_soul-surrender
+#   name: Soul Surrender
+#   year: 2016
+#   shorthand: HW4
+# - slug: 3.50_the-far-edge-of-fate
+#   name: The Far Edge of Fate
+#   year: 2017
+#   shorthand: HW5
+# - slug: 4.00_stormblood
+#   name: Stormblood
+#   year: 2017
+#   shorthand: SB
+# - slug: 4.10_the-legend-returns
+#   name: The Legend Returns
+#   year: 2017
+#   shorthand: SB1
+# - slug: 4.20_rise-of-a-new-sun
+#   name: Rise of a New Sun
+#   year: 2018
+#   shorthand: SB2
+# - slug: 4.30_under-the-moonlight
+#   name: Under the Moonlight
+#   year: 2018
+#   shorthand: SB3
+# - slug: 4.40_prelude-in-violet
+#   name: Prelude in Violet
+#   year: 2018
+#   shorthand: SB4
+# - slug: 4.50_a-requiem-for-heroes
+#   name: A Requiem for Heroes
+#   year: 2019
+#   shorthand: SB5
+# - slug: 5.00_shadowbringers
+#   name: Shadowbringers
+#   year: 2019
+#   shorthand: SHB
+# - slug: 5.10_vows-of-virtue-deeds-of-cruelty
+#   name: Vows of Virtue, Deeds of Cruelty
+#   year: 2019
+#   shorthand: SHB1
+# - slug: 5.20_echoes-of-a-fallen-star
+#   name: Echoes of a Fallen Star
+#   year: 2020
+#   shorthand: SHB2
+# - slug: 5.30_reflections-in-crystal
+#   name: Reflections in Crystal
+#   year: 2020
+#   shorthand: SHB3
+# - slug: 5.40_futures-rewritten
+#   name: Futures Rewritten
+#   year: 2020
+#   shorthand: SHB4
+# - slug: 5.50_death-unto-dawn
+#   name: Death unto Dawn
+#   year: 2021
+#   shorthand: SHB5
+# - slug: 6.00_endwalker
+#   name: Endwalker
+#   year: 2021
+#   shorthand: EW
+# - slug: 6.10_newfound-adventure
+#   name: Newfound Adventure
+#   year: 2022
+#   shorthand: EW1
+# - slug: 6.20_buried-memory
+#   name: Buried Memory
+#   year: 2022
+#   shorthand: EW2
+# - slug: 6.30_gods-revel-lands-tremble
+#   name: Gods Revel, Lands Tremble
+#   year: 2023
+#   shorthand: EW3
+# - slug: 6.40_the-dark-throne
+#   name: The Dark Throne
+#   year: 2023
+#   shorthand: EW4
+# - slug: 6.50_growing-light
+#   name: Growing Light
+#   year: 2023
+#   shorthand: EW5
+# - slug: 7.00_dawntrail
+#   name: Dawntrail
+#   year: 2024
+#   shorthand: DT
+# - slug: 7.10_crossroads
+#   name: Crossroads
+#   year: 2024
+#   shorthand: DT1
+# - slug: 7.20_seekers-of-eternity
+#   name: Seekers of Eternity
+#   year: 2025
+#   shorthand: DT2
+# - slug: 7.30_the-promise-of-tomorrow
+#   name: The Promise of Tomorrow
+#   year: 2025
+#   shorthand: DT3
+# - slug: 7.40_into-the-mist
+#   name: Into the Mist
+#   year: 2025
+#   shorthand: DT4
+# - slug: 7.50_trail-to-the-heavens
+#   name: Trail to the Heavens
+#   year: 2026
+#   shorthand: DT5
+# - slug: 8.00_evercold
+#   name: Evercold
+#   year: 2027
+#   shorthand: EC

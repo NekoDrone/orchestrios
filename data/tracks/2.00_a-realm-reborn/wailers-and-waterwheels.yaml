@@ -10,3 +10,7 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 26
 duration: "11:26"
+motifs:
+  - motifSlug: return-of-the-hero
+    # TODO: placeholder timestamp, listen and fix.
+    at: ["0:00-0:12"]

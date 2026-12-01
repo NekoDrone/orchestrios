@@ -8,3 +8,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 13
 duration: "1:25"
+motifs:
+  - motifSlug: return-of-the-hero
+    at: ["1:16-1:25"]

@@ -1,4 +1,5 @@
 import {
+    SongbookCataloguedUntil,
     SongbookCounters,
     SongbookFacts
 } from "#/components/landing/SongbookStats";
@@ -47,7 +48,11 @@ function Home() {
                 <SongbookCounters stats={stats} />
             </section>
 
-            <div className="mt-24 pb-28">
+            <div className="mt-16">
+                <SongbookCataloguedUntil stats={stats} />
+            </div>
+
+            <div className="mt-16 pb-28">
                 <SongbookFacts stats={stats} />
             </div>
         </PageWrapper>

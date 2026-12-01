@@ -18,7 +18,7 @@ export const TrackMotifs = () => {
             {track.motifs.length > 0 ? (
                 <div className="divide-y divide-overlay-0 flex flex-col items-center">
                     {track.motifs.map((m) => {
-                        return <Motif motif={m} />;
+                        return <Motif key={m.motifSlug} motif={m} />;
                     })}
                 </div>
             ) : (
@@ -86,7 +86,10 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                 <div className="divide-x divide-subtext-0 flex py-1">
                     {motif.at.map(({ start, end }) => {
                         return (
-                            <span className="whitespace-nowrap font-mono text-xs text-subtext-1 px-2 first:pl-0 last:pr-0">
+                            <span
+                                key={`${start}-${end ?? ""}`}
+                                className="whitespace-nowrap font-mono text-xs text-subtext-1 px-2 first:pl-0 last:pr-0"
+                            >
                                 {numToDuration(start) +
                                     (end ? ` – ${numToDuration(end)}` : "")}
                             </span>
