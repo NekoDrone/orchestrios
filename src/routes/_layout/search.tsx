@@ -247,7 +247,7 @@ const NoResults = ({
             Every word has to match somewhere, so try fewer words. Think
             something is missing?{" "}
             <a
-                href="https://github.com/NekoDrone/parachoral"
+                href="https://github.com/NekoDrone/orchestrios"
                 className="text-accent hover:text-text transition-colors"
                 target="_blank"
                 rel="noreferrer"

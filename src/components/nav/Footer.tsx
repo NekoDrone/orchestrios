@@ -15,16 +15,15 @@ const BOOK_LINKS = [
 ] as const;
 
 const ELSEWHERE_LINKS = [
+    { label: "Square Enix", href: "https://www.finalfantasyxiv.com/" },
     {
-        label: "Destiny Music Archive (Unaffiliated)",
-        href: "https://www.youtube.com/@destiny_music_archive",
+        label: "Bluesky",
+        href: "https://bsky.app/profile/serenity.elpis.garden",
     },
-    { label: "Bungie", href: "https://www.bungie.net" },
-    { label: "Bluesky", href: "https://bsky.app/profile/parachoral.fm" },
-    { label: "Twitter (X)", href: "https://x.com/ParachoralFM" },
+    { label: "Twitter (X)", href: "https://x.com/the_goldweaver" },
     {
         label: "Source on GitHub",
-        href: "https://github.com/NekoDrone/parachoral",
+        href: "https://github.com/NekoDrone/orchestrios",
     },
 ] as const;
 
@@ -41,18 +40,15 @@ export const Footer = () => {
                     <div>
                         <Link
                             to="/"
-                            className="font-sans text-[13px] tracking-[0.34em] transition-colors duration-200 hover:text-accent-alt"
+                            className="font-sans text-[13px] uppercase tracking-[0.34em] text-info transition-colors duration-200 hover:text-accent-alt"
                         >
-                            PARACHORAL
-                            <span className="tracking-[0.2em] text-accent">
-                                .FM
-                            </span>
+                            Orchestrios
                         </Link>
                         <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-subtext-1">
-                            A songbook of the Destiny universe; an archive of
-                            every track, motif, and note built to remember our
-                            joy, grief, sorrow, anger, fear, knowledge, and
-                            hope.
+                            A songbook for the critically acclaimed MMORPG Final
+                            Fantasy XIV. Every track, motif, placement, and note
+                            is meticulously catalogued so that you can find
+                            exactly what tune is stuck in your head.
                         </p>
                         <p className="mt-3 text-sm italic text-subtext-0">
                             Inspired by the{" "}
@@ -112,20 +108,10 @@ export const Footer = () => {
                 </div>
                 <RuleMark />
                 <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-5 pt-8">
-                    <div className="max-w-[56ch] space-y-2.5">
-                        <p className="text-sm leading-relaxed text-subtext-1">
-                            All music © Bungie, Inc. Parachoral is an unofficial
-                            fan work. Entries link to official releases and the
-                            Destiny Music Archive; no full recordings are hosted
-                            here.
-                        </p>
-                        <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-subtext-0">
-                            Per Audacia ad Astra
-                        </p>
-                        <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-subtext-0">
-                            Ex Una Voce, Chorus
-                        </p>
-                    </div>
+                    <p className="max-w-[56ch] text-sm leading-relaxed text-subtext-1">
+                        All audio is © 2010 – 2024, Square Enix Co. Ltd.
+                        Orchestrios is unaffiliated fan work.
+                    </p>
                     <div className="flex items-end flex-col gap-2">
                         <p className="font-mono text-[12px] font-light tracking-[0.4em] text-subtext-0">
                             {toRomanYear(new Date())}

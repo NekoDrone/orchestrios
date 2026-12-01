@@ -1,8 +1,8 @@
+export const MOTHERCRYSTAL_ATMOSPHERE_COLOR = "#18a9f721";
+
 export const DEFAULT_ATMOSPHERE_COLOR = "rgba(97, 126, 180, 0.13)";
 
-export const DEFAULT_BOTTOM_ATMOSPHERE_COLOR = "#c7a65b12";
-
-export const MOTHERCRYSTAL_ATMOSPHERE_COLOR = "#18a9f721";
+export const DEFAULT_BOTTOM_ATMOSPHERE_COLOR = MOTHERCRYSTAL_ATMOSPHERE_COLOR;
 
 /** Per-release tint, keyed by release slug. Unlisted releases fall back to default. */
 export const RELEASE_ATMORPHSERE_COLOR: Record<string, string> = {} as const;

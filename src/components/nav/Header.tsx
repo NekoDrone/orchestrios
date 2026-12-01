@@ -49,10 +49,9 @@ export const Header = () => {
         <header className="flex max-w-full items-center gap-9 border-b border-overlay-1 px-7 py-5">
             <Link
                 to="/"
-                className="font-sans text-[13px] tracking-[0.34em] text-text"
+                className="font-sans text-[13px] uppercase tracking-[0.34em] text-info"
             >
-                PARACHORAL
-                <span className="tracking-[0.2em] text-accent">.FM</span>
+                Orchestrios
             </Link>
 
             <nav
