@@ -64,6 +64,11 @@ export function NotFound() {
                     )}
                 </div>
 
+                <p className="mt-3 text-sm italic text-subtext-0">
+                    Did you know that you can cast Return while in a dungeon?
+                    Try it!
+                </p>
+
                 <div className="mt-20">
                     <ArcEmblem />
                     <p className="mt-6 text-center font-serif text-[22px] italic tracking-wide text-info/80">
