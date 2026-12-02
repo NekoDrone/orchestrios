@@ -6,7 +6,7 @@ import {
     groupHits,
     searchSongbook,
 } from "#/lib/search/songbook";
-import { ArrowRightIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { useHotkeys } from "react-hotkeys-hook";
@@ -22,7 +22,38 @@ import type { KeyboardEvent } from "react";
 
 const PER_KIND = 2;
 
-export const HeaderSearch = () => {
+const VARIANTS = {
+    /** Compact field in the site header; results drop down to its right. */
+    header: {
+        field: "px-3 py-2",
+        input: "w-[168px] text-xs",
+        listbox: "right-0 w-[480px]",
+    },
+    /** Full-width field for use within a page, e.g. the landing callout. */
+    inline: {
+        field: "px-4 py-3 bg-surface/50 backdrop-blur-[2px]",
+        input: "min-w-0 flex-1 text-sm",
+        listbox: "inset-x-0",
+    },
+} as const;
+
+/**
+ * Quick search over the songbook, with a dropdown of the top hits per kind and
+ * a link through to the full results on `/search`.
+ *
+ * `shortcuts` binds ⌘K / Ctrl K and "/" to focus this field. Only one
+ * instance on a page should take them, which is the header's.
+ */
+export const SongbookSearch = ({
+    variant = "header",
+    shortcuts = false,
+    className = "",
+}: {
+    variant?: keyof typeof VARIANTS;
+    shortcuts?: boolean;
+    className?: string;
+}) => {
+    const styles = VARIANTS[variant];
     const navigate = useNavigate();
     const id = useId();
     const listboxId = `${id}-listbox`;
@@ -75,6 +106,7 @@ export const HeaderSearch = () => {
 
     // ⌘K / Ctrl K works everywhere, including while typing in a field.
     useHotkeys("meta+k, ctrl+k", focusInput, {
+        enabled: shortcuts,
         preventDefault: true,
         enableOnFormTags: true,
         enableOnContentEditable: true,
@@ -83,6 +115,7 @@ export const HeaderSearch = () => {
     // "/" only when not typing. Matched by produced key, regardless of the
     // modifiers a given keyboard layout needs to produce it.
     useHotkeys("/", focusInput, {
+        enabled: shortcuts,
         preventDefault: true,
         useKey: true,
         ignoreModifiers: true,
@@ -145,8 +178,17 @@ export const HeaderSearch = () => {
     };
 
     return (
-        <div ref={containerRef} className="relative hidden md:block">
-            <label className="flex items-center gap-2.5 border border-overlay-1 px-3 py-2 transition-colors duration-200 focus-within:border-accent/40">
+        <div ref={containerRef} className={`relative ${className}`}>
+            <label
+                className={`flex items-center gap-2.5 border border-overlay-1 transition-colors duration-200 focus-within:border-accent/40 ${styles.field}`}
+            >
+                {!shortcuts && (
+                    <MagnifyingGlassIcon
+                        aria-hidden
+                        size={14}
+                        className="shrink-0 text-subtext-0"
+                    />
+                )}
                 <input
                     ref={inputRef}
                     type="search"
@@ -159,7 +201,7 @@ export const HeaderSearch = () => {
                     aria-activedescendant={open ? optionId(active) : undefined}
                     autoComplete="off"
                     spellCheck={false}
-                    className="w-[168px] bg-transparent font-mono text-xs font-light text-text outline-none placeholder:text-subtext-0"
+                    className={`bg-transparent font-mono font-light text-text outline-none placeholder:text-subtext-0 ${styles.input}`}
                     value={query}
                     onChange={(e) => {
                         setQuery(e.target.value);
@@ -174,9 +216,11 @@ export const HeaderSearch = () => {
                     }}
                     onKeyDown={onKeyDown}
                 />
-                <kbd className="border border-overlay-1 px-1.5 font-mono text-[10px] text-subtext-0 whitespace-nowrap">
-                    {shortcut}
-                </kbd>
+                {shortcuts && (
+                    <kbd className="border border-overlay-1 px-1.5 font-mono text-[10px] text-subtext-0 whitespace-nowrap">
+                        {shortcut}
+                    </kbd>
+                )}
             </label>
 
             <AnimatePresence>
@@ -189,7 +233,7 @@ export const HeaderSearch = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.1, ease: "easeOut" }}
-                        className="absolute right-0 top-full z-50 mt-2 w-[480px] max-h-[min(70vh,640px)] overflow-y-auto border border-overlay-1 bg-surface0 shadow-xl"
+                        className={`absolute top-full z-50 mt-2 max-h-[min(70vh,640px)] overflow-y-auto border border-overlay-1 bg-surface0 text-left shadow-xl ${styles.listbox}`}
                     >
                         {groups.length === 0 && (
                             <p className="m-0 px-4 py-5 italic text-[16px] text-subtext-1">
@@ -271,7 +315,7 @@ export const HeaderSearch = () => {
                                         : `See all ${hits.length} ${hits.length === 1 ? "result" : "results"}`}
                                     <ArrowRightIcon size={10} />
                                 </span>
-                                <span className="font-mono text-[10px] tracking-normal normal-case text-subtext-0">
+                                <span className="hidden font-mono text-[10px] tracking-normal normal-case text-subtext-0 sm:inline">
                                     ↑↓ move · ↵ open · ⇧↵ all
                                 </span>
                             </Link>

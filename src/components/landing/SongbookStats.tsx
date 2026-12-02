@@ -84,7 +84,7 @@ const buildFacts = (stats: SongbookStats): Array<Fact> => {
                 <>
                     The longest piece in the songbook is{" "}
                     <TextLink
-                        to="/track/$trackSlug"
+                        to="/tracks/$trackSlug"
                         params={{ trackSlug: longest.slug }}
                     >
                         {longest.title}
@@ -99,7 +99,7 @@ const buildFacts = (stats: SongbookStats): Array<Fact> => {
             text: (
                 <>
                     <TextLink
-                        to="/track/$trackSlug"
+                        to="/tracks/$trackSlug"
                         params={{ trackSlug: shortest.slug }}
                     >
                         {shortest.title}
@@ -129,7 +129,7 @@ const buildFacts = (stats: SongbookStats): Array<Fact> => {
                     <>
                         different tracks use{" "}
                         <TextLink
-                            to="/motif/$motifSlug"
+                            to="/motifs/$motifSlug"
                             params={{ motifSlug: topMotif.slug }}
                         >
                             {topMotif.name}

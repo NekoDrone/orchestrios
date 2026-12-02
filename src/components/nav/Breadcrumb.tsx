@@ -11,7 +11,6 @@ const PathsToCrumb: Record<string, string> = {
     activities: "by activity",
     about: "about the songbook",
     search: "search the songbook",
-    track: "",
 } as const;
 type PathsToCrumb = Enumify<typeof PathsToCrumb>;
 
@@ -19,8 +18,8 @@ export const Breadcrumb = () => {
     const { pathname } = useLocation();
     const segments = pathname.split("/").filter((p) => p.length > 0);
     const breadcrumbText: Array<string> = [];
-    if (segments.some((s) => s === "track" && segments.length > 1)) {
-        const trackIndex = segments.findIndex((s) => s === "track");
+    if (segments[0] === "tracks" && segments.length > 1) {
+        const trackIndex = 0;
         const track = getTrackBySlug(segments[trackIndex + 1]);
         if (!track.ok)
             throw new Error(
@@ -36,13 +35,7 @@ export const Breadcrumb = () => {
         .concat(
             pathname
                 .split("/")
-                .map((p) => {
-                    const text = PathsToCrumb[p] ?? "";
-                    if (p === "track") {
-                        return text;
-                    }
-                    return text;
-                })
+                .map((p) => PathsToCrumb[p] ?? "")
                 .filter((p) => p.length > 0),
         )
         .concat(breadcrumbText);

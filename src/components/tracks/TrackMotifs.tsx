@@ -4,7 +4,7 @@ import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { getTrackCountByMotifSlug } from "#/lib/data/get-track-count-by-motif-slug";
 import { unwrapOr } from "#/lib/result";
 import type { TrackMotifResolved } from "#/lib/types/data/track";
-import { Route } from "#/routes/_layout/track/$trackSlug";
+import { Route } from "#/routes/_layout/tracks/$trackSlug";
 import { numToDuration } from "#/lib/utils";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
@@ -62,7 +62,7 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                     )}
                     <Link
                         className="text-2xl hover:text-accent transition-colors pb-1"
-                        to="/motif/$motifSlug"
+                        to="/motifs/$motifSlug"
                         params={{ motifSlug: motif.motifSlug }}
                     >
                         {motif.motif.name}
@@ -101,7 +101,7 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                 </div>
                 <Link
                     className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 pb-1 pt-3 hover:text-accent flex gap-1 items-center"
-                    to="/motif/$motifSlug"
+                    to="/motifs/$motifSlug"
                     params={{ motifSlug: motif.motifSlug }}
                 >
                     <span>

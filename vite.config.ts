@@ -17,7 +17,25 @@ import { slugFromPath } from "./src/lib/utils/data";
 // Enumerate every track from the data directory instead — build-time only.
 // Mirrors the globs in `src/lib/load.ts`, including stray (release-less) tracks.
 const trackPages = globSync(["data/tracks/*/*.yaml", "data/tracks/*.yaml"]).map(
-    (path) => ({ path: `/track/${slugFromPath(path)}` }),
+    (path) => ({ path: `/tracks/${slugFromPath(path)}` }),
+);
+
+// Folder index routes (`_layout/tracks/index.tsx`) are discovered with a
+// trailing slash (`/tracks/`), but the site serves them without one (Cloudflare
+// drops it, and every link omits it). Prerender and list the slashless URL, and
+// claim the slashed one so discovery doesn't add it to the sitemap as well.
+const folderIndexPages = globSync("src/routes/_layout/*/index.tsx").flatMap(
+    (file) => {
+        const path = `/${file.split("/").at(-2)}`;
+        return [
+            { path },
+            {
+                path: `${path}/`,
+                prerender: { enabled: false },
+                sitemap: { exclude: true },
+            },
+        ];
+    },
 );
 
 const config = defineConfig({
@@ -48,7 +66,7 @@ const config = defineConfig({
                 failOnError: true,
                 autoStaticPathsDiscovery: true,
             },
-            pages: trackPages,
+            pages: [...folderIndexPages, ...trackPages],
             sitemap: { host: "https://orchestrios.elpis.garden" },
         }),
         viteReact(),

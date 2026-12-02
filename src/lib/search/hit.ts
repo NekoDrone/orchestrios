@@ -7,17 +7,17 @@ export const hitLinkOptions = (doc: SongbookDocument) => {
     switch (doc.kind) {
         case "track":
             return linkOptions({
-                to: "/track/$trackSlug",
+                to: "/tracks/$trackSlug",
                 params: { trackSlug: doc.slug },
             });
         case "motif":
             return linkOptions({
-                to: "/motif/$motifSlug",
+                to: "/motifs/$motifSlug",
                 params: { motifSlug: doc.slug },
             });
         case "activity":
             return linkOptions({
-                to: "/activity/$activitySlug",
+                to: "/activities/$activitySlug",
                 params: { activitySlug: doc.slug },
             });
     }

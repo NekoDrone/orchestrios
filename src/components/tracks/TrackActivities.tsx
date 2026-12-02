@@ -4,7 +4,7 @@ import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { getReleaseBySlug } from "#/lib/data/get-release-by-slug";
 import { unwrap } from "#/lib/result";
 import { humaniseSourceType } from "#/lib/utils/data";
-import { Route } from "#/routes/_layout/track/$trackSlug";
+import { Route } from "#/routes/_layout/tracks/$trackSlug";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
@@ -34,7 +34,7 @@ const PlaysIn = () => {
                             className="border border-overlay-0 bg-surface0 px-4 py-4 flex flex-col gap-1"
                         >
                             <Link
-                                to="/activity/$activitySlug"
+                                to="/activities/$activitySlug"
                                 params={{ activitySlug: a.activitySlug }}
                                 className="hover:text-accent transition-colors text-lg"
                             >
@@ -50,7 +50,7 @@ const PlaysIn = () => {
                             {/* FIXME: this is pointing to an activity where it should be pointing to a release instead. */}
                             <Link
                                 className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 py-1 hover:text-accent flex gap-1 items-center"
-                                to="/activity/$activitySlug"
+                                to="/activities/$activitySlug"
                                 params={{ activitySlug: activityRelease.slug }}
                             >
                                 <span>See more</span>

@@ -43,7 +43,7 @@ export const TrackRow = ({
                     </span>
                     <span className="font-serif text-[20px] leading-tight transition-colors w-64">
                         <Link
-                            to="/track/$trackSlug"
+                            to="/tracks/$trackSlug"
                             params={{ trackSlug: track.slug }}
                             className=" hover:text-accent transition-colors"
                         >
@@ -132,7 +132,7 @@ export const TrackRow = ({
                                                         </span>
                                                         {motifResolved.ok && (
                                                             <Link
-                                                                to="/motif/$motifSlug"
+                                                                to="/motifs/$motifSlug"
                                                                 params={{
                                                                     motifSlug:
                                                                         m.motifSlug,

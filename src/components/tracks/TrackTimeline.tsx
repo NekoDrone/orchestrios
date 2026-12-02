@@ -1,7 +1,7 @@
 import { SectionHead } from "#/components/misc/SectionHead";
 import { Tooltip } from "#/components/misc/Tooltip";
 import { durationToNum, numToDuration } from "#/lib/utils";
-import { Route } from "#/routes/_layout/track/$trackSlug";
+import { Route } from "#/routes/_layout/tracks/$trackSlug";
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 
@@ -92,7 +92,7 @@ export const TrackTimeline = () => {
                                     ) : (
                                         <Link
                                             className="pl-3 font-sans uppercase tracking-[0.2em] text-subtext-0 text-[10px] leading-snug wrap-break-word hover:text-accent transition-colors"
-                                            to="/motif/$motifSlug"
+                                            to="/motifs/$motifSlug"
                                             params={{ motifSlug: m.motifSlug }}
                                         >
                                             {m.motif.name}

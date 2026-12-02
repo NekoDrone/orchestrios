@@ -16,7 +16,7 @@ import {
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Fragment } from "react/jsx-runtime";
 
-export const Route = createFileRoute("/_layout/track/$trackSlug")({
+export const Route = createFileRoute("/_layout/tracks/$trackSlug")({
     loader: ({ params }) => {
         const track = getTrackBySlug(params.trackSlug);
         if (!track.ok)
@@ -118,7 +118,7 @@ function RouteComponent() {
                             <span>
                                 Origin of:{" "}
                                 <Link
-                                    to="/motif/$motifSlug"
+                                    to="/motifs/$motifSlug"
                                     params={{
                                         motifSlug:
                                             track.motifs.find((m) => m.origin)

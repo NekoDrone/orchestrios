@@ -1,5 +1,5 @@
 import { groupCredits, joinAmpersand } from "#/lib/utils/credits";
-import { Route } from "#/routes/_layout/track/$trackSlug";
+import { Route } from "#/routes/_layout/tracks/$trackSlug";
 import { Fragment } from "react";
 
 /** The credits line under a track's title, one group per distinct set of roles. */

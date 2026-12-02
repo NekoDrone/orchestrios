@@ -7,6 +7,7 @@ import { ArcEmblem } from "#/components/misc/ArcEmblem";
 import { ArcRule } from "#/components/misc/ArcRule";
 import { TextLink } from "#/components/misc/TextLink";
 import { PageWrapper } from "#/components/page/PageWrapper";
+import { SongbookSearch } from "#/components/search/SongbookSearch";
 import { getSongbookStats } from "#/lib/data/get-songbook-stats";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -42,6 +43,13 @@ function Home() {
                     that get stuck in your head when you're running around
                     the critically acclaimed MMORPG Final Fantasy XIV.
                 </p>
+            </section>
+
+            <section
+                aria-label="Search the songbook"
+                className="mx-auto mt-12 max-w-[480px]"
+            >
+                <SongbookSearch variant="inline" />
             </section>
 
             <section aria-label="The songbook in numbers" className="mt-20">

@@ -1,5 +1,5 @@
 import { DropdownModal } from "#/components/dropdown/DropdownModal";
-import { HeaderSearch } from "#/components/search/HeaderSearch";
+import { SongbookSearch } from "#/components/search/SongbookSearch";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -97,7 +97,7 @@ export const Header = () => {
                 )}
             </nav>
 
-            <HeaderSearch />
+            <SongbookSearch shortcuts className="hidden md:block" />
             <Link
                 to="/search"
                 aria-label="Search the songbook"
