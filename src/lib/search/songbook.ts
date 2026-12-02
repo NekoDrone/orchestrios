@@ -294,7 +294,8 @@ const activityDocuments = (): Array<ActivityDocument> =>
                     "Description",
                     activity.description,
                     WEIGHT.prose
-                )
+                ),
+                ...field("notes", "Notes", activity.notes, WEIGHT.note)
             ],
             meta: {
                 type: activity.type,

@@ -5,6 +5,7 @@ import { TextLink } from "#/components/misc/TextLink";
 import { MotifAppearances } from "#/components/motifs/MotifAppearances";
 import { MotifRelated } from "#/components/motifs/MotifRelated";
 import { MotifSource } from "#/components/motifs/MotifSource";
+import { HeroStat, HeroStatUnit } from "#/components/page/HeroStat";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { getMotifSummaryBySlug } from "#/lib/data/get-motif-summaries";
 import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
@@ -15,7 +16,6 @@ import {
 } from "#/lib/utils/color";
 import { releaseLogo } from "#/lib/utils/release";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 
 export const Route = createFileRoute("/_layout/motifs/$motifSlug")({
     loader: ({ params }) => {
@@ -107,19 +107,19 @@ function RouteComponent() {
                     </div>
                     <div className="h-full flex flex-col gap-10">
                         <dl className="m-0 border-l border-text/13 pl-6">
-                            <Stat label="Heard in">
+                            <HeroStat label="Heard in">
                                 <CountUp
                                     to={appearances.length}
                                     duration={1}
                                     startOnView={false}
                                     locale="en"
                                 />
-                                <Unit>
+                                <HeroStatUnit>
                                     {appearances.length === 1
                                         ? "track"
                                         : "tracks"}
-                                </Unit>
-                            </Stat>
+                                </HeroStatUnit>
+                            </HeroStat>
                         </dl>
                         {/* The logo takes whatever height the notes leave, centred in it. */}
                         {logo && (
@@ -149,23 +149,6 @@ function RouteComponent() {
 /** The small line above the title: "Motif ◆ Source · ARR-015". */
 const EYEBROW =
     "self-start inline-flex flex-wrap gap-x-4 gap-y-1 items-center font-sans font-light text-[11px] uppercase tracking-[0.42em]";
-
-const Stat = ({ label, children }: { label: string; children: ReactNode }) => (
-    <div className="flex flex-col gap-1">
-        <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-subtext-0">
-            {label}
-        </dt>
-        <dd className="m-0 font-serif text-[30px] leading-none flex items-baseline gap-2">
-            {children}
-        </dd>
-    </div>
-);
-
-const Unit = ({ children }: { children: ReactNode }) => (
-    <span className="font-serif italic text-[17px] text-subtext-1">
-        {children}
-    </span>
-);
 
 function MotifNotFound() {
     return (

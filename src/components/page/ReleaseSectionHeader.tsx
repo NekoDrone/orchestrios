@@ -10,7 +10,8 @@ export const ReleaseSectionHeader = ({
     year,
     children
 }: {
-    label: string;
+    /** The short code before the name, e.g. a patch number. Left out when not given. */
+    label?: string;
     name: string;
     year?: number;
     /** The tally on the right, e.g. "12 tracks · 1 source". */
@@ -18,9 +19,11 @@ export const ReleaseSectionHeader = ({
 }) => {
     return (
         <header className="flex align-baseline items-center gap-4 mb-2">
-            <span className="text-accent font-mono w-16 shrink-0 text-[13px]">
-                {label}
-            </span>
+            {label !== undefined && (
+                <span className="text-accent font-mono w-16 shrink-0 text-[13px]">
+                    {label}
+                </span>
+            )}
             {/* TODO: Resolve full release object, then change this h2 to a link component that brings you to the release page. */}
             <h2 className="font-medium text-2xl m-0">{name}</h2>
             {year !== undefined && (

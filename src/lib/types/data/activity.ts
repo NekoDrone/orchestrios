@@ -17,12 +17,19 @@ export const Activity = z.object({
         "gold-saucer",
         "menu",
         "cinematic",
-        "other",
+        "other"
     ]),
+    /** The game's own text for the activity, quoted as-is. */
     flavorText: z.string().optional(),
+    /** One or two lines, shown wherever the activity is listed. */
     description: z.string().optional(),
+    /**
+     * Longer prose about the activity, shown only on its own page. Paragraphs are
+     * separated by a blank line, so write it as a YAML block scalar (`notes: |`).
+     */
+    notes: z.string().optional(),
     releaseSlug: z.string(),
-    parentActivitySlug: z.string().optional(),
+    parentActivitySlug: z.string().optional()
 });
 
 export type Activity = z.infer<typeof Activity>;
