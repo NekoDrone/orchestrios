@@ -10,11 +10,12 @@ export function getRouter() {
         defaultViewTransition: {
             types: ({ fromLocation, toLocation }) => {
                 if (!fromLocation) return ["slide-none"];
+                if (fromLocation.pathname === toLocation.pathname) return false;
                 const from = fromLocation.state.__TSR_index;
                 const to = toLocation.state.__TSR_index;
                 return [from > to ? "slide-right" : "slide-left"];
-            },
-        },
+            }
+        }
     });
 
     return router;

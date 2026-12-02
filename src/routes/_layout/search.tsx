@@ -1,6 +1,5 @@
 import { Diamond } from "#/components/misc/Diamond";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
-import { Breadcrumb } from "#/components/nav/Breadcrumb";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { SearchResult } from "#/components/search/SearchResult";
 import {
@@ -8,7 +7,7 @@ import {
     SEARCH_KIND_LABEL,
     groupHits,
     isSearchKind,
-    searchSongbook,
+    searchSongbook
 } from "#/lib/search/songbook";
 import type { SearchKind, SongbookHit } from "#/lib/search/songbook";
 import { createFileRoute, useHydrated } from "@tanstack/react-router";
@@ -24,13 +23,11 @@ export const Route = createFileRoute("/_layout/search")({
                 String(search.q) !== ""
                 ? String(search.q)
                 : undefined,
-        type: isSearchKind(search.type) ? search.type : undefined,
+        type: isSearchKind(search.type) ? search.type : undefined
     }),
     head: () => ({ meta: [{ title: "Orchestrios - Search" }] }),
-    component: RouteComponent,
+    component: RouteComponent
 });
-
-const SUGGESTIONS = ["Guardian", "Vault of Glass", "Salvatori", "Tribulation"];
 
 function RouteComponent() {
     const navigate = Route.useNavigate();
@@ -47,14 +44,14 @@ function RouteComponent() {
         setDraft(value);
         void navigate({
             search: (prev: any) => ({ ...prev, q: value || undefined }),
-            replace: true,
+            replace: true
         });
     };
 
     const setType = (value: SearchKind | undefined) =>
         void navigate({
             search: (prev: any) => ({ ...prev, type: value }),
-            replace: true,
+            replace: true
         });
 
     const deferredQuery = useDeferredValue(q);
@@ -68,18 +65,13 @@ function RouteComponent() {
 
     return (
         <PageWrapper variant="half">
-            <Breadcrumb />
             <section className="pt-8 max-w-[1080px]">
-                <p className="font-light font-sans text-accent uppercase tracking-[0.42em] text-[11px] m-0">
-                    Searching
-                </p>
                 <h1 className="font-medium text-[42px] tracking-wide">
-                    The Songbook
+                    Search
                 </h1>
                 <p className="text-[18px] text-subtext-1 max-w-xl">
-                    Every track, motif and activity, and everything written
-                    about them: composers, albums, the moments a track plays in,
-                    and each note in the margins.
+                    Search is fuzzy, and works across
+                    multiple categories at the same time.
                 </p>
 
                 <label className="flex items-center gap-3 mt-8 border border-text/13 bg-surface0/50 px-4 py-3.5 transition-colors duration-200 ease-[ease] focus-within:border-accent/40">
@@ -121,9 +113,7 @@ function RouteComponent() {
             </section>
 
             <section className="pt-10 pb-24" aria-live="polite">
-                {q === "" ? (
-                    <Suggestions onPick={setQuery} />
-                ) : shown.length === 0 ? (
+                {q === "" ? null : shown.length === 0 ? (
                     <NoResults query={q} filtered={hits.length > 0} />
                 ) : type ? (
                     <ResultList hits={shown} />
@@ -147,7 +137,7 @@ const KindFilter = ({
     label,
     count,
     active,
-    onSelect,
+    onSelect
 }: {
     label: string;
     count: number;
@@ -175,7 +165,7 @@ const KindFilter = ({
 
 const ResultGroup = ({
     kind,
-    hits,
+    hits
 }: {
     kind: SearchKind;
     hits: Array<SongbookHit>;
@@ -211,29 +201,9 @@ const ResultList = ({ hits }: { hits: Array<SongbookHit> }) => (
     </ul>
 );
 
-const Suggestions = ({ onPick }: { onPick: (query: string) => void }) => (
-    <div className="text-subtext-1 text-[18px]">
-        <p className="m-0">
-            Try a title, a composer, a motif, or somewhere a track is heard.
-        </p>
-        <div className="flex flex-wrap gap-2 mt-4">
-            {SUGGESTIONS.map((s) => (
-                <button
-                    key={s}
-                    type="button"
-                    onClick={() => onPick(s)}
-                    className="appearance-none bg-transparent border border-text/13 px-3 py-1.5 font-mono text-[12px] text-subtext-1 transition-colors duration-200 hover:border-accent/40 hover:text-accent"
-                >
-                    {s}
-                </button>
-            ))}
-        </div>
-    </div>
-);
-
 const NoResults = ({
     query,
-    filtered,
+    filtered
 }: {
     query: string;
     filtered: boolean;

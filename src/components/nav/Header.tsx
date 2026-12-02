@@ -26,7 +26,7 @@ const BROWSE_BY_NAV_ITEMS: Array<NavItemLink> = [
     { label: "Motif", href: "/motifs", type: "link" },
     { label: "Activity", href: "/activities", type: "link" },
     { label: "Release", href: "/releases", type: "link" },
-    { label: "Album", href: "albums", type: "link" },
+    { label: "Album", href: "/albums", type: "link" },
 ];
 
 const NAV_ITEMS: Array<NavItem> = [
