@@ -1,0 +1,8 @@
+title: Steel Reason
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 99
+duration: "4:16"
+playsIn:
+  - activitySlug: the-praetorium
+    note: Boss 2

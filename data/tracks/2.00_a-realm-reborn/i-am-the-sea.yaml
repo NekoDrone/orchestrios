@@ -11,3 +11,6 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 17
 duration: "13:58"
+playsIn:
+  - activitySlug: limsa-lominsa
+    note: Day

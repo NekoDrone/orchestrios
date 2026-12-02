@@ -16,3 +16,6 @@ duration: "11:24"
 motifs:
   - motifSlug: return-of-the-hero
     at: ["2:52-3:04"]
+playsIn:
+  - activitySlug: uldah
+    note: Day

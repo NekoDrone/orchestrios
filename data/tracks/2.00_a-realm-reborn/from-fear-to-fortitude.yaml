@@ -12,3 +12,6 @@ duration: "4:21"
 motifs:
   - motifSlug: return-of-the-hero
     at: ["2:23-2:35"]
+playsIn:
+  - activitySlug: sastasha-hard
+    note: Mid-boss

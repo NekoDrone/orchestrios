@@ -10,3 +10,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 108
 duration: "4:36"
+playsIn:
+  - activitySlug: the-praetorium
+    note: Final boss

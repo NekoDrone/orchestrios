@@ -8,3 +8,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 33
 duration: "1:34"
+playsIn:
+  - activitySlug: sastasha
+    note: Tween

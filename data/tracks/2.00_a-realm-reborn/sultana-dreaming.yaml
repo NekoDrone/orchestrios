@@ -12,3 +12,6 @@ duration: "7:05"
 motifs:
   - motifSlug: return-of-the-hero
     at: ["4:00-4:23"]
+playsIn:
+  - activitySlug: uldah
+    note: Night

@@ -9,3 +9,6 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 31
 duration: "4:24"
+playsIn:
+  - activitySlug: gridania
+    note: Night

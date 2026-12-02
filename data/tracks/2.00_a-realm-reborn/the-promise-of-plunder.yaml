@@ -10,3 +10,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 34
 duration: "3:48"
+playsIn:
+  - activitySlug: sastasha
+    note: Battle

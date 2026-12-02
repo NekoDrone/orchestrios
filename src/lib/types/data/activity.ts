@@ -3,7 +3,8 @@ import { z } from "zod";
 export const Activity = z.object({
     name: z.string(),
     type: z.enum([
-        "zone", // field areas, cities, housing
+        "city", // city-states and sanctuaries (e.g. Gridania, Idyllshire)
+        "zone", // field areas, housing
         "dungeon",
         "trial",
         "raid", // 8-man; normal and savage share music

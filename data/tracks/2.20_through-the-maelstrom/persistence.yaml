@@ -8,3 +8,6 @@ composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
 order: 4
 duration: "1:36"
+playsIn:
+  - activitySlug: hullbreaker-isle
+    note: Mid-boss

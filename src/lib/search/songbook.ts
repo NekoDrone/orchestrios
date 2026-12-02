@@ -4,13 +4,13 @@ import {
     albumsMap,
     motifsMap,
     motifsParsed,
-    tracksParsed,
+    tracksParsed
 } from "#/lib/load";
 import { buildIndex, search } from "#/lib/search/engine";
 import type {
     SearchDocument,
     SearchField,
-    SearchHit,
+    SearchHit
 } from "#/lib/search/engine";
 import type { Activity } from "#/lib/types/data/activity";
 import type { Release } from "#/lib/types/data/releases";
@@ -24,13 +24,14 @@ export const SEARCH_KIND_LABEL: Record<
 > = {
     track: { singular: "Track", plural: "Tracks" },
     motif: { singular: "Motif", plural: "Motifs" },
-    activity: { singular: "Activity", plural: "Activities" },
+    activity: { singular: "Activity", plural: "Activities" }
 };
 
 export const isSearchKind = (value: unknown): value is SearchKind =>
     SEARCH_KINDS.includes(value as SearchKind);
 
 export const ACTIVITY_TYPE_LABEL: Record<Activity["type"], string> = {
+    city: "City",
     zone: "Zone",
     dungeon: "Dungeon",
     trial: "Trial",
@@ -44,7 +45,26 @@ export const ACTIVITY_TYPE_LABEL: Record<Activity["type"], string> = {
     "gold-saucer": "Gold Saucer",
     menu: "Menu",
     cinematic: "Cinematic",
-    other: "Other",
+    other: "Other"
+};
+
+/** Headings for a group of one type, e.g. on the activities page. */
+export const ACTIVITY_TYPE_PLURAL: Record<Activity["type"], string> = {
+    city: "Cities",
+    zone: "Zones",
+    dungeon: "Dungeons",
+    trial: "Trials",
+    raid: "Raids",
+    "alliance-raid": "Alliance Raids",
+    ultimate: "Ultimates",
+    "deep-dungeon": "Deep Dungeons",
+    "field-operation": "Field Operations",
+    "solo-duty": "Solo Duties",
+    pvp: "PvP",
+    "gold-saucer": "Gold Saucer",
+    menu: "Menus",
+    cinematic: "Cinematics",
+    other: "Other"
 };
 
 const WEIGHT = {
@@ -55,7 +75,7 @@ const WEIGHT = {
     related: 4,
     context: 3,
     prose: 2,
-    note: 1.5,
+    note: 1.5
 } as const;
 
 type WithSlug = { slug: string };
@@ -101,7 +121,7 @@ const field = (
     key: string,
     label: string,
     text: string | undefined,
-    weight: number,
+    weight: number
 ): Array<SearchField> =>
     text && text.trim().length > 0 ? [{ key, label, text, weight }] : [];
 
@@ -118,19 +138,14 @@ const trackDocuments = (): Array<TrackDocument> =>
             return [
                 ...field("motif", "Motif", motif.name, WEIGHT.related),
                 ...motif.aka.flatMap((aka) =>
-                    field(
-                        "motif",
-                        `Motif (${motif.name})`,
-                        aka,
-                        WEIGHT.context,
-                    ),
+                    field("motif", `Motif (${motif.name})`, aka, WEIGHT.context)
                 ),
                 ...field(
                     "motif-note",
                     `${motif.name} motif`,
                     m.note,
-                    WEIGHT.note,
-                ),
+                    WEIGHT.note
+                )
             ];
         });
 
@@ -145,8 +160,8 @@ const trackDocuments = (): Array<TrackDocument> =>
                     "activity-note",
                     `In ${activity.name}`,
                     p.note,
-                    WEIGHT.note,
-                ),
+                    WEIGHT.note
+                )
             ];
         });
 
@@ -155,8 +170,8 @@ const trackDocuments = (): Array<TrackDocument> =>
                 "album",
                 "Album",
                 albumsMap.get(a.albumSlug)?.title,
-                WEIGHT.context,
-            ),
+                WEIGHT.context
+            )
         );
 
         return {
@@ -167,7 +182,7 @@ const trackDocuments = (): Array<TrackDocument> =>
                 ...field("title", "Title", track.title, WEIGHT.name),
                 ...field("catalogue", "Catalogue no.", code, WEIGHT.catalogue),
                 ...track.composers.flatMap((c) =>
-                    field("composer", "Composer", c, WEIGHT.composer),
+                    field("composer", "Composer", c, WEIGHT.composer)
                 ),
                 ...motifFields,
                 ...activityFields,
@@ -175,15 +190,15 @@ const trackDocuments = (): Array<TrackDocument> =>
                     "release",
                     "Release",
                     track.release.name,
-                    WEIGHT.context,
+                    WEIGHT.context
                 ),
                 ...albumFields,
                 ...field(
                     "description",
                     "Description",
                     track.description,
-                    WEIGHT.prose,
-                ),
+                    WEIGHT.prose
+                )
             ],
             meta: {
                 code,
@@ -192,19 +207,19 @@ const trackDocuments = (): Array<TrackDocument> =>
                 duration: track.duration,
                 hasOrigin: track.motifs.some((m) => m.origin),
                 motifCount: track.motifs.length,
-                heardIn: activityNames[0],
+                heardIn: activityNames[0]
             },
-            slug: track.slug,
+            slug: track.slug
         };
     });
 
 const motifDocuments = (): Array<MotifDocument> =>
     motifsParsed.map((motif): MotifDocument => {
         const tracks = tracksParsed.filter((t) =>
-            t.motifs.some((m) => m.motifSlug === motif.slug),
+            t.motifs.some((m) => m.motifSlug === motif.slug)
         );
         const originTrack = tracks.find((t) =>
-            t.motifs.some((m) => m.motifSlug === motif.slug && m.origin),
+            t.motifs.some((m) => m.motifSlug === motif.slug && m.origin)
         );
 
         return {
@@ -214,36 +229,36 @@ const motifDocuments = (): Array<MotifDocument> =>
             fields: [
                 ...field("title", "Name", motif.name, WEIGHT.name),
                 ...motif.aka.flatMap((aka) =>
-                    field("aka", "Also known as", aka, WEIGHT.alias),
+                    field("aka", "Also known as", aka, WEIGHT.alias)
                 ),
                 ...motif.related.flatMap((r) =>
                     field(
                         "related",
                         `Related (${r.relation})`,
                         motifsMap.get(r.motifSlug)?.name,
-                        WEIGHT.context,
-                    ),
+                        WEIGHT.context
+                    )
                 ),
                 ...field(
                     "origin",
                     "Source",
                     originTrack?.title,
-                    WEIGHT.context,
+                    WEIGHT.context
                 ),
                 ...field(
                     "description",
                     "Description",
                     motif.description,
-                    WEIGHT.prose,
+                    WEIGHT.prose
                 ),
-                ...field("notes", "Notes", motif.notes, WEIGHT.note),
+                ...field("notes", "Notes", motif.notes, WEIGHT.note)
             ],
             meta: {
                 aka: motif.aka,
                 trackCount: tracks.length,
-                originTrack: originTrack?.title,
+                originTrack: originTrack?.title
             },
-            slug: motif.slug,
+            slug: motif.slug
         };
     });
 
@@ -265,64 +280,61 @@ const activityDocuments = (): Array<ActivityDocument> =>
                     "flavor",
                     "Flavor text",
                     activity.flavorText,
-                    WEIGHT.related,
+                    WEIGHT.related
                 ),
                 ...field("parent", "Part of", parent?.name, WEIGHT.context),
                 ...field(
                     "release",
                     "Release",
                     activity.release.name,
-                    WEIGHT.context,
+                    WEIGHT.context
                 ),
                 ...field(
                     "description",
                     "Description",
                     activity.description,
-                    WEIGHT.prose,
-                ),
+                    WEIGHT.prose
+                )
             ],
             meta: {
                 type: activity.type,
                 typeLabel,
-                release: activity.release,
+                release: activity.release
             },
-            slug: activity.slug,
+            slug: activity.slug
         };
     });
 
 export const songbookDocuments: ReadonlyArray<SongbookDocument> = [
     ...trackDocuments(),
     ...motifDocuments(),
-    ...activityDocuments(),
+    ...activityDocuments()
 ];
 
 export const songbookIndex = buildIndex(songbookDocuments);
 
 export const searchSongbook = (
     query: string,
-    {
-        kinds,
-        limit,
-    }: { kinds?: ReadonlyArray<SearchKind>; limit?: number } = {},
+    { kinds, limit }: { kinds?: ReadonlyArray<SearchKind>; limit?: number } = {}
 ): Array<SongbookHit> =>
     search(songbookIndex, query, {
         filter: kinds ? (doc) => kinds.includes(doc.kind) : undefined,
-        limit,
+        limit
     });
 
 export const searchTrackSlugs = (query: string): Set<string> =>
     new Set(
-        searchSongbook(query, { kinds: ["track"] }).map((hit) => hit.doc.slug),
+        searchSongbook(query, { kinds: ["track"] }).map((hit) => hit.doc.slug)
     );
 
 export type HitGroup<
-    THit extends { doc: { kind: SearchKind }; score: number },
+    THit extends { doc: { kind: SearchKind }; score: number }
 > = { kind: SearchKind; hits: Array<THit> };
 
 export const groupHits = <
-    THit extends { doc: { kind: SearchKind }; score: number },
+    THit extends { doc: { kind: SearchKind }; score: number }
 >(
-    hits: ReadonlyArray<THit>,
+    hits: ReadonlyArray<THit>
 ): Array<HitGroup<THit>> => {
     const groups = new Map<SearchKind, Array<THit>>();
     for (const hit of hits) {

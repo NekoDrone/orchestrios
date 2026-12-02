@@ -14,3 +14,6 @@ motifs:
   - motifSlug: return-of-the-hero
     # TODO: placeholder timestamp, listen and fix.
     at: ["0:00-0:12"]
+playsIn:
+  - activitySlug: gridania
+    note: Day

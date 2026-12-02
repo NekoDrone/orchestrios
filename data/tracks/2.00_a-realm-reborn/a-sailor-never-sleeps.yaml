@@ -10,3 +10,6 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 23
 duration: "7:45"
+playsIn:
+  - activitySlug: limsa-lominsa
+    note: Night

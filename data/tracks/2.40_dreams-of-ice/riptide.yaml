@@ -9,3 +9,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 37
 duration: "6:58"
+playsIn:
+  - activitySlug: sastasha-hard
+    note: Tween

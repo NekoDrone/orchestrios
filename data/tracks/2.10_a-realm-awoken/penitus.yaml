@@ -9,3 +9,6 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 107
 duration: "14:18"
+playsIn:
+  - activitySlug: the-praetorium
+    note: Tween
