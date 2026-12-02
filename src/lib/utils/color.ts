@@ -27,6 +27,7 @@ export const hexToRgba = (hex: string, opacity?: number): string => {
  * the release itself: a patch (e.g. 2.1) doesn't inherit its expansion's colour.
  */
 export const RELEASE_COLOR: Record<string, string> = {
+    "1.00_vanilla": "#9b1b1f",
     "2.00_a-realm-reborn": "#007ac3"
 };
 
