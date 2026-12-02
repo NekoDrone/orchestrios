@@ -12,6 +12,16 @@ You may optionally copy the template YAML file located at `/docs/templates/motif
 
 Fill in the required fields. The template YAML file is upkept at best-effort. For the true source of truth for the schema of a Track's YAML file, please see `/src/lib/types/data/motif.ts`.
 
+`description` is a line or two, shown wherever the motif is listed. For anything longer (history, where it turns up, how it changes), use the optional `notes` field, which is shown only on the motif's own page. Separate paragraphs with a blank line:
+
+```yaml
+description: 11 notes. First heard in Return of the Hero.
+notes: |
+  First paragraph.
+
+  Second paragraph.
+```
+
 Once done, you may launch the dev server (`pnpm dev`), which will attempt to load the newly created file into the site. If there are any fields missing or incorrect in the YAML file, it will appear in the output of the dev server.
 
 ## About motif origins/names

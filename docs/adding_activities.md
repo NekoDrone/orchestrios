@@ -12,4 +12,14 @@ You may optionally copy the template YAML file located at `/docs/templates/activ
 
 Fill in the required fields. The template YAML file is upkept at best-effort. For the true source of truth for the schema of a Track's YAML file, please see `/src/lib/types/data/activity.ts`.
 
+`flavorText` is the game's own text for the activity (e.g. its Duty Finder blurb), quoted as-is. `description` is a line or two of our own, shown wherever the activity is listed. For anything longer (what the music does across the duty, which tracks are reused from where), use the optional `notes` field, which is shown only on the activity's own page. Separate paragraphs with a blank line:
+
+```yaml
+description: The first dungeon for Limsa Lominsa adventurers.
+notes: |
+    First paragraph.
+
+    Second paragraph.
+```
+
 Once done, you may launch the dev server (`pnpm dev`), which will attempt to load the newly created file into the site. If there are any fields missing or incorrect in the YAML file, it will appear in the output of the dev server.
