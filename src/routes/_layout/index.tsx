@@ -39,7 +39,7 @@ function Home() {
                     <TextLink href="https://eorzeasongbook.com/">
                         Eorzea Songbook
                     </TextLink>
-                    . Find the origins and placements of all the little tunes
+                    . Find the sources and placements of all the little tunes
                     that get stuck in your head when you're running around
                     the critically acclaimed MMORPG Final Fantasy XIV.
                 </p>

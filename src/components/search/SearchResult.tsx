@@ -82,7 +82,7 @@ export const SearchResult = ({
                 <span className="flex items-center gap-2.5 font-serif text-[22px] leading-tight text-text transition-colors group-hover:text-accent">
                     <Highlight text={doc.title} ranges={titleRanges} />
                     {doc.kind === "track" && doc.meta.hasOrigin && (
-                        <span title="Origin of a motif">
+                        <span title="Source of a motif">
                             <Diamond size={6} />
                         </span>
                     )}
@@ -176,7 +176,7 @@ const Subtitle = ({ hit }: { hit: SongbookHit }) => {
             if (doc.meta.originTrack)
                 parts.push(
                     <span key="origin">
-                        first heard in{" "}
+                        sourced from{" "}
                         <Highlight
                             text={doc.meta.originTrack}
                             ranges={rangesFor(

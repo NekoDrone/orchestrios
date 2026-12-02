@@ -1,36 +1,46 @@
 import { CountUp } from "#/components/animated/CountUp";
 import { PageWrapper } from "#/components/page/PageWrapper";
+import { SectionSpine } from "#/components/page/SectionSpine";
 import { SortStrategy, Toolbar } from "#/components/page/Toolbar";
-import { TrackSpine } from "#/components/tracks/TrackSpine";
 import { ByRelease } from "#/components/tracks/TracksSection/ByRelease";
 import { getReleaseSections } from "#/lib/data/get-release-sections";
 import type { ReleaseSection } from "#/lib/data/get-release-sections";
 import { tracksParsed } from "#/lib/load";
+import { releasePatchLabel, releaseSectionId } from "#/lib/utils/release";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_layout/tracks/")({
     head: () => ({ meta: [{ title: "Orchestrios - Tracks" }] }),
-    component: RouteComponent,
+    component: RouteComponent
 });
 
 function RouteComponent() {
     const [query, setQuery] = useState("");
     const [originsOnly, setOriginsOnly] = useState(false);
     const [sortStrategy, setSortStrategy] = useState<SortStrategy>(
-        SortStrategy.RELEASE,
+        SortStrategy.RELEASE
     );
 
     // One derivation, shared by the spine and the list so they cannot drift.
     const deferredQuery = useDeferredValue(query);
     const sections = useMemo(
         () => getReleaseSections({ originsOnly, query: deferredQuery }),
-        [originsOnly, deferredQuery],
+        [originsOnly, deferredQuery]
+    );
+    const spineEntries = useMemo(
+        () =>
+            sections.map(({ release }) => ({
+                id: releaseSectionId(release.slug),
+                label: releasePatchLabel(release),
+                name: release.name
+            })),
+        [sections]
     );
     const tracksCount = sections.reduce(
         (acc, { tracks }) => acc + tracks.length,
-        0,
+        0
     );
 
     return (
@@ -55,19 +65,22 @@ function RouteComponent() {
                 <Toolbar
                     query={query}
                     setQuery={setQuery}
-                    showOriginsToggle={true}
                     originsOnly={originsOnly}
                     setOriginsOnly={setOriginsOnly}
                     sortStrategy={sortStrategy}
                     setSortStrategy={setSortStrategy}
+                    sortOptions={Object.values(SortStrategy)}
+                    defaultSort={SortStrategy.RELEASE}
                     placeholder="Search by title, composer, motif, or activity"
+                    searchLabel="Search tracks"
+                    noun={{ singular: "track", plural: "tracks" }}
                     numberFound={tracksCount}
                 />
             </section>
 
             <div className="grid grid-cols-[54px_1fr] gap-8 pt-7">
                 {sortStrategy === SortStrategy.RELEASE ? (
-                    <TrackSpine sections={sections} />
+                    <SectionSpine entries={spineEntries} ariaLabel="Releases" />
                 ) : (
                     <div />
                 )}
@@ -95,7 +108,7 @@ function RouteComponent() {
 
 const TracksSectionWrapper = ({
     sections,
-    sortStrategy,
+    sortStrategy
 }: {
     sections: Array<ReleaseSection>;
     sortStrategy: SortStrategy;
@@ -133,7 +146,7 @@ const TracksSectionWrapper = ({
             );
         default:
             throw new Error(
-                "Provided SortStrategy went to default case in switch statemenet. Did you forget to handle the case?",
+                "Provided SortStrategy went to default case in switch statemenet. Did you forget to handle the case?"
             );
     }
 };

@@ -10,29 +10,38 @@ export const SortStrategy = {
     RELEASE: "Release",
     TITLE: "Title",
     COMPOSER: "Composer",
-    DATE: "Date",
+    DATE: "Date"
 } as const;
 export type SortStrategy = Enumify<typeof SortStrategy>;
 
-export const Toolbar = ({
+export const Toolbar = <S extends string>({
     query,
     setQuery,
-    showOriginsToggle = false,
-    originsOnly,
+    originsOnly = false,
     setOriginsOnly,
     sortStrategy,
     setSortStrategy,
+    sortOptions,
+    defaultSort,
     placeholder,
+    searchLabel,
+    noun,
     numberFound
 }: {
     query: string;
     setQuery: Dispatch<SetStateAction<string>>;
-    showOriginsToggle?: boolean;
-    originsOnly: boolean;
-    setOriginsOnly: Dispatch<SetStateAction<boolean>>;
-    sortStrategy: SortStrategy;
-    setSortStrategy: Dispatch<SetStateAction<SortStrategy>>;
+    /** The "Sources only" toggle is shown only when a setter is given. */
+    originsOnly?: boolean;
+    setOriginsOnly?: Dispatch<SetStateAction<boolean>>;
+    sortStrategy: S;
+    setSortStrategy: Dispatch<SetStateAction<S>>;
+    sortOptions: ReadonlyArray<S>;
+    /** What "reset" returns the sort to. */
+    defaultSort: S;
     placeholder?: string;
+    searchLabel: string;
+    /** What's being counted, for the "n found" note. */
+    noun: { singular: string; plural: string };
     numberFound: number;
 }) => {
     const [showSortDropdown, setShowSortDropdown] = useState(false);
@@ -45,21 +54,21 @@ export const Toolbar = ({
                         className="bg-transparent border-0 outline-0 text-text font-mono font-light text-[12.5px] w-[330px] max-w-[60vw] placeholder:text-text/50"
                         type="search"
                         placeholder={placeholder}
-                        aria-label="Search tracks"
+                        aria-label={searchLabel}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
                 </label>
-                {showOriginsToggle && (
+                {setOriginsOnly && (
                     <button
                         className={
                             "appearance-none bg-transparent border border-text/13 text-text/70 font-sans font-normal text-[11px] tracking-[0.24em] uppercase px-[18px] py-[12px] inline-flex items-center gap-[10px] transition-colors duration-200 ease-[ease] hover:border-accent/40 hover:text-text" +
-                            (originsOnly ? "border-accent text-accent" : "")
+                            (originsOnly ? " border-accent text-accent" : "")
                         }
                         aria-pressed={originsOnly}
                         onClick={() => setOriginsOnly(!originsOnly)}
                     >
-                        <Diamond filled={originsOnly} size={7} /> Origins only
+                        <Diamond filled={originsOnly} size={7} /> Sources only
                     </button>
                 )}
                 <DropdownModal
@@ -75,7 +84,7 @@ export const Toolbar = ({
                     showDropdownState={showSortDropdown}
                     setShowDropdownState={setShowSortDropdown}
                 >
-                    {Object.values(SortStrategy).map((strategy) => (
+                    {sortOptions.map((strategy) => (
                         <div
                             role="button"
                             className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext-1 transition-colors duration-200 hover:text-accent"
@@ -93,15 +102,15 @@ export const Toolbar = ({
                     className={
                         "transition-colors " +
                         (query !== "" ||
-                            originsOnly ||
-                            sortStrategy !== SortStrategy.RELEASE
+                        originsOnly ||
+                        sortStrategy !== defaultSort
                             ? "text-subtext-1  hover:text-accent"
                             : "text-subtext-0")
                     }
                     onClick={() => {
                         setQuery("");
-                        setOriginsOnly(false);
-                        setSortStrategy(SortStrategy.RELEASE);
+                        setOriginsOnly?.(false);
+                        setSortStrategy(defaultSort);
                     }}
                 >
                     reset
@@ -117,7 +126,11 @@ export const Toolbar = ({
                             transition={{ duration: 0.1, ease: "easeOut" }}
                         >
                             <p className="text-subtext-1 italic">
-                            {numberFound} tracks found.
+                                {numberFound}{" "}
+                                {numberFound === 1
+                                    ? noun.singular
+                                    : noun.plural}{" "}
+                                found.
                             </p>
                         </motion.div>
                     )}

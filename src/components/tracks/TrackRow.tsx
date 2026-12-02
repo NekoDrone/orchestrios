@@ -149,8 +149,8 @@ export const TrackRow = ({
                                                     </div>
                                                     <span className="text-[9.5px] tracking-[0.26em] uppercase font-mono text-subtext-1 pb-1">
                                                         {m.origin
-                                                            ? "origin"
-                                                            : "reprise"}
+                                                            ? "source"
+                                                            : "reflection"}
                                                     </span>
                                                 </div>
                                                 <span className="flex items-center">

@@ -116,7 +116,7 @@ function RouteComponent() {
                         <Fragment>
                             <Diamond filled={false} size={3} />
                             <span>
-                                Origin of:{" "}
+                                Source of:{" "}
                                 <Link
                                     to="/motifs/$motifSlug"
                                     params={{

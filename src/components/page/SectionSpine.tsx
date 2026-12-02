@@ -1,7 +1,5 @@
 import { Diamond } from "#/components/misc/Diamond";
-import type { ReleaseSection } from "#/lib/data/get-release-sections";
 import { useActiveSection } from "#/lib/hooks/useActiveSection";
-import { releasePatchLabel, releaseSectionId } from "#/lib/utils/release";
 import { motion, useReducedMotion } from "motion/react";
 import { useMemo } from "react";
 
@@ -11,23 +9,31 @@ const ENTRY_HEIGHT = 24;
 const ENTRY_GAP = 2;
 const STRIDE = ENTRY_HEIGHT + ENTRY_GAP;
 
+export type SpineEntry = {
+    /** The `id` of the section element this entry jumps to. */
+    id: string;
+    /** The short label shown on the spine, e.g. a patch number. */
+    label: string;
+    /** The full name, read out to screen readers in place of the label. */
+    name: string;
+};
+
 /**
- * The margin of the tracks page: a hairline with one tick per release and a notch marking
- * where the reader currently is. Each tick jumps to its section.
+ * The margin of a sectioned index page: a hairline with one tick per section and a notch
+ * marking where the reader currently is. Each tick jumps to its section.
  */
-export const TrackSpine = ({
-    sections,
+export const SectionSpine = ({
+    entries,
+    ariaLabel
 }: {
-    sections: Array<ReleaseSection>;
+    entries: Array<SpineEntry>;
+    ariaLabel: string;
 }) => {
-    const ids = useMemo(
-        () => sections.map(({ release }) => releaseSectionId(release.slug)),
-        [sections],
-    );
+    const ids = useMemo(() => entries.map(({ id }) => id), [entries]);
     const activeId = useActiveSection({ ids });
     const prefersReducedMotion = useReducedMotion();
 
-    if (sections.length === 0) return null;
+    if (entries.length === 0) return null;
 
     const activeIndex = Math.max(0, ids.indexOf(activeId ?? ""));
 
@@ -37,7 +43,7 @@ export const TrackSpine = ({
         // Not governed by MotionConfig, so reduced motion is honoured by hand.
         el.scrollIntoView({
             behavior: prefersReducedMotion ? "auto" : "smooth",
-            block: "start",
+            block: "start"
         });
         // Sections carry tabIndex={-1}, so keyboard reading continues from the heading
         // rather than from the tick that was just activated.
@@ -47,7 +53,7 @@ export const TrackSpine = ({
     return (
         // `sticky` already makes this the containing block for the notch below.
         <nav
-            aria-label="Releases"
+            aria-label={ariaLabel}
             className="sticky top-27 self-start flex flex-col gap-0.5 border-l border-solid border-text/13"
         >
             <motion.span
@@ -58,19 +64,18 @@ export const TrackSpine = ({
                     type: "spring",
                     stiffness: 320,
                     damping: 30,
-                    mass: 0.6,
+                    mass: 0.6
                 }}
             >
                 <Diamond className="left-[-3px]" />
             </motion.span>
 
-            {sections.map(({ release }) => {
-                const id = releaseSectionId(release.slug);
+            {entries.map(({ id, label, name }) => {
                 const isActive = id === activeId;
 
                 return (
                     <button
-                        key={release.slug}
+                        key={id}
                         type="button"
                         onClick={() => jumpTo(id)}
                         aria-current={isActive ? "location" : undefined}
@@ -81,10 +86,8 @@ export const TrackSpine = ({
                                 : "text-subtext-0 hover:text-subtext-1")
                         }
                     >
-                        <span aria-hidden="true">
-                            {releasePatchLabel(release)}
-                        </span>
-                        <span className="sr-only">{release.name}</span>
+                        <span aria-hidden="true">{label}</span>
+                        <span className="sr-only">{name}</span>
                     </button>
                 );
             })}

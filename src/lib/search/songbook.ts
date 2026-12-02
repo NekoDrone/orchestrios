@@ -226,7 +226,7 @@ const motifDocuments = (): Array<MotifDocument> =>
                 ),
                 ...field(
                     "origin",
-                    "Origin",
+                    "Source",
                     originTrack?.title,
                     WEIGHT.context,
                 ),

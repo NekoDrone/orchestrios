@@ -79,7 +79,7 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                 {motif.origin && (
                     <div className="py-1">
                         <span className="font-mono text-xs uppercase text-accent-alt tracking-wide">
-                            Origin
+                            Source
                         </span>
                     </div>
                 )}
