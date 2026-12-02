@@ -22,8 +22,7 @@ export const SongbookCounters = ({ stats }: { stats: SongbookStats }) => {
         { label: "Motifs", value: counts.motifs },
         { label: "Activities", value: counts.activities },
         { label: "Hours of music", value: Math.floor(counts.seconds / 3600) },
-        { label: "Composers", value: counts.composers },
-        { label: "Releases", value: counts.releases }
+        { label: "Composers", value: counts.composers }
     ].filter(({ value }) => value > 0);
 
     return (

@@ -3,6 +3,7 @@ import {
     SongbookCounters,
     SongbookFacts
 } from "#/components/landing/SongbookStats";
+import { SpoilerNotice } from "#/components/landing/SpoilerNotice";
 import { ArcEmblem } from "#/components/misc/ArcEmblem";
 import { ArcRule } from "#/components/misc/ArcRule";
 import { TextLink } from "#/components/misc/TextLink";
@@ -40,8 +41,8 @@ function Home() {
                         Eorzea Songbook
                     </TextLink>
                     . Find the sources and placements of all the little tunes
-                    that get stuck in your head when you're running around
-                    the critically acclaimed MMORPG Final Fantasy XIV.
+                    that get stuck in your head when you're running around the
+                    critically acclaimed MMORPG Final Fantasy XIV.
                 </p>
             </section>
 
@@ -51,6 +52,10 @@ function Home() {
             >
                 <SongbookSearch variant="inline" />
             </section>
+
+            <div className="mt-10">
+                <SpoilerNotice latestRelease={stats.latestRelease} />
+            </div>
 
             <section aria-label="The songbook in numbers" className="mt-20">
                 <SongbookCounters stats={stats} />

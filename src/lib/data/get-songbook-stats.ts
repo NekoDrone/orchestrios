@@ -18,7 +18,6 @@ export type SongbookStats = {
         motifs: number;
         activities: number;
         albums: number;
-        releases: number;
         composers: number;
         seconds: number;
     };
@@ -84,7 +83,6 @@ export const getSongbookStats = (): SongbookStats => {
             motifs: motifsParsed.length,
             activities: activitiesParsed.length,
             albums: albumsParsed.length,
-            releases: releases.length,
             composers: composers.length,
             seconds: tracksParsed.reduce(
                 (sum, t) => sum + durationToNum(t.duration),

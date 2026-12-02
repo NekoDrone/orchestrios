@@ -46,10 +46,16 @@ export const Footer = () => {
                             Orchestrios
                         </Link>
                         <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-subtext-1">
-                            A songbook for the critically acclaimed MMORPG Final
-                            Fantasy XIV. Every track, motif, placement, and note
-                            is meticulously catalogued so that you can find
-                            exactly what tune is stuck in your head.
+                            A songbook for XIV. Every track, motif, placement,
+                            and note is meticulously catalogued so that you can
+                            find exactly what tune is stuck in your head.
+                        </p>{" "}
+                        <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-subtext-1">
+                            <span className="text-warning">
+                                Full of spoilers!!!
+                            </span>{" "}
+                            If you haven't finished the Main Scenario Quest,
+                            come back once you have.
                         </p>
                         <p className="mt-3 text-sm italic text-subtext-0">
                             Inspired by the{" "}
@@ -115,6 +121,7 @@ export const Footer = () => {
                             Square Enix Co. Ltd. Orchestrios is unaffiliated fan
                             work.
                         </p>
+
                         <p className="mt-3 font-sans text-[10.5px] uppercase tracking-[0.3em] text-subtext-0">
                             Live, Die, Know.
                         </p>
