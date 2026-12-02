@@ -1,4 +1,5 @@
 import type { Release } from "#/lib/types/data/releases";
+import { releasesParsed } from "#/lib/load";
 
 export const releaseSectionId = (slug: string): string => `release-${slug}`;
 
@@ -7,4 +8,28 @@ export const releasePatchLabel = (release: Release): string => {
     if (!match) return release.shorthand;
     const [, major, minor] = match;
     return `${major}.${minor.replace(/0+$/, "") || "0"}`;
+};
+
+/**
+ * Releases with a logo at `public/xiv/logos/<slug>.webp`. Listed by hand, since files in
+ * `public` can't be globbed from the bundle; add a slug here when its logo is added.
+ */
+const RELEASES_WITH_LOGO: ReadonlySet<string> = new Set([
+    "2.00_a-realm-reborn"
+]);
+
+/**
+ * The logo of the expansion a release belongs to: its own if it has one, else its
+ * expansion's (2.1 → 2.0), found by major version.
+ */
+export const releaseLogo = (
+    release: Release
+): { src: string; name: string } | undefined => {
+    const major = /^(\d+)\./.exec(release.slug)?.[1];
+    const expansion = releasesParsed.find(
+        (r) =>
+            r.slug.startsWith(`${major}.00_`) && RELEASES_WITH_LOGO.has(r.slug)
+    );
+    const owner = RELEASES_WITH_LOGO.has(release.slug) ? release : expansion;
+    return owner && { src: `/xiv/logos/${owner.slug}.webp`, name: owner.name };
 };

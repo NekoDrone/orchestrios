@@ -4,9 +4,6 @@ export const DEFAULT_ATMOSPHERE_COLOR = "rgba(97, 126, 180, 0.13)";
 
 export const DEFAULT_BOTTOM_ATMOSPHERE_COLOR = MOTHERCRYSTAL_ATMOSPHERE_COLOR;
 
-/** Per-release tint, keyed by release slug. Unlisted releases fall back to default. */
-export const RELEASE_ATMORPHSERE_COLOR: Record<string, string> = {} as const;
-
 export const hexToRgba = (hex: string, opacity?: number): string => {
     let normalized = hex.replace("#", "").trim();
     if (normalized.length === 3 || normalized.length === 4) {
@@ -24,3 +21,23 @@ export const hexToRgba = (hex: string, opacity?: number): string => {
         (hasAlphaChannel ? parseInt(normalized.slice(6, 8), 16) / 255 : 1);
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };
+
+/**
+ * Each release's own colour, taken from its soundtrack art, keyed by release slug. Only
+ * the release itself: a patch (e.g. 2.1) doesn't inherit its expansion's colour.
+ */
+export const RELEASE_COLOR: Record<string, string> = {
+    "2.00_a-realm-reborn": "#007ac3"
+};
+
+/** How strongly a release colour tints the atmosphere; matches the other atmospheres (0x21). */
+const RELEASE_ATMOSPHERE_OPACITY = 0x21 / 255;
+
+/** Per-release tint, keyed by release slug. Unlisted releases fall back to default. */
+export const RELEASE_ATMOSPHERE_COLOR: Record<string, string> =
+    Object.fromEntries(
+        Object.entries(RELEASE_COLOR).map(([slug, hex]) => [
+            slug,
+            hexToRgba(hex, RELEASE_ATMOSPHERE_OPACITY)
+        ])
+    );

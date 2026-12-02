@@ -236,6 +236,7 @@ const motifDocuments = (): Array<MotifDocument> =>
                     motif.description,
                     WEIGHT.prose,
                 ),
+                ...field("notes", "Notes", motif.notes, WEIGHT.note),
             ],
             meta: {
                 aka: motif.aka,

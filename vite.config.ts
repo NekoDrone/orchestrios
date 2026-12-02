@@ -20,6 +20,11 @@ const trackPages = globSync(["data/tracks/*/*.yaml", "data/tracks/*.yaml"]).map(
     (path) => ({ path: `/tracks/${slugFromPath(path)}` }),
 );
 
+// Same for motifs: one page per file in the data directory.
+const motifPages = globSync("data/motifs/*.yaml").map((path) => ({
+    path: `/motifs/${slugFromPath(path)}`,
+}));
+
 // Folder index routes (`_layout/tracks/index.tsx`) are discovered with a
 // trailing slash (`/tracks/`), but the site serves them without one (Cloudflare
 // drops it, and every link omits it). Prerender and list the slashless URL, and
@@ -66,7 +71,7 @@ const config = defineConfig({
                 failOnError: true,
                 autoStaticPathsDiscovery: true,
             },
-            pages: [...folderIndexPages, ...trackPages],
+            pages: [...folderIndexPages, ...trackPages, ...motifPages],
             sitemap: { host: "https://orchestrios.elpis.garden" },
         }),
         viteReact(),

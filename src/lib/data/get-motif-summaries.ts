@@ -1,4 +1,6 @@
 import { motifsParsed, tracksParsed } from "#/lib/load";
+import { err, ok } from "#/lib/result";
+import type { Result } from "#/lib/result";
 import { searchSongbook } from "#/lib/search/songbook";
 import type { TrackMotif } from "#/lib/types/data/track";
 import { sortTracksByRelease } from "#/lib/utils/track";
@@ -71,4 +73,12 @@ export const getMotifSummaries = ({
         searchSongbook(query, { kinds: ["motif"] }).map((hit) => hit.doc.slug)
     );
     return motifSummaries.filter(({ motif }) => matching.has(motif.slug));
+};
+
+export const getMotifSummaryBySlug = (
+    slug: string
+): Result<MotifSummary, string> => {
+    const summary = motifSummaries.find(({ motif }) => motif.slug === slug);
+    if (!summary) return err(`Could not find motif from given slug: ${slug}`);
+    return ok(summary);
 };

@@ -11,7 +11,7 @@ import { toRomanNumeral } from "#/lib/utils";
 import { releasePatchLabel } from "#/lib/utils/release";
 import {
     DEFAULT_ATMOSPHERE_COLOR,
-    RELEASE_ATMORPHSERE_COLOR,
+    RELEASE_ATMOSPHERE_COLOR,
 } from "#/lib/utils/color";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Fragment } from "react/jsx-runtime";
@@ -79,7 +79,7 @@ function RouteComponent() {
     const track = Route.useLoaderData();
     const { release } = track;
     const atmosphereColor =
-        RELEASE_ATMORPHSERE_COLOR[release.slug] ?? DEFAULT_ATMOSPHERE_COLOR;
+        RELEASE_ATMOSPHERE_COLOR[release.slug] ?? DEFAULT_ATMOSPHERE_COLOR;
     useAtmosphereColor(atmosphereColor);
 
     return (
