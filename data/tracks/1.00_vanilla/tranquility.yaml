@@ -1,0 +1,11 @@
+# Imported from before_meteor.csv line 49 (48).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Opening cutscene for Gridania
+#   notes: Also used in MSQ line "Path of the Twelve", including "Toll of the Warden"
+title: Tranquility
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 48
+duration: "2:08"

@@ -1,0 +1,11 @@
+# Imported from before_meteor.csv line 9 (8).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Quest
+#   usage: The Sound of Silence
+#   notes: Blacksmith & Armorer quest
+title: Siren Song
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 8
+duration: "2:04"

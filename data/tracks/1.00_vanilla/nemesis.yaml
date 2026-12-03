@@ -1,0 +1,15 @@
+# Imported from before_meteor.csv line 71 (70).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Aurum Vale/Cutter's Cry/Dzemael Darkhold
+#   notes: Final Boss
+#   appears later: Yes
+title: Nemesis
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 70
+duration: "4:52"
+playsIn:
+  - activitySlug: sastasha
+    note: Final boss

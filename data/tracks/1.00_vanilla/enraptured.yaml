@@ -1,0 +1,11 @@
+# Imported from before_meteor.csv line 58 (57).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Palace of the Dead in ARR
+#   notes: Also plays in Ea related cutscenes in EW
+title: Enraptured
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 57
+duration: "4:01"

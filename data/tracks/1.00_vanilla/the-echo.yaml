@@ -1,0 +1,11 @@
+# Imported from before_meteor.csv line 40 (39).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: The Echo
+#   notes: Also plays in Black Mage quest "Always Bet on Black"
+title: The Echo
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 39
+duration: "1:45"

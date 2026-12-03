@@ -1,0 +1,11 @@
+# Imported from before_meteor.csv line 101 (100).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Battle
+#   usage: GC "United We Stand"
+#   notes: Boss
+title: Imperium
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 100
+duration: "6:27"

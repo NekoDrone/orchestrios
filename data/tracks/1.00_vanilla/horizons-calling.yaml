@@ -1,0 +1,13 @@
+# Imported from before_meteor.csv line 28 (27).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Special
+#   usage: Ferry
+title: Horizons Calling
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 27
+duration: "2:50"
+playsIn:
+  - activitySlug: hullbreaker-isle
+    note: Tween

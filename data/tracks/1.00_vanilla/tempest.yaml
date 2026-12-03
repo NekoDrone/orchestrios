@@ -1,0 +1,12 @@
+# Imported from before_meteor.csv line 103 (102).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Quest
+#   usage: "The Raven, Nevermore"
+#   notes: Nael van Darnus boss
+#   appears later: Yes
+title: Tempest
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 102
+duration: "7:50"

@@ -1,0 +1,11 @@
+# Imported from before_meteor.csv line 15 (14).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Gridania/Sundered Skies
+#   notes: Opening cutscene for Gridania/MSQ
+title: March of the Moogles
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 14
+duration: "0:43"

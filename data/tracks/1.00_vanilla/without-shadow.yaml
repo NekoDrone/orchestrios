@@ -1,0 +1,13 @@
+# Imported from before_meteor.csv line 64 (63).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: MSQ "Toll of the Warden"
+#   notes: Ascian
+#   motifs originating here: Without Shadow (0:00)
+#   appears later: Yes
+title: Without Shadow
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 63
+duration: "3:08"

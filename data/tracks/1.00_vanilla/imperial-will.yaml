@@ -1,0 +1,13 @@
+# Imported from before_meteor.csv line 99 (98).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: MSQ "Futures Perfect"
+#   notes: Garlean theme
+#   motifs originating here: Garlean Theme (0:00)
+#   appears later: Yes
+title: Imperial Will
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 98
+duration: "5:08"

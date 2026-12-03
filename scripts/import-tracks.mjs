@@ -14,7 +14,11 @@
  * The schema this emits against lives in `/src/lib/types/data/track.ts` — if
  * the two disagree, that wins.
  *
- * Usage: pnpm data:tracks:import <csv> [--dry-run] [--force]
+ * Sheets differ slightly: some number tracks `2.0 - 01` (patch included),
+ * others plain `1`. For the latter, pass `--release <slug>` to say which
+ * release they belong to. Columns a sheet doesn't have are treated as empty.
+ *
+ * Usage: pnpm data:tracks:import <csv> [--release <slug>] [--dry-run] [--force]
  */
 
 import {
@@ -37,13 +41,34 @@ const rel = (path) => relative(root, path);
 // --- arguments ---------------------------------------------------------------
 
 const args = process.argv.slice(2);
-const flags = new Set(args.filter((a) => a.startsWith("--")));
-const [csvPath] = args.filter((a) => !a.startsWith("--"));
+const usage =
+    "usage: pnpm data:tracks:import <csv> [--release <slug>] [--dry-run] [--force]";
+
+// `--release` takes a value, either `--release <slug>` or `--release=<slug>`.
+let releaseOverride;
+const positional = [];
+const flags = new Set();
+for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === "--release") {
+        releaseOverride = args[++i];
+    } else if (a.startsWith("--release=")) {
+        releaseOverride = a.slice("--release=".length);
+    } else if (a.startsWith("--")) {
+        flags.add(a);
+    } else {
+        positional.push(a);
+    }
+}
+const [csvPath] = positional;
 const dryRun = flags.has("--dry-run");
 const force = flags.has("--force");
 
-if (!csvPath) {
-    console.error("usage: pnpm data:tracks:import <csv> [--dry-run] [--force]");
+if (
+    !csvPath ||
+    (args.some((a) => a.startsWith("--release")) && !releaseOverride)
+) {
+    console.error(usage);
     process.exit(1);
 }
 
@@ -54,6 +79,13 @@ const releaseSlugs = readFileSync(join(dataDir, "releases.yaml"), "utf8")
     .split("\n")
     .map((line) => line.match(/^-\s*slug:\s*(\S+)/)?.[1])
     .filter(Boolean);
+
+if (releaseOverride && !releaseSlugs.includes(releaseOverride)) {
+    console.error(
+        `--release "${releaseOverride}" is not a slug in data/releases.yaml.`
+    );
+    process.exit(1);
+}
 
 /** Sheet patch prefix (`2.1`) → release slug (`2.10_a-realm-awoken`). */
 const releaseFor = (major, minor) => {
@@ -76,13 +108,19 @@ const existingBySlug = new Map(
 
 // --- field parsing -----------------------------------------------------------
 
-/** Collapse whitespace; a cell of only spaces counts as empty. */
-const clean = (s) => s.replace(/\s+/g, " ").trim();
+/**
+ * Collapse whitespace; a cell of only spaces counts as empty. A column the
+ * sheet doesn't have at all comes through as `undefined` — also empty.
+ */
+const clean = (s = "") => s.replace(/\s+/g, " ").trim();
 
 const list = (s) => clean(s).split(",").map(clean).filter(Boolean);
 
 /** `2.0 - 01` → { major, minor, number }; tolerates stray spaces. */
 const TRACK_NUMBER = /^(\d+)\.(\d+)\s*-\s*(\d+)$/;
+
+/** A bare `12`, for sheets that leave the patch out — needs `--release`. */
+const PLAIN_TRACK_NUMBER = /^\d+$/;
 
 /** `05:11` → `5:11`, matching how timestamps are written elsewhere. */
 const DURATION = /^(\d+):(\d{2})$/;
@@ -111,16 +149,28 @@ for (const { line, fields: f } of records) {
         counts.skipped++;
     };
 
+    let release;
+    let order;
     const numberMatch = number.match(TRACK_NUMBER);
-    if (!numberMatch) {
+    if (numberMatch) {
+        const [, major, minor, n] = numberMatch;
+        order = n;
+        release = releaseOverride ?? releaseFor(major, minor);
+        if (!release) {
+            skip(`no release in releases.yaml for patch ${major}.${minor}`);
+            continue;
+        }
+    } else if (PLAIN_TRACK_NUMBER.test(number)) {
+        if (!releaseOverride) {
+            skip(
+                `track number "${number}" has no patch — pass --release <slug>`
+            );
+            continue;
+        }
+        order = number;
+        release = releaseOverride;
+    } else {
         skip(`no usable track number ("${number}")`);
-        continue;
-    }
-    const [, major, minor, order] = numberMatch;
-
-    const release = releaseFor(major, minor);
-    if (!release) {
-        skip(`no release in releases.yaml for patch ${major}.${minor}`);
         continue;
     }
 
@@ -169,7 +219,8 @@ for (const { line, fields: f } of records) {
         ["concert", clean(f["Concert"])],
         ["remix", clean(f["Remix?"])],
         ["the primals", clean(f["The Primals"])],
-        ["the primals live", clean(f["The Primals Live"])]
+        ["the primals live", clean(f["The Primals Live"])],
+        ["appears later", clean(f["Appears Later?"])]
     ].filter(([, value]) => value);
 
     const banner = [

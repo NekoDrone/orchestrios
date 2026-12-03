@@ -1,0 +1,12 @@
+# Imported from before_meteor.csv line 66 (65).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Quest
+#   usage: MSQ "Lord Errant"
+#   notes: Ifrit
+#   appears later: Yes
+title: Wrath of the Eikons
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+order: 65
+duration: "3:50"
