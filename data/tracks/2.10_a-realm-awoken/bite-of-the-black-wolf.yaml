@@ -13,3 +13,6 @@ duration: "4:36"
 playsIn:
   - activitySlug: the-praetorium
     note: Final boss
+motifs:
+  - motifSlug: white-raven
+    at: ["1:56-2:15"]

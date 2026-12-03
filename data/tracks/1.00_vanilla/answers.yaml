@@ -13,3 +13,10 @@ lyricists: [Michael-Christopher Koji Fox, Yaeko Sato]
 performers: [Susan Calloway]
 order: 104
 duration: "7:08"
+motifs:
+  - motifSlug: answers
+    origin: true
+    at: ["0:00-0:52", "1:04-1:50"]
+  - motifSlug: answers-ii
+    origin: true
+    at: ["2:36-2:54"]
