@@ -8,3 +8,7 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 2
 duration: "5:55"
+motifs:
+  - motifSlug: main-theme
+    origin: true
+    at: ["0:10-0:27"]

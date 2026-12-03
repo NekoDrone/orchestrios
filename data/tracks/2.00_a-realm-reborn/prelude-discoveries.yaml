@@ -8,3 +8,6 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 3
 duration: "10:30"
+motifs:
+  - motifSlug: prelude
+    at: ["0:00"]

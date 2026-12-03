@@ -9,3 +9,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 order: 1
 duration: "1:16"
+motifs:
+  - motifSlug: prelude
+    at: ["0:00"]

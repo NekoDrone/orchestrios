@@ -15,6 +15,7 @@ export const releasePatchLabel = (release: Release): string => {
  * `public` can't be globbed from the bundle; add a slug here when its logo is added.
  */
 const RELEASES_WITH_LOGO: ReadonlySet<string> = new Set([
+    "1.00_vanilla",
     "2.00_a-realm-reborn"
 ]);
 
