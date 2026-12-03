@@ -20,6 +20,12 @@ Once done, you may launch the dev server (`pnpm dev`), which will attempt to loa
 
 [^2]: While The Taken King's soundtrack is the second album, we track releases in Parachoral as in-game releases. So, since The Taken King was the third expansion in Destiny, it is chronologically the fourth release (Destiny 1 is the first release; 1 + 3 = 4).
 
+## Descriptions, notes and track 0
+
+`description` is a line or two, shown wherever the track is listed. For anything longer, use the optional `notes` field, which is shown only on the track's own page. Separate paragraphs with a blank line (`notes: |`), as for motifs and activities.
+
+`order` normally starts at 1. Use `order: 0` for a piece that belongs to a release but came before it, such as music only heard in that release's reveal trailer (e.g. "A New Beginning" is `ARR-000`).
+
 ## Jingles
 
 Jingles are short in-game cues that aren't on any soundtrack, such as the quest accept and quest complete fanfares. They're still tracks, so they can carry motifs and `playsIn` activities like any other track.
