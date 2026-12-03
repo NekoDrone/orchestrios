@@ -2,7 +2,12 @@ import { CountUp } from "#/components/animated/CountUp";
 import { MOTIF_ROW_GRID, MotifRow } from "#/components/motifs/MotifRow";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { Toolbar } from "#/components/page/Toolbar";
-import { bySource, getMotifSummaries } from "#/lib/data/get-motif-summaries";
+import { ByOriginRelease } from "#/components/motifs/ByOriginRelease";
+import {
+    bySource,
+    getMotifSummaries,
+    sourceRelease
+} from "#/lib/data/get-motif-summaries";
 import { motifsParsed } from "#/lib/load";
 import type { Enumify } from "#/lib/utils";
 import { createFileRoute } from "@tanstack/react-router";
@@ -48,6 +53,20 @@ function RouteComponent() {
         }
     }, [deferredQuery, sortStrategy]);
     const motifsCount = motifs.length;
+    // Sorted by source, the list splits into sections by the source's release. Already in
+    // release order, and groupBy keeps first-seen order, so the sections come out sorted.
+    const sections = useMemo(
+        () =>
+            sortStrategy === MotifSortStrategy.SOURCE
+                ? [...Map.groupBy(motifs, (s) => sourceRelease(s)?.slug)].map(
+                      ([, group]) => ({
+                          release: sourceRelease(group[0]),
+                          motifs: group
+                      })
+                  )
+                : undefined,
+        [motifs, sortStrategy]
+    );
 
     const total = motifsParsed.length;
 
@@ -114,6 +133,21 @@ function RouteComponent() {
                         <p className="italic text-[17px] text-subtext-1 pl-3">
                             No motif answers to “{deferredQuery.trim()}”.
                         </p>
+                    ) : sections ? (
+                        <motion.div
+                            key={sortStrategy}
+                            initial={{ opacity: 0, y: -12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.2, ease: "easeOut" }}
+                        >
+                            {sections.map(({ release, motifs }) => (
+                                <ByOriginRelease
+                                    key={release?.slug ?? "unheard"}
+                                    release={release}
+                                    motifs={motifs}
+                                />
+                            ))}
+                        </motion.div>
                     ) : (
                         <motion.ul
                             key={sortStrategy}

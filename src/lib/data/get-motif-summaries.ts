@@ -61,6 +61,13 @@ export const bySource = (a: MotifSummary, b: MotifSummary) => {
 };
 
 /**
+ * The release a motif's source track came out in, going by its earliest appearance when no
+ * source is tagged (as `bySource` does). Undefined for a motif heard nowhere yet.
+ */
+export const sourceRelease = (s: MotifSummary) =>
+    (s.origin ?? s.appearances.at(0))?.track.release;
+
+/**
  * The motifs a non-blank `query` finds, or every motif for a blank one. Order is left to
  * the caller; the search narrows the list rather than ranking it.
  */
