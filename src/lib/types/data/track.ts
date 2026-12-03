@@ -47,8 +47,15 @@ const TrackBase = z.object({
     arrangers: z.array(z.string()).default([]),
     lyricists: z.array(z.string()).default([]),
     performers: z.array(z.string()).default([]),
+    /** One or two lines, shown wherever the track is listed. */
     description: z.string().optional(),
-    order: z.number().min(1).optional(),
+    /**
+     * Longer prose about the track, shown only on its own page. Paragraphs are separated
+     * by a blank line, so write it as a YAML block scalar (`notes: |`).
+     */
+    notes: z.string().optional(),
+    /** Position on the release's soundtrack. 0 is allowed for a pre-release piece. */
+    order: z.number().min(0).optional(),
     duration: z.templateLiteral([z.string(), ":", z.string()]),
     links: Sources.optional(),
     albums: z

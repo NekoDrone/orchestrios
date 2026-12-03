@@ -198,7 +198,8 @@ const trackDocuments = (): Array<TrackDocument> =>
                     "Description",
                     track.description,
                     WEIGHT.prose
-                )
+                ),
+                ...field("notes", "Notes", track.notes, WEIGHT.note)
             ],
             meta: {
                 code,

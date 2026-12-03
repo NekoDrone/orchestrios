@@ -82,6 +82,11 @@ function RouteComponent() {
     const atmosphereColor =
         RELEASE_ATMOSPHERE_COLOR[release.slug] ?? DEFAULT_ATMOSPHERE_COLOR;
     useAtmosphereColor(atmosphereColor);
+    // A blank line in the YAML starts a new paragraph.
+    const notesParagraphs = (track.notes ?? "")
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter((p) => p !== "");
 
     return (
         <PageWrapper variant="half">
@@ -140,6 +145,18 @@ function RouteComponent() {
                     <p className="text-lg text-wrap max-w-120 text-center">
                         {track.description}
                     </p>
+                )}
+                {notesParagraphs.length > 0 && (
+                    <div className="flex flex-col gap-4 max-w-[60ch]">
+                        {notesParagraphs.map((paragraph, i) => (
+                            <p
+                                key={i}
+                                className="m-0 text-[17px] leading-relaxed text-subtext-1/85"
+                            >
+                                {paragraph}
+                            </p>
+                        ))}
+                    </div>
                 )}
             </section>
             <TrackTimeline />
