@@ -58,16 +58,17 @@ const latestRelease = (): Release | undefined => {
  * Counts and superlatives for the landing page, worked out from our actual data.
  */
 export const getSongbookStats = (): SongbookStats => {
-    const released = tracksParsed.filter(
-        (t) => t.release.slug !== "unreleased"
-    );
-    const byLength = [...tracksParsed].sort(
+    // Jingles still count towards motif tallies, but not as "tracks": a 4-second quest
+    // fanfare shouldn't win "shortest track" or pad out the soundtrack's totals.
+    const soundtrack = tracksParsed.filter((t) => t.kind !== "jingle");
+    const released = soundtrack.filter((t) => t.release.slug !== "unreleased");
+    const byLength = [...soundtrack].sort(
         (a, b) =>
             durationToNum(a.duration) - durationToNum(b.duration) ||
             a.title.localeCompare(b.title)
     );
 
-    const composers = tally(tracksParsed.flatMap((t) => t.composers));
+    const composers = tally(soundtrack.flatMap((t) => t.composers));
     const releases = tally(released.map((t) => t.release.name));
     const motifs = tally(
         tracksParsed.flatMap((t) => [
@@ -79,12 +80,12 @@ export const getSongbookStats = (): SongbookStats => {
 
     return {
         counts: {
-            tracks: tracksParsed.length,
+            tracks: soundtrack.length,
             motifs: motifsParsed.length,
             activities: activitiesParsed.length,
             albums: albumsParsed.length,
             composers: composers.length,
-            seconds: tracksParsed.reduce(
+            seconds: soundtrack.reduce(
                 (sum, t) => sum + durationToNum(t.duration),
                 0
             )
@@ -101,7 +102,7 @@ export const getSongbookStats = (): SongbookStats => {
             name: motifsMap.get(topMotif.name)?.name ?? topMotif.name,
             count: topMotif.count
         },
-        sharedCompositions: tracksParsed.filter((t) => t.composers.length > 1)
+        sharedCompositions: soundtrack.filter((t) => t.composers.length > 1)
             .length,
         latestRelease: latestRelease()
     };

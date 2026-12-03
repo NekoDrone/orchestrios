@@ -1,3 +1,4 @@
+import { trackCode } from "#/lib/utils/track-code";
 import {
     activitiesMap,
     activitiesParsed,
@@ -44,6 +45,7 @@ export const ACTIVITY_TYPE_LABEL: Record<Activity["type"], string> = {
     pvp: "PvP",
     "gold-saucer": "Gold Saucer",
     menu: "Menu",
+    system: "System",
     cinematic: "Cinematic",
     other: "Other"
 };
@@ -63,6 +65,7 @@ export const ACTIVITY_TYPE_PLURAL: Record<Activity["type"], string> = {
     pvp: "PvP",
     "gold-saucer": "Gold Saucer",
     menu: "Menus",
+    system: "System",
     cinematic: "Cinematics",
     other: "Other"
 };
@@ -125,12 +128,9 @@ const field = (
 ): Array<SearchField> =>
     text && text.trim().length > 0 ? [{ key, label, text, weight }] : [];
 
-export const trackCode = (release: Release, order: number) =>
-    `${release.shorthand}-${String(order).padStart(3, "0")}`;
-
 const trackDocuments = (): Array<TrackDocument> =>
     tracksParsed.map((track): TrackDocument => {
-        const code = trackCode(track.release, track.order);
+        const code = trackCode(track);
 
         const motifFields = track.motifs.flatMap((m) => {
             const motif = motifsMap.get(m.motifSlug);

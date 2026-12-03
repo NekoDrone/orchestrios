@@ -16,6 +16,7 @@ export const Activity = z.object({
         "pvp",
         "gold-saucer",
         "menu",
+        "system", // UI and gameplay cues: quest accept/complete, level up, duty complete
         "cinematic",
         "other"
     ]),

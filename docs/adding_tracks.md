@@ -20,6 +20,29 @@ Once done, you may launch the dev server (`pnpm dev`), which will attempt to loa
 
 [^2]: While The Taken King's soundtrack is the second album, we track releases in Parachoral as in-game releases. So, since The Taken King was the third expansion in Destiny, it is chronologically the fourth release (Destiny 1 is the first release; 1 + 3 = 4).
 
+## Jingles
+
+Jingles are short in-game cues that aren't on any soundtrack, such as the quest accept and quest complete fanfares. They're still tracks, so they can carry motifs and `playsIn` activities like any other track.
+
+Add one like a normal track, filed under the release where it was first heard, with two differences:
+
+- Set `kind: jingle`.
+- Leave out `order`. Jingles have no soundtrack position. They're listed after the release's numbered tracks, in alphabetical order, and their catalogue code is `<SHORTHAND>-JNG` (e.g. `ARR-JNG`).
+
+If the same cue changes between releases, add each version as its own jingle and put the release in the title, e.g. "Quest Accept (ARR)".
+
+```yaml
+title: Quest Accept (ARR)
+kind: jingle
+composers: [Masayoshi Soken]
+duration: "0:05"
+motifs:
+    - motifSlug: prelude
+      at: ["0:00-0:05"]
+```
+
+Jingles aren't counted in the site's track totals or "longest/shortest track" stats, but they do count towards motif appearances.
+
 ## Unreleased Tracks
 
 If the track you are attempting to add explicitly does not belong to an in-game release or Music of the Spheres, then simply leave it loose in the tracks directory (`/data/tracks/track-name.yaml`).

@@ -1,0 +1,7 @@
+title: Quest Accept (ARR)
+kind: jingle
+composers: [Masayoshi Soken] # Uncredited; almost certainly Soken.
+duration: "0:03"
+playsIn:
+  - activitySlug: quest-acceptance
+    note: A Realm Reborn

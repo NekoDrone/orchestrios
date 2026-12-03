@@ -3,6 +3,7 @@ import { err, ok } from "#/lib/result";
 import type { Result } from "#/lib/result";
 import { searchSongbook } from "#/lib/search/songbook";
 import type { TrackMotif } from "#/lib/types/data/track";
+import { compareTrackOrder } from "#/lib/utils/track-code";
 import { sortTracksByRelease } from "#/lib/utils/track";
 
 type ParsedTrack = (typeof tracksParsed)[number];
@@ -30,7 +31,7 @@ const releaseIndex = new Map(
 const byCatalogue = (a: MotifAppearance, b: MotifAppearance) =>
     (releaseIndex.get(a.track.release.slug) ?? Infinity) -
         (releaseIndex.get(b.track.release.slug) ?? Infinity) ||
-    a.track.order - b.track.order;
+    compareTrackOrder(a.track, b.track);
 
 /** All motifs with their appearances resolved. The data is static, so this is built once. */
 export const motifSummaries: ReadonlyArray<MotifSummary> = motifsParsed.map(

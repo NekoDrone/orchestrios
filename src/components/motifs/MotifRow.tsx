@@ -2,7 +2,7 @@ import { Diamond } from "#/components/misc/Diamond";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import type { MotifSummary } from "#/lib/data/get-motif-summaries";
 import { motifsMap } from "#/lib/load";
-import { trackCode } from "#/lib/search/songbook";
+import { trackCode } from "#/lib/utils/track-code";
 import type { TrackTimestamp } from "#/lib/types/data/track";
 import { secondsToMinSecondsString } from "#/lib/utils/datetime";
 import { releasePatchLabel } from "#/lib/utils/release";
@@ -62,7 +62,7 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
                 </div>
                 <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext-0">
                     {origin
-                        ? `${trackCode(origin.track.release, origin.track.order)} · ${origin.track.title}`
+                        ? `${trackCode(origin.track)} · ${origin.track.title}`
                         : "—"}
                 </span>
                 <span className="font-mono text-[12px] tabular-nums text-subtext-1">
@@ -149,10 +149,7 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
                                     {shown.map(({ track, entry }) => (
                                         <Appearance
                                             key={track.slug}
-                                            code={trackCode(
-                                                track.release,
-                                                track.order
-                                            )}
+                                            code={trackCode(track)}
                                             slug={track.slug}
                                             title={track.title}
                                             origin={entry.origin}

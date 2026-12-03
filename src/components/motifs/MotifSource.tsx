@@ -3,7 +3,7 @@ import { SectionHead } from "#/components/misc/SectionHead";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { MotifPositionBar } from "#/components/motifs/MotifPositionBar";
 import type { MotifAppearance } from "#/lib/data/get-motif-summaries";
-import { trackCode } from "#/lib/search/songbook";
+import { trackCode } from "#/lib/utils/track-code";
 import { numToDuration } from "#/lib/utils";
 import { groupCredits, joinAmpersand } from "#/lib/utils/credits";
 import { releasePatchLabel } from "#/lib/utils/release";
@@ -54,8 +54,8 @@ const SourcePlate = ({ track, entry }: MotifAppearance) => {
 
             <div className="flex flex-col gap-3 min-w-0">
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-subtext-0">
-                    {trackCode(track.release, track.order)} ·{" "}
-                    {releasePatchLabel(track.release)} {track.release.name}
+                    {trackCode(track)} · {releasePatchLabel(track.release)}{" "}
+                    {track.release.name}
                 </span>
                 <Link
                     to="/tracks/$trackSlug"

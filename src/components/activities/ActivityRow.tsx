@@ -1,6 +1,6 @@
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import type { ActivitySummary } from "#/lib/data/get-activity-sections";
-import { trackCode } from "#/lib/search/songbook";
+import { trackCode } from "#/lib/utils/track-code";
 import { releasePatchLabel } from "#/lib/utils/release";
 import { ArrowRightIcon, PlusIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
@@ -126,10 +126,7 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                                             className="grid grid-cols-[86px_minmax(0,1fr)_auto] gap-x-4 items-center py-2.5"
                                         >
                                             <span className="font-mono text-xs tracking-wide text-subtext-0">
-                                                {trackCode(
-                                                    track.release,
-                                                    track.order
-                                                )}
+                                                {trackCode(track)}
                                             </span>
                                             <Link
                                                 to="/tracks/$trackSlug"

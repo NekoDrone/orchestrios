@@ -2,7 +2,7 @@ import { SectionHead } from "#/components/misc/SectionHead";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { MotifPositionBar } from "#/components/motifs/MotifPositionBar";
 import type { MotifAppearance } from "#/lib/data/get-motif-summaries";
-import { trackCode } from "#/lib/search/songbook";
+import { trackCode } from "#/lib/utils/track-code";
 import { secondsToMinSecondsString } from "#/lib/utils/datetime";
 import { releasePatchLabel } from "#/lib/utils/release";
 import { Route } from "#/routes/_layout/motifs/$motifSlug";
@@ -75,7 +75,7 @@ const Row = ({
         }
     >
         <span className="font-mono text-xs tracking-wide text-subtext-0">
-            {trackCode(track.release, track.order)}
+            {trackCode(track)}
         </span>
         <div className="flex items-baseline gap-3 min-w-0">
             <Link

@@ -1,3 +1,4 @@
+import { compareTrackOrder } from "#/lib/utils/track-code";
 import {
     activitiesMap,
     activitiesParsed,
@@ -75,7 +76,8 @@ export const activitySummaries: ReadonlyArray<ActivitySummary> =
             })
             .sort(
                 (a, b) =>
-                    byRelease(a.track, b.track) || a.track.order - b.track.order
+                    byRelease(a.track, b.track) ||
+                    compareTrackOrder(a.track, b.track)
             );
         const parent = activity.parentActivitySlug
             ? activitiesMap.get(activity.parentActivitySlug)

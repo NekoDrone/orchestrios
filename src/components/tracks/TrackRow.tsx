@@ -4,12 +4,13 @@ import { getActivityBySlug } from "#/lib/data/get-activity-by-slug";
 import { getMotifBySlug } from "#/lib/data/get-motif-by-slug";
 import type { tracksParsed } from "#/lib/load";
 import { secondsToMinSecondsString } from "#/lib/utils/datetime";
+import { trackCode } from "#/lib/utils/track-code";
 import { ArrowUpRightIcon, PlusIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { Fragment, useState } from "react";
 
 export const TrackRow = ({
-    track,
+    track
 }: {
     track: (typeof tracksParsed)[number];
 }) => {
@@ -38,8 +39,7 @@ export const TrackRow = ({
             >
                 <div className="flex gap-2 items-center">
                     <span className="font-mono text-xs tracking-wide text-subtext-0 w-22">
-                        {track.release.shorthand}-
-                        {String(track.order).padStart(3, "0")}
+                        {trackCode(track)}
                     </span>
                     <span className="font-serif text-[20px] leading-tight transition-colors w-64">
                         <Link
@@ -111,7 +111,7 @@ export const TrackRow = ({
                             <ul className="list-none m-0 p-0 divide-y divide-overlay-0">
                                 {track.motifs.map((m, i) => {
                                     const motifResolved = getMotifBySlug(
-                                        m.motifSlug,
+                                        m.motifSlug
                                     );
 
                                     return (
@@ -135,7 +135,7 @@ export const TrackRow = ({
                                                                 to="/motifs/$motifSlug"
                                                                 params={{
                                                                     motifSlug:
-                                                                        m.motifSlug,
+                                                                        m.motifSlug
                                                                 }}
                                                                 className="font-serif text-[18px] hover:text-accent transition-colors"
                                                             >
@@ -160,7 +160,7 @@ export const TrackRow = ({
                                                         >
                                                             <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext-1">
                                                                 {secondsToMinSecondsString(
-                                                                    ts.start,
+                                                                    ts.start
                                                                 )}
                                                             </span>
                                                             {ts.end && (
@@ -168,7 +168,7 @@ export const TrackRow = ({
                                                                     <span className="flex-1 h-0.5 bg-overlay-0 w-2" />
                                                                     <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext-1">
                                                                         {secondsToMinSecondsString(
-                                                                            ts.end,
+                                                                            ts.end
                                                                         )}
                                                                     </span>
                                                                 </>
@@ -210,7 +210,7 @@ export const TrackRow = ({
                                             </span>
                                         </a>
                                         {track.links &&
-                                            i < track.links.length - 1 ? (
+                                        i < track.links.length - 1 ? (
                                             <span
                                                 className="text-subtext-0"
                                                 key={l.source + "link"}

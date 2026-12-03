@@ -9,7 +9,7 @@ import { HeroStat, HeroStatUnit } from "#/components/page/HeroStat";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { getMotifSummaryBySlug } from "#/lib/data/get-motif-summaries";
 import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
-import { trackCode } from "#/lib/search/songbook";
+import { trackCode } from "#/lib/utils/track-code";
 import {
     DEFAULT_ATMOSPHERE_COLOR,
     RELEASE_ATMOSPHERE_COLOR
@@ -57,17 +57,13 @@ function RouteComponent() {
                     <Link
                         to="/tracks/$trackSlug"
                         params={{ trackSlug: origin.track.slug }}
-                        aria-label={`Motif, source ${trackCode(origin.track.release, origin.track.order)}: ${origin.track.title}`}
+                        aria-label={`Motif, source ${trackCode(origin.track)}: ${origin.track.title}`}
                         className={`group ${EYEBROW}`}
                     >
                         <span className="text-accent">Motif</span>
                         <Diamond filled size={5} />
                         <span className="text-subtext-0 tracking-[0.24em] transition-colors group-hover:text-accent-alt group-focus-visible:text-accent-alt">
-                            Source ·{" "}
-                            {trackCode(
-                                origin.track.release,
-                                origin.track.order
-                            )}
+                            Source · {trackCode(origin.track)}
                         </span>
                     </Link>
                 ) : (

@@ -55,7 +55,10 @@ function RouteComponent() {
                 <p className="text-[18px] text-subtext-1  max-w-xl">
                     There are{" "}
                     <CountUp
-                        to={tracksParsed.length}
+                        to={
+                            tracksParsed.filter((t) => t.kind !== "jingle")
+                                .length
+                        }
                         className="text-accent-alt underline"
                         duration={1}
                         startOnView={false}

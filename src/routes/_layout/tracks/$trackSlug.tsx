@@ -1,3 +1,4 @@
+import { trackCode } from "#/lib/utils/track-code";
 import { Diamond } from "#/components/misc/Diamond";
 import { RuleMark } from "#/components/misc/RuleMark";
 import { PageWrapper } from "#/components/page/PageWrapper";
@@ -11,7 +12,7 @@ import { toRomanNumeral } from "#/lib/utils";
 import { releasePatchLabel } from "#/lib/utils/release";
 import {
     DEFAULT_ATMOSPHERE_COLOR,
-    RELEASE_ATMOSPHERE_COLOR,
+    RELEASE_ATMOSPHERE_COLOR
 } from "#/lib/utils/color";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Fragment } from "react/jsx-runtime";
@@ -24,8 +25,8 @@ export const Route = createFileRoute("/_layout/tracks/$trackSlug")({
                 data: {
                     err: track.error,
                     slug: params.trackSlug,
-                    map: tracksMap,
-                },
+                    map: tracksMap
+                }
             });
         return track.value;
     },
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/_layout/tracks/$trackSlug")({
             !(typeof e.data === "object" && "map" in e.data)
         )
             throw new Error(
-                "Track not found but no data to support it. Something went very wrong.",
+                "Track not found but no data to support it. Something went very wrong."
             );
 
         const { data } = e;
@@ -68,11 +69,11 @@ export const Route = createFileRoute("/_layout/tracks/$trackSlug")({
             {
                 title: loaderData
                     ? `Orchestrios - ${loaderData.title}`
-                    : "Orchestrios - Track not found",
-            },
-        ],
+                    : "Orchestrios - Track not found"
+            }
+        ]
     }),
-    component: RouteComponent,
+    component: RouteComponent
 });
 
 function RouteComponent() {
@@ -90,10 +91,7 @@ function RouteComponent() {
                         {releasePatchLabel(release)} - {track.release.name}
                     </span>
                     <Diamond filled size={5} />
-                    <span>
-                        {release.shorthand}-
-                        {String(track.order).padStart(3, "0")}
-                    </span>
+                    <span>{trackCode(track)}</span>
                 </div>
                 <h2 className="tracking-wide text-7xl font-normal uppercase mt-4 text-center text-balance">
                     {track.title}
@@ -104,7 +102,10 @@ function RouteComponent() {
             <section className="pt-8 max-w-[1080px] flex flex-col items-center gap-6">
                 <div className="font-sans font-light text-[11px] text-subtext-1 uppercase tracking-[0.24em] flex gap-3 items-center">
                     <span>
-                        {track.release.name}, Tr. {track.order}
+                        {track.release.name},{" "}
+                        {track.order === undefined
+                            ? "Jingle"
+                            : `Tr. ${track.order}`}
                     </span>
                     <Diamond filled={false} size={3} />
                     <span>{toRomanNumeral(track.release.year)}</span>
@@ -122,7 +123,7 @@ function RouteComponent() {
                                     params={{
                                         motifSlug:
                                             track.motifs.find((m) => m.origin)
-                                                ?.motifSlug ?? "",
+                                                ?.motifSlug ?? ""
                                     }}
                                     className="hover:text-accent text-text transition-colors"
                                 >

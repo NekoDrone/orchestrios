@@ -1,7 +1,7 @@
 import { SectionHead } from "#/components/misc/SectionHead";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { motifSummaries } from "#/lib/data/get-motif-summaries";
-import { trackCode } from "#/lib/search/songbook";
+import { trackCode } from "#/lib/utils/track-code";
 import { Route } from "#/routes/_layout/motifs/$motifSlug";
 import { Link } from "@tanstack/react-router";
 
@@ -48,11 +48,8 @@ export const MotifRelated = () => {
                                     </div>
                                     {origin && (
                                         <span className="font-mono text-[11px] tracking-[0.08em] text-subtext-0">
-                                            {trackCode(
-                                                origin.track.release,
-                                                origin.track.order
-                                            )}{" "}
-                                            · {origin.track.title}
+                                            {trackCode(origin.track)} ·{" "}
+                                            {origin.track.title}
                                         </span>
                                     )}
                                     <p className="m-0 mt-1 max-w-[60ch] text-[16px] text-subtext-1">

@@ -1,7 +1,7 @@
 import { SectionHead } from "#/components/misc/SectionHead";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import type { ActivityTrack } from "#/lib/data/get-activity-sections";
-import { trackCode } from "#/lib/search/songbook";
+import { trackCode } from "#/lib/utils/track-code";
 import { releasePatchLabel } from "#/lib/utils/release";
 import { Route } from "#/routes/_layout/activities/$activitySlug";
 import { Link } from "@tanstack/react-router";
@@ -49,7 +49,7 @@ const ROW_GRID =
 const Row = ({ entry: { track, notes } }: { entry: ActivityTrack }) => (
     <li className={ROW_GRID + " gap-y-1 items-baseline py-3.5"}>
         <span className="font-mono text-xs tracking-wide text-subtext-0">
-            {trackCode(track.release, track.order)}
+            {trackCode(track)}
         </span>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
             <Link
