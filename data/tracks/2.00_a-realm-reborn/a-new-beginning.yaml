@@ -1,0 +1,25 @@
+# Only used in the A Realm Reborn reveal trailer; filed as ARR-000.
+title: A New Beginning
+# Uncredited; listed as the music team at the time.
+composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
+order: 0
+duration: "8:38"
+links:
+  - source: youtube 
+    url: https://www.youtube.com/watch?v=h542YbZuwkQ
+playsIn:
+    - activitySlug: trailer
+      note: ARR Reveal Trailer
+motifs:
+    - motifSlug: a-realm-reborn
+      origin: true
+      at: ["5:42-5:50"]
+    - motifSlug: answers
+      at: ["0:00-0:20"]
+    - motifSlug: prelude
+      at: ["6:24-6:42"]
+    - motifSlug: return-of-the-hero
+      at: ["6:55-7:10"]
+    - motifSlug: main-theme
+      at: ["7:53-8:17"]
+description: Music from the reveal trailer for A Realm Reborn.
