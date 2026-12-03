@@ -1,9 +1,11 @@
+import { CollapsibleBody } from "#/components/page/CollapsibleBody";
 import { ReleaseSectionHeader } from "#/components/page/ReleaseSectionHeader";
 import { TrackRow } from "#/components/tracks/TrackRow";
 import type { tracksParsed } from "#/lib/load";
 import type { Release } from "#/lib/types/data/releases";
 import { releasePatchLabel, releaseSectionId } from "#/lib/utils/release";
 import { motion } from "motion/react";
+import { useState } from "react";
 
 export const ByRelease = ({
     release,
@@ -12,6 +14,8 @@ export const ByRelease = ({
     release: Release;
     tracks: Array<(typeof tracksParsed)[number]>;
 }) => {
+    const [expanded, setExpanded] = useState(true);
+    const bodyId = `${releaseSectionId(release.slug)}-body`;
     const tracksSorted = tracks.toSorted((a, b) => a.order - b.order);
     const tracksWithOrigins = tracksSorted.filter((t) =>
         t.motifs.some((m) => m.origin)
@@ -33,6 +37,9 @@ export const ByRelease = ({
                 label={releasePatchLabel(release)}
                 name={release.name}
                 year={release.year}
+                expanded={expanded}
+                onToggle={() => setExpanded((e) => !e)}
+                controls={bodyId}
             >
                 {tracksSorted.length}{" "}
                 {tracksSorted.length === 1 ? "track" : "tracks"} ·{" "}
@@ -40,11 +47,13 @@ export const ByRelease = ({
                 {tracksWithOrigins.length === 1 ? "source" : "sources"}
             </ReleaseSectionHeader>
 
-            <ul className="divide-y divide-overlay-0">
-                {tracksSorted.map((t) => (
-                    <TrackRow track={t} key={t.slug} />
-                ))}
-            </ul>
+            <CollapsibleBody id={bodyId} expanded={expanded}>
+                <ul className="divide-y divide-overlay-0">
+                    {tracksSorted.map((t) => (
+                        <TrackRow track={t} key={t.slug} />
+                    ))}
+                </ul>
+            </CollapsibleBody>
         </motion.section>
     );
 };

@@ -54,7 +54,7 @@ function Home() {
             </section>
 
             <div className="mt-10">
-                <SpoilerNotice latestRelease={stats.latestRelease} />
+                <SpoilerNotice />
             </div>
 
             <section aria-label="The songbook in numbers" className="mt-20">

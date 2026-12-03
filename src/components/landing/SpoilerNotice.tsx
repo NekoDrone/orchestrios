@@ -1,15 +1,5 @@
-import type { Release } from "#/lib/types/data/releases";
-import { releasePatchLabel } from "#/lib/utils/release";
-
-/**
- * The landing page's spoiler warning. Names the newest catalogued release when
- * there is one, since that's how far the spoilers reach.
- */
-export const SpoilerNotice = ({
-    latestRelease
-}: {
-    latestRelease?: Release;
-}) => {
+/** The landing page's spoiler warning. */
+export const SpoilerNotice = () => {
     return (
         <aside
             aria-label="Spoiler warning"
