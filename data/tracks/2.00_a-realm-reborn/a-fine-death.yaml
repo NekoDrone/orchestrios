@@ -14,3 +14,6 @@ playsIn:
     note: Mid-boss
   - activitySlug: the-praetorium
     note: Boss 1
+motifs:
+  - motifSlug: prelude
+    at: ["0:40-0:54"]

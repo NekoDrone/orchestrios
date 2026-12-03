@@ -10,3 +10,6 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 113
 duration: "5:00"
+motifs:
+  - motifSlug: prelude
+    at: ["4:34-4:45"]

@@ -10,3 +10,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 47
 duration: "5:21"
+motifs:
+  - motifSlug: prelude
+    at: ["1:04-1:20"]

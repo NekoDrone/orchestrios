@@ -9,3 +9,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 30
 duration: "2:38"
+motifs:
+  - motifSlug: prelude
+    at: ["0:00"]
