@@ -10,3 +10,6 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 65
 duration: "3:50"
+motifs:
+  - motifSlug: garlean-empire
+    at: ["1:06-1:30", "2:54-3:17"]

@@ -1,0 +1,5 @@
+name: Main Menu (A Realm Reborn)
+type: menu
+releaseSlug: 2.00_a-realm-reborn
+description: The 'A Realm Reborn' version of the Main Menu.
+notes: "This is a separate entry from the base 'Online' Main Menu, which you'll see if you're on a fresh account. Or, if you swap it in settings."

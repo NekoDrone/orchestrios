@@ -11,3 +11,5 @@ duration: "10:30"
 motifs:
   - motifSlug: prelude
     at: ["0:00"]
+playsIn:
+  - activitySlug: character-select

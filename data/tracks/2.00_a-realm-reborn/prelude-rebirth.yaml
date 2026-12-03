@@ -12,3 +12,6 @@ duration: "1:16"
 motifs:
   - motifSlug: prelude
     at: ["0:00"]
+playsIn:
+  - activitySlug: main-menu-a-realm-reborn
+  - activitySlug: main-menu-online
