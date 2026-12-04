@@ -14,3 +14,5 @@ motifs:
     at: ["2:03-2:15"]
   - motifSlug: prelude
     at: ["2:17-2:23"]
+  - motifSlug: victory
+    at: ["2:25-2:32"]

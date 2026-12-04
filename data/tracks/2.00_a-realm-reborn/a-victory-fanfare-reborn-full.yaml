@@ -8,3 +8,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 39
 duration: "1:41"
+motifs:
+  - motifSlug: victory
+    at: ["0:00-0:05"]

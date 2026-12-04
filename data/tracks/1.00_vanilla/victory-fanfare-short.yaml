@@ -8,3 +8,6 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 62
 duration: "0:10"
+motifs:
+  - motifSlug: victory
+    at: ["0:00-0:10"]

@@ -9,3 +9,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 75
 duration: "0:08"
+motifs:
+  - motifSlug: victory
+    at: ["0:00-0:08"]

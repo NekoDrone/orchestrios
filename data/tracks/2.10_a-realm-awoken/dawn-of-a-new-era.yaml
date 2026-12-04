@@ -10,3 +10,6 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 114
 duration: "1:07"
+motifs:
+  - motifSlug: victory
+    at: ["0:55-1:02"]

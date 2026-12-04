@@ -9,3 +9,7 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 71
 duration: "0:40"
+motifs:
+  - motifSlug: victory
+    origin: true
+    at: ["0:00-0:03"]
