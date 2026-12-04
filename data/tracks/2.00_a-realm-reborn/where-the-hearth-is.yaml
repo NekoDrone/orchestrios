@@ -13,3 +13,5 @@ duration: "5:21"
 motifs:
   - motifSlug: prelude
     at: ["1:04-1:20"]
+  - motifSlug: a-realm-reborn
+    at: ["2:44-3:04", "3:20-3:28"]

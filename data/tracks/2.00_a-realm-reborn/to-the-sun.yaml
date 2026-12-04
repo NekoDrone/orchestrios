@@ -10,3 +10,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 order: 5
 duration: "6:34"
+motifs:
+  - motifSlug: a-realm-reborn
+    at: ["4:15-4:30", "4:49-5:04"]

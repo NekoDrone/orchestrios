@@ -10,5 +10,9 @@ arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 68
 duration: "2:58"
 motifs:
+  - motifSlug: a-realm-reborn
+    at: ["0:00-0:12", "0:41-0:53", "2:24-2:36"]
   - motifSlug: return-of-the-hero
     at: ["1:52-2:04"]
+  - motifSlug: wrath-of-the-eikons
+    at: ["1:20-1:32"]
