@@ -4,3 +4,7 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 81
 duration: "0:28"
+motifs:
+  - motifSlug: airborne
+    origin: true
+    at: ["0:07-0:17"]

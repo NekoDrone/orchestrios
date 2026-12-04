@@ -100,10 +100,10 @@
 #   name: Death unto Dawn
 #   year: 2021
 #   shorthand: SHB5
-# - slug: 6.00_endwalker
-#   name: Endwalker
-#   year: 2021
-#   shorthand: EW
+- slug: 6.00_endwalker
+  name: Endwalker
+  year: 2021
+  shorthand: EW
 # - slug: 6.10_newfound-adventure
 #   name: Newfound Adventure
 #   year: 2022

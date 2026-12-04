@@ -1,0 +1,7 @@
+title: Studium Delivery Completion
+kind: jingle
+composers: [Masayoshi Soken] # Uncredited; assumed Soken.
+duration: "0:05"
+motifs:
+  - motifSlug: airborne
+    at: ["0:00-0:05"]

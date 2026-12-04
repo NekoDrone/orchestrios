@@ -12,3 +12,5 @@ duration: "3:36"
 motifs:
   - motifSlug: prelude
     at: ["0:17-0:25"]
+  - motifSlug: airborne
+    at: ["1:08-1:14", "1:20-1:27", "2:19-2:25", "2:31-2:38"]
