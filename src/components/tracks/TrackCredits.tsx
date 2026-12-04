@@ -8,7 +8,7 @@ export const TrackCredits = () => {
     const groups = groupCredits(track);
 
     return (
-        <p className="mt-3 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-center text-[16px] font-light tracking-wide">
+        <p className="mt-3 mb-0 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[16px] font-light tracking-wide">
             {groups.map(({ label, people }, i) => (
                 <Fragment key={label}>
                     {i > 0 && (
