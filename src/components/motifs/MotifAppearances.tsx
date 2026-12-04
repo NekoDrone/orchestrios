@@ -96,8 +96,9 @@ const Row = ({
             at={entry.at}
             className="hidden md:block"
         />
+        {/* Only the first passage is stamped; the position bar shows the rest. */}
         <span className="flex items-center gap-1.5 justify-end">
-            {entry.at.map(({ start, end }) => (
+            {entry.at.slice(0, 1).map(({ start, end }) => (
                 <span key={start} className="flex items-center">
                     <Stamp seconds={start} />
                     {end !== undefined && (
@@ -108,6 +109,14 @@ const Row = ({
                     )}
                 </span>
             ))}
+            {entry.at.length > 1 && (
+                <span
+                    className="font-mono text-[10.5px] text-subtext-0"
+                    title={`Heard ${entry.at.length} times in this track`}
+                >
+                    +{entry.at.length - 1}
+                </span>
+            )}
         </span>
         {entry.note && (
             <span className="col-start-2 col-span-full italic text-[15px] text-subtext-1">
