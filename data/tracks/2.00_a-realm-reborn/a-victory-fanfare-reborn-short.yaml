@@ -1,0 +1,11 @@
+title: A Victory Fanfare Reborn (Short)
+kind: jingle
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+duration: "0:06"
+links:
+  - source: youtube
+    url: https://www.youtube.com/watch?v=5SJSCxgMmak
+motifs:
+  - motifSlug: victory
+    at: ["0:00-0:06"]
