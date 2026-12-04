@@ -10,3 +10,8 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 18
 duration: "5:19"
+motifs:
+  - motifSlug: a-realm-reborn
+    at: ["0:00-0:15"]
+  - motifSlug: main-theme
+    at: ["1:42-1:46"]

@@ -10,5 +10,7 @@ arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 101
 duration: "2:20"
 motifs:
+  - motifSlug: a-realm-reborn
+    at: ["0:09-0:17", "0:53-1:09", "1:35-1:43"]
   - motifSlug: return-of-the-hero
-    at: ["0:17-0:29"]
+    at: ["0:17-0:37", "1:43-2:03"]
