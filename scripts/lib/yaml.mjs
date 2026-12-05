@@ -1,9 +1,9 @@
 /**
  * YAML emission for the scripts in this directory.
  *
- * Hand-rolled and small on purpose. `@rollup/plugin-yaml` is a bundler plugin
- * rather than something callable from the command line, and pulling a parser in
- * for a handful of dev scripts isn't worth the dependency.
+ * Hand-rolled on purpose so the output matches how the data is written by
+ * hand: flow sequences for credits and timestamps, quoted durations, 4-space
+ * indents. Reading YAML is done with the `yaml` package (see `data.ts`).
  *
  * The schemas these emit against live in `/src/lib/types/data/` — if the two
  * ever disagree, those win.
@@ -40,6 +40,21 @@ export const block = (pairs, indent = "") =>
 const banner = (text) =>
     [text ?? []].flat().map((line) => (line ? `# ${line}` : "#"));
 
+/**
+ * `key: |` followed by the text indented beneath it. Used for prose, where
+ * paragraphs are separated by a blank line.
+ */
+const literal = (key, text) =>
+    text
+        ? [
+              `${key}: |`,
+              ...text
+                  .trimEnd()
+                  .split("\n")
+                  .map((line) => (line.trim() ? `    ${line.trimEnd()}` : ""))
+          ]
+        : [];
+
 /** `key: [a, b]`, omitted entirely when the list is empty. */
 const people = (key, names) =>
     names?.length ? [`${key}: ${flowSeq(names)}`] : [];
@@ -51,7 +66,7 @@ const links = (lines, sources) => {
         lines.push(`    - source: ${scalar(link.source)}`);
         lines.push(`      url: ${scalar(link.url)}`);
         lines.push(
-            ...block([["note", link.note && scalar(link.note)]], "      "),
+            ...block([["note", link.note && scalar(link.note)]], "      ")
         );
     }
 };
@@ -61,15 +76,20 @@ export const trackToYaml = (track, options = {}) => {
     const lines = [
         ...banner(options.banner),
         `title: ${scalar(track.title)}`,
+        // "track" is the schema default, so only a jingle spells it out.
+        ...(track.kind === "jingle" ? ["kind: jingle"] : []),
         `composers: ${flowSeq(track.composers)}`,
         ...people("arrangers", track.arrangers),
         ...people("lyricists", track.lyricists),
         ...people("performers", track.performers),
         ...block([
-            ["description", track.description && scalar(track.description)],
-            ["order", track.order],
-            ["duration", track.duration && scalar(track.duration)],
+            ["description", track.description && scalar(track.description)]
         ]),
+        ...literal("notes", track.notes),
+        ...block([
+            ["order", track.order],
+            ["duration", track.duration && scalar(track.duration)]
+        ])
     ];
 
     links(lines, track.links);
@@ -86,6 +106,12 @@ export const trackToYaml = (track, options = {}) => {
         lines.push("playsIn:");
         for (const activity of track.playsIn) {
             lines.push(`    - activitySlug: ${scalar(activity.activitySlug)}`);
+            lines.push(
+                ...block(
+                    [["note", activity.note && scalar(activity.note)]],
+                    "      "
+                )
+            );
         }
     }
 
@@ -97,9 +123,12 @@ export const trackToYaml = (track, options = {}) => {
             lines.push(`      at: ${quotedFlowSeq(motif.at)}`);
             lines.push(
                 ...block(
-                    [["note", motif.note && scalar(motif.note)]],
-                    "      ",
-                ),
+                    [
+                        ["note", motif.note && scalar(motif.note)],
+                        ["clip", motif.clip && scalar(motif.clip)]
+                    ],
+                    "      "
+                )
             );
         }
     }
