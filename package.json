@@ -8,6 +8,7 @@
     "scripts": {
         "dev": "vite dev --port 3000",
         "data:tracks:import": "node scripts/import-tracks.mjs",
+        "data:tracks:add": "tsx scripts/add-track.ts",
         "generate-routes": "tsr generate",
         "build": "vite build",
         "preview": "vite preview",
@@ -40,6 +41,7 @@
         "zod": "4.4.3"
     },
     "devDependencies": {
+        "@clack/prompts": "1.9.0",
         "@eslint/js": "10.0.1",
         "@rolldown/plugin-babel": "0.2.3",
         "@rollup/plugin-yaml": "5.0.0",
@@ -57,10 +59,12 @@
         "eslint": "9.39.5",
         "jsdom": "28.1.0",
         "prettier": "3.9.6",
+        "tsx": "4.23.15",
         "typescript": "6.0.3",
         "typescript-eslint": "8.67.0",
         "vite": "8.1.5",
         "vitest": "4.1.10",
-        "wrangler": "4.114.0"
+        "wrangler": "4.114.0",
+        "yaml": "2.9.1"
     }
 }
