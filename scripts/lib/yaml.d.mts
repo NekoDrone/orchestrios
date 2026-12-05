@@ -27,3 +27,12 @@ export declare const trackToYaml: (
     track: TrackYamlInput,
     options?: { banner?: string | Array<string> }
 ) => string;
+
+export interface MotifYamlInput {
+    name: string;
+    aka?: Array<string>;
+    description?: string;
+    notes?: string;
+}
+
+export declare const motifToYaml: (motif: MotifYamlInput) => string;

@@ -17,7 +17,6 @@ import {
     confirm,
     intro,
     log,
-    multiline,
     multiselect,
     note,
     outro,
@@ -34,6 +33,7 @@ import {
     loadMotifs,
     loadReleases,
     loadTracks,
+    originOf,
     rel
 } from "./lib/data.ts";
 import {
@@ -42,6 +42,7 @@ import {
     askSlug,
     askTimestamps,
     isDuration,
+    optionalProse,
     optionalText
 } from "./lib/prompt.ts";
 import { kebab } from "./lib/slug.mjs";
@@ -71,8 +72,9 @@ const releaseSlug = await ask(
         options: releases.map((release) => ({
             value: release.slug,
             label: release.name,
-            hint: `${release.shorthand} · ${tracks.filter((t) => t.releaseSlug === release.slug).length
-                } tracks`
+            hint: `${release.shorthand} · ${
+                tracks.filter((t) => t.releaseSlug === release.slug).length
+            } tracks`
         }))
     })
 );
@@ -206,13 +208,7 @@ if (extras.has("description")) {
 }
 
 if (extras.has("notes")) {
-    const notes = await ask(
-        multiline({
-            message: "Notes (blank line between paragraphs; tab to [ submit ])",
-            showSubmit: true
-        })
-    );
-    track.notes = notes.trim() || undefined;
+    track.notes = await optionalProse("Notes");
 }
 
 if (extras.has("playsIn")) {
@@ -235,13 +231,18 @@ if (extras.has("motifs")) {
     track.motifs = [];
     do {
         const motifSlug = await askSlug("Motif", motifs);
-        const at = await askTimestamps("Where it plays");
-        const origin = await ask(
-            confirm({
-                message: "Is this track where the motif originates?",
-                initialValue: false
-            })
-        );
+        const at = await askTimestamps("Where it plays", { duration });
+        // At most one origin per motif across all tracks.
+        const holder = originOf(tracks, motifSlug);
+        if (holder) log.info(`The origin is already "${holder.title}".`);
+        const origin = holder
+            ? false
+            : await ask(
+                  confirm({
+                      message: "Is this track where the motif originates?",
+                      initialValue: false
+                  })
+              );
         const motifNote = await optionalText(
             "Note for this motif",
             "Blank to skip"

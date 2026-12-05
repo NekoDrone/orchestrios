@@ -135,3 +135,15 @@ export const trackToYaml = (track, options = {}) => {
 
     return `${lines.join("\n")}\n`;
 };
+
+/** `/data/motifs/<slug>.yaml` — see `/src/lib/types/data/motif.ts`. */
+export const motifToYaml = (motif) => {
+    const lines = [
+        `name: ${scalar(motif.name)}`,
+        ...people("aka", motif.aka),
+        // Required by the schema, so it's written even when empty.
+        `description: ${scalar(motif.description ?? "")}`,
+        ...literal("notes", motif.notes)
+    ];
+    return `${lines.join("\n")}\n`;
+};

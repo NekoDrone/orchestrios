@@ -49,6 +49,8 @@ export interface TrackFile {
     arrangers: Array<string>;
     lyricists: Array<string>;
     performers: Array<string>;
+    duration?: string;
+    motifs: Array<{ motifSlug: string; origin: boolean; at: Array<string> }>;
 }
 
 export const loadTracks = (): Array<TrackFile> =>
@@ -65,7 +67,16 @@ export const loadTracks = (): Array<TrackFile> =>
             composers: strings(raw.composers),
             arrangers: strings(raw.arrangers),
             lyricists: strings(raw.lyricists),
-            performers: strings(raw.performers)
+            performers: strings(raw.performers),
+            duration:
+                typeof raw.duration === "string" ? raw.duration : undefined,
+            motifs: (Array.isArray(raw.motifs) ? raw.motifs : []).map(
+                (m: Loose) => ({
+                    motifSlug: String(m.motifSlug),
+                    origin: m.origin === true,
+                    at: strings(m.at)
+                })
+            )
         };
     });
 
@@ -129,3 +140,18 @@ export const knownPeople = (tracks: Array<TrackFile>): Array<string> => {
         .sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
         .map(([name]) => name);
 };
+
+/**
+ * The track a motif originates in, if one is marked — the schema allows at
+ * most one per motif across all tracks. `except` skips a track being edited.
+ */
+export const originOf = (
+    tracks: Array<TrackFile>,
+    motifSlug: string,
+    except?: string
+): TrackFile | undefined =>
+    tracks.find(
+        (t) =>
+            t.path !== except &&
+            t.motifs.some((m) => m.motifSlug === motifSlug && m.origin)
+    );
