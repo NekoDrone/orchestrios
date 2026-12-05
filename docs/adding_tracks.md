@@ -1,5 +1,29 @@
 # Adding Tracks
 
+There are two ways to add a track: with the interactive script, or by hand. Both end up as the same YAML file, so pick whichever you're comfortable with. If you'd rather not touch a terminal, writing the file by hand and opening a pull request is perfectly fine.
+
+## With the script
+
+For the more technically inclined: after installing dependencies (`pnpm install`), run
+
+```sh
+pnpm data:tracks:add
+```
+
+It asks for everything a track needs, one question at a time: release, kind (track or jingle), title, soundtrack order (suggesting the next free number), duration and composers. After that, it offers a checklist of optional extras (arrangers, lyricists, performers, description, notes, activities, motifs, links). Names are picked from everyone already credited, so spellings stay consistent. It creates the file in the right release folder, checks it against the track schema, and shows you the YAML before writing anything.
+
+To change a track that already exists, use
+
+```sh
+pnpm data:tracks:amend
+```
+
+Search for the track, tick the fields you want to change, and each one opens with its current value filled in. You'll see a diff of your changes before anything is written, and you can go back and change more, start over, or quit. Comments and anything you didn't touch are left as they were.
+
+The script doesn't handle unreleased tracks (see "Unreleased Tracks" below). Add those by hand.
+
+## By hand
+
 To add a track to Parachoral, open the `/data` directory located at the project root.
 
 Then, open the `/tracks` directory. You are now in `/data/tracks`.

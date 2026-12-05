@@ -4,6 +4,24 @@ A motif is a recurring musical idea. Leitmotifs specifically are motifs tied to 
 
 Identifying motifs isn't particularly difficult, but it can be muddied when two motifs that sound similar to each other are played near one another. Most of the difficulty in adding motifs come from tedium, however. Parachoral is set up in a way that when listening to a track to identify the motifs within, you can quickly return to the dev page and search for any pre-existing motifs.
 
+There are two ways to add a motif: with the interactive script, or by hand. Both end up as the same YAML file, so pick whichever you're comfortable with. If you'd rather not touch a terminal, writing the file by hand and opening a pull request is perfectly fine.
+
+Adding a motif only creates the motif itself. To record which tracks it plays in, see [Stamping Motifs](./stamping_motifs.md).
+
+## With the script
+
+For the more technically inclined: after installing dependencies (`pnpm install`), run
+
+```sh
+pnpm data:motifs:add
+```
+
+It asks for the motif's name, any other names it goes by (`aka`), a description and notes. Only the name is required. Leave the description blank and it's written as `description: ""` to fill in later. It warns you if the name or an aka already belongs to another motif, checks the result against the motif schema, and shows you the YAML before writing anything.
+
+Once the motif is written, it offers to stamp it onto tracks straight away, using the same steps as `pnpm data:motifs:stamp` (see [Stamping Motifs](./stamping_motifs.md)).
+
+## By hand
+
 To add a motif to Parachoral, open the `/data` directory located at the project root.
 
 Then, open the `/motifs` directory. You are now in `/data/motifs`. This directory is organised as a loose collection of motifs, and will be initially sorted in alphabetical order on the `/motifs` route in the application.
@@ -17,9 +35,9 @@ Fill in the required fields. The template YAML file is upkept at best-effort. Fo
 ```yaml
 description: 11 notes. First heard in Return of the Hero.
 notes: |
-  First paragraph.
+    First paragraph.
 
-  Second paragraph.
+    Second paragraph.
 ```
 
 Once done, you may launch the dev server (`pnpm dev`), which will attempt to load the newly created file into the site. If there are any fields missing or incorrect in the YAML file, it will appear in the output of the dev server.
