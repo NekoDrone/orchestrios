@@ -12,5 +12,5 @@ order: 34
 duration: "1:40"
 motifs:
   - motifSlug: return-of-the-hero
-    # TODO: placeholder timestamp, listen and fix.
-    at: ["0:00-0:12"]
+    at: ["0:29-0:57", "1:26-1:40"]
+    note: plays as the ost track fades out. otherwise continues to repeat.

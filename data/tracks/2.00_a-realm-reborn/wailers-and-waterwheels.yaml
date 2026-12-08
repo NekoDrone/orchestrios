@@ -12,8 +12,7 @@ order: 26
 duration: "11:26"
 motifs:
   - motifSlug: return-of-the-hero
-    # TODO: placeholder timestamp, listen and fix.
-    at: ["0:00-0:12"]
+    at: ["3:42-3:58", "8:24-8:40"]
 playsIn:
   - activitySlug: gridania
     note: Day
