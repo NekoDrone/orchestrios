@@ -12,14 +12,9 @@ import { ArrowUpRightIcon, PlusIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { Fragment, useState } from "react";
 
-/**
- * Shared by the rows and the column header above them, so the two line up. Unlike the
- * other lists, the first column holds the cover art, so rows are much taller.
- */
 export const ALBUM_ROW_GRID =
     "grid grid-cols-[80px_minmax(0,1fr)_104px_52px_12px] gap-5 items-center pl-3 pr-[10px]";
 
-/** How many tracks the expanded row lists before folding the rest behind "Show all". */
 const TRACKS_SHOWN = 8;
 
 export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
@@ -34,15 +29,12 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
 
     const shown = showAll ? tracks : tracks.slice(0, TRACKS_SHOWN);
     const hidden = tracks.length - shown.length;
-    // The releases the album's catalogued tracks come from, in first-seen order.
     const patches = [
         ...new Set(tracks.map(({ track }) => releasePatchLabel(track.release)))
     ];
 
     return (
         <li className={"group/row" + (open ? " bg-text/3" : "")}>
-            {/* The whole row toggles on click; the button is the keyboard and screen
-                reader route to the same thing. */}
             <div
                 className={
                     ALBUM_ROW_GRID +
@@ -59,7 +51,6 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                     }
                 >
                     {cover ? (
-                        // The title sits right beside it, so the art is decorative here.
                         <img
                             src={cover}
                             alt=""
@@ -74,9 +65,14 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                     )}
                 </div>
                 <div className="flex flex-col gap-1 min-w-0">
-                    <span className="font-serif text-[22px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+                    <Link
+                        to="/albums/$albumSlug"
+                        params={{ albumSlug: album.slug }}
+                        className="self-start max-w-full font-serif text-[22px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis hover:text-accent transition-colors"
+                        onClick={(e) => e.stopPropagation()}
+                    >
                         {name}
-                    </span>
+                    </Link>
                     {subtitle && (
                         <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-subtext-0 whitespace-nowrap overflow-hidden text-ellipsis">
                             {subtitle}
@@ -121,7 +117,6 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                 inert={!open}
             >
                 <div className="overflow-hidden">
-                    {/* Indented to the title column: 12px row padding + 80px cover + 20px gap. */}
                     <div className="pt-0.5 pl-[112px] pb-6 pr-12 flex flex-col gap-4">
                         <p className="text-[16px] text-subtext-1 m-0 font-medium">
                             {album.title}, released {albumReleaseDate(album)}.

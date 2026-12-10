@@ -37,6 +37,11 @@ const releasePages = [
     ...readFileSync("data/releases.yaml", "utf8").matchAll(/^- slug: (\S+)$/gm),
 ].map(([, slug]) => ({ path: `/releases/${slug}` }));
 
+// And albums: one page per file in the data directory.
+const albumPages = globSync("data/albums/*.yaml").map((path) => ({
+    path: `/albums/${slugFromPath(path)}`,
+}));
+
 // Folder index routes (`_layout/tracks/index.tsx`) are discovered with a
 // trailing slash (`/tracks/`), but the site serves them without one (Cloudflare
 // drops it, and every link omits it). Prerender and list the slashless URL, and
@@ -89,6 +94,7 @@ const config = defineConfig({
                 ...motifPages,
                 ...activityPages,
                 ...releasePages,
+                ...albumPages,
             ],
             sitemap: { host: "https://orchestrios.elpis.garden" },
         }),

@@ -1,4 +1,6 @@
 import { albumsParsed, tracksParsed } from "#/lib/load";
+import { err, ok } from "#/lib/result";
+import type { Result } from "#/lib/result";
 import { albumYear } from "#/lib/utils/album";
 
 type ParsedAlbum = (typeof albumsParsed)[number];
@@ -6,7 +8,6 @@ type ParsedTrack = (typeof tracksParsed)[number];
 
 export type AlbumSummary = {
     album: ParsedAlbum;
-    /** Catalogued tracks that appear on the album, in album order. */
     tracks: Array<{ track: ParsedTrack; number: number }>;
 };
 
@@ -38,7 +39,24 @@ export const albumSummaries: ReadonlyArray<AlbumSummary> = albumsParsed
     }))
     .sort(byDate);
 
-/** Matches the title, the release year, or the title of any track on the album. */
+export const getAlbumSummaryBySlug = (
+    slug: string
+): Result<AlbumSummary, string> => {
+    const summary = albumSummaries.find((s) => s.album.slug === slug);
+    if (!summary) return err(`Could not find album from given slug: ${slug}`);
+    return ok(summary);
+};
+
+export const albumReleases = ({
+    tracks
+}: AlbumSummary): Array<{ release: ParsedTrack["release"]; count: number }> =>
+    [...Map.groupBy(tracks, ({ track }) => track.release.slug).values()]
+        .map((entries) => ({
+            release: entries[0].track.release,
+            count: entries.length
+        }))
+        .sort((a, b) => collator.compare(a.release.slug, b.release.slug));
+
 export const getAlbumSummaries = ({
     query = ""
 }: { query?: string } = {}): Array<AlbumSummary> => {

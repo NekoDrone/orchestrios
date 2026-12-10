@@ -90,7 +90,8 @@ export type Track = z.infer<typeof Track>;
 export const TrackAlbumResolved = z.object({
     album: Album,
     track: z.number().int().positive(),
-    note: z.string().optional()
+    note: z.string().optional(),
+    albumSlug: z.string()
 });
 
 export type TrackAlbumResolved = z.infer<typeof TrackAlbumResolved>;

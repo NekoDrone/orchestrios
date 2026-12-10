@@ -25,8 +25,8 @@ export const getTrackBySlug = (slug: string): Result<TrackResolved, string> => {
         );
 
     const trackAlbums = track.albums.map((a) => ({
+        ...a,
         album: albumsMap.get(a.albumSlug),
-        track: a.track,
     }));
     if (trackAlbums.some((e) => e.album === undefined))
         return err(
