@@ -30,3 +30,9 @@ export const releaseLogo = (
     const owner = RELEASES_WITH_LOGO.has(release.slug) ? release : expansion;
     return owner && { src: `/xiv/logos/${owner.slug}.webp`, name: owner.name };
 };
+
+/** The release's own logo, with no fallback to its expansion's. */
+export const releaseOwnLogo = (release: Release): string | undefined =>
+    RELEASES_WITH_LOGO.has(release.slug)
+        ? `/xiv/logos/${release.slug}.webp`
+        : undefined;

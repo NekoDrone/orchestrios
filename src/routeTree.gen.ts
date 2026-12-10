@@ -13,12 +13,13 @@ import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutAboutRouteImport } from './routes/_layout/about'
 import { Route as LayoutAlbumsRouteImport } from './routes/_layout/albums'
-import { Route as LayoutReleasesRouteImport } from './routes/_layout/releases'
 import { Route as LayoutSearchRouteImport } from './routes/_layout/search'
 import { Route as LayoutActivitiesIndexRouteImport } from './routes/_layout/activities/index'
 import { Route as LayoutActivitiesActivitySlugRouteImport } from './routes/_layout/activities/$activitySlug'
 import { Route as LayoutMotifsIndexRouteImport } from './routes/_layout/motifs/index'
 import { Route as LayoutMotifsMotifSlugRouteImport } from './routes/_layout/motifs/$motifSlug'
+import { Route as LayoutReleasesIndexRouteImport } from './routes/_layout/releases/index'
+import { Route as LayoutReleasesReleaseSlugRouteImport } from './routes/_layout/releases/$releaseSlug'
 import { Route as LayoutTracksIndexRouteImport } from './routes/_layout/tracks/index'
 import { Route as LayoutTracksTrackSlugRouteImport } from './routes/_layout/tracks/$trackSlug'
 
@@ -39,11 +40,6 @@ const LayoutAboutRoute = LayoutAboutRouteImport.update({
 const LayoutAlbumsRoute = LayoutAlbumsRouteImport.update({
   id: '/albums',
   path: '/albums',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutReleasesRoute = LayoutReleasesRouteImport.update({
-  id: '/releases',
-  path: '/releases',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutSearchRoute = LayoutSearchRouteImport.update({
@@ -72,6 +68,17 @@ const LayoutMotifsMotifSlugRoute = LayoutMotifsMotifSlugRouteImport.update({
   path: '/motifs/$motifSlug',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutReleasesIndexRoute = LayoutReleasesIndexRouteImport.update({
+  id: '/releases/',
+  path: '/releases/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutReleasesReleaseSlugRoute =
+  LayoutReleasesReleaseSlugRouteImport.update({
+    id: '/releases/$releaseSlug',
+    path: '/releases/$releaseSlug',
+    getParentRoute: () => LayoutRoute,
+  } as any)
 const LayoutTracksIndexRoute = LayoutTracksIndexRouteImport.update({
   id: '/tracks/',
   path: '/tracks/',
@@ -87,26 +94,28 @@ export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
   '/about': typeof LayoutAboutRoute
   '/albums': typeof LayoutAlbumsRoute
-  '/releases': typeof LayoutReleasesRoute
   '/search': typeof LayoutSearchRoute
   '/activities/$activitySlug': typeof LayoutActivitiesActivitySlugRoute
   '/motifs/$motifSlug': typeof LayoutMotifsMotifSlugRoute
+  '/releases/$releaseSlug': typeof LayoutReleasesReleaseSlugRoute
   '/tracks/$trackSlug': typeof LayoutTracksTrackSlugRoute
   '/activities/': typeof LayoutActivitiesIndexRoute
   '/motifs/': typeof LayoutMotifsIndexRoute
+  '/releases/': typeof LayoutReleasesIndexRoute
   '/tracks/': typeof LayoutTracksIndexRoute
 }
 export interface FileRoutesByTo {
   '/about': typeof LayoutAboutRoute
   '/albums': typeof LayoutAlbumsRoute
-  '/releases': typeof LayoutReleasesRoute
   '/search': typeof LayoutSearchRoute
   '/': typeof LayoutIndexRoute
   '/activities/$activitySlug': typeof LayoutActivitiesActivitySlugRoute
   '/motifs/$motifSlug': typeof LayoutMotifsMotifSlugRoute
+  '/releases/$releaseSlug': typeof LayoutReleasesReleaseSlugRoute
   '/tracks/$trackSlug': typeof LayoutTracksTrackSlugRoute
   '/activities': typeof LayoutActivitiesIndexRoute
   '/motifs': typeof LayoutMotifsIndexRoute
+  '/releases': typeof LayoutReleasesIndexRoute
   '/tracks': typeof LayoutTracksIndexRoute
 }
 export interface FileRoutesById {
@@ -114,14 +123,15 @@ export interface FileRoutesById {
   '/_layout': typeof LayoutRouteWithChildren
   '/_layout/about': typeof LayoutAboutRoute
   '/_layout/albums': typeof LayoutAlbumsRoute
-  '/_layout/releases': typeof LayoutReleasesRoute
   '/_layout/search': typeof LayoutSearchRoute
   '/_layout/': typeof LayoutIndexRoute
   '/_layout/activities/$activitySlug': typeof LayoutActivitiesActivitySlugRoute
   '/_layout/motifs/$motifSlug': typeof LayoutMotifsMotifSlugRoute
+  '/_layout/releases/$releaseSlug': typeof LayoutReleasesReleaseSlugRoute
   '/_layout/tracks/$trackSlug': typeof LayoutTracksTrackSlugRoute
   '/_layout/activities/': typeof LayoutActivitiesIndexRoute
   '/_layout/motifs/': typeof LayoutMotifsIndexRoute
+  '/_layout/releases/': typeof LayoutReleasesIndexRoute
   '/_layout/tracks/': typeof LayoutTracksIndexRoute
 }
 export interface FileRouteTypes {
@@ -130,40 +140,43 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/albums'
-    | '/releases'
     | '/search'
     | '/activities/$activitySlug'
     | '/motifs/$motifSlug'
+    | '/releases/$releaseSlug'
     | '/tracks/$trackSlug'
     | '/activities/'
     | '/motifs/'
+    | '/releases/'
     | '/tracks/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/about'
     | '/albums'
-    | '/releases'
     | '/search'
     | '/'
     | '/activities/$activitySlug'
     | '/motifs/$motifSlug'
+    | '/releases/$releaseSlug'
     | '/tracks/$trackSlug'
     | '/activities'
     | '/motifs'
+    | '/releases'
     | '/tracks'
   id:
     | '__root__'
     | '/_layout'
     | '/_layout/about'
     | '/_layout/albums'
-    | '/_layout/releases'
     | '/_layout/search'
     | '/_layout/'
     | '/_layout/activities/$activitySlug'
     | '/_layout/motifs/$motifSlug'
+    | '/_layout/releases/$releaseSlug'
     | '/_layout/tracks/$trackSlug'
     | '/_layout/activities/'
     | '/_layout/motifs/'
+    | '/_layout/releases/'
     | '/_layout/tracks/'
   fileRoutesById: FileRoutesById
 }
@@ -201,13 +214,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAlbumsRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/releases': {
-      id: '/_layout/releases'
-      path: '/releases'
-      fullPath: '/releases'
-      preLoaderRoute: typeof LayoutReleasesRouteImport
-      parentRoute: typeof LayoutRoute
-    }
     '/_layout/search': {
       id: '/_layout/search'
       path: '/search'
@@ -243,6 +249,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutMotifsMotifSlugRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/releases/': {
+      id: '/_layout/releases/'
+      path: '/releases'
+      fullPath: '/releases/'
+      preLoaderRoute: typeof LayoutReleasesIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/releases/$releaseSlug': {
+      id: '/_layout/releases/$releaseSlug'
+      path: '/releases/$releaseSlug'
+      fullPath: '/releases/$releaseSlug'
+      preLoaderRoute: typeof LayoutReleasesReleaseSlugRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/tracks/': {
       id: '/_layout/tracks/'
       path: '/tracks'
@@ -263,28 +283,30 @@ declare module '@tanstack/react-router' {
 interface LayoutRouteChildren {
   LayoutAboutRoute: typeof LayoutAboutRoute
   LayoutAlbumsRoute: typeof LayoutAlbumsRoute
-  LayoutReleasesRoute: typeof LayoutReleasesRoute
   LayoutSearchRoute: typeof LayoutSearchRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
   LayoutActivitiesActivitySlugRoute: typeof LayoutActivitiesActivitySlugRoute
   LayoutMotifsMotifSlugRoute: typeof LayoutMotifsMotifSlugRoute
+  LayoutReleasesReleaseSlugRoute: typeof LayoutReleasesReleaseSlugRoute
   LayoutTracksTrackSlugRoute: typeof LayoutTracksTrackSlugRoute
   LayoutActivitiesIndexRoute: typeof LayoutActivitiesIndexRoute
   LayoutMotifsIndexRoute: typeof LayoutMotifsIndexRoute
+  LayoutReleasesIndexRoute: typeof LayoutReleasesIndexRoute
   LayoutTracksIndexRoute: typeof LayoutTracksIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAboutRoute: LayoutAboutRoute,
   LayoutAlbumsRoute: LayoutAlbumsRoute,
-  LayoutReleasesRoute: LayoutReleasesRoute,
   LayoutSearchRoute: LayoutSearchRoute,
   LayoutIndexRoute: LayoutIndexRoute,
   LayoutActivitiesActivitySlugRoute: LayoutActivitiesActivitySlugRoute,
   LayoutMotifsMotifSlugRoute: LayoutMotifsMotifSlugRoute,
+  LayoutReleasesReleaseSlugRoute: LayoutReleasesReleaseSlugRoute,
   LayoutTracksTrackSlugRoute: LayoutTracksTrackSlugRoute,
   LayoutActivitiesIndexRoute: LayoutActivitiesIndexRoute,
   LayoutMotifsIndexRoute: LayoutMotifsIndexRoute,
+  LayoutReleasesIndexRoute: LayoutReleasesIndexRoute,
   LayoutTracksIndexRoute: LayoutTracksIndexRoute,
 }
 

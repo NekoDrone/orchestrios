@@ -15,7 +15,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 
-export const Route = createFileRoute("/_layout/releases")({
+export const Route = createFileRoute("/_layout/releases/")({
     head: () => ({ meta: [{ title: "Orchestrios - Releases" }] }),
     component: RouteComponent
 });

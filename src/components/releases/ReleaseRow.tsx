@@ -30,9 +30,14 @@ export const ReleaseRow = ({ summary }: { summary: ReleaseSummary }) => {
                     {releasePatchLabel(release)}
                 </span>
                 <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-serif text-[20px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+                    <Link
+                        to="/releases/$releaseSlug"
+                        params={{ releaseSlug: release.slug }}
+                        className="font-serif text-[20px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis hover:text-accent transition-colors"
+                        onClick={(e) => e.stopPropagation()}
+                    >
                         {release.name}
-                    </span>
+                    </Link>
                     <span className="font-mono text-[11px] tracking-[0.18em] text-subtext-0">
                         {release.shorthand}
                     </span>

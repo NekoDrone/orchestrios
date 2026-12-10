@@ -10,7 +10,7 @@ import { nitro } from "nitro/vite";
 
 import yaml from "@rollup/plugin-yaml";
 
-import { globSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { slugFromPath } from "./src/lib/utils/data";
 
 // Nothing links to a track page yet, so link crawling alone would not find them.
@@ -30,6 +30,12 @@ const activityPages = globSync([
     "data/activities/*/*.yaml",
     "data/activities/*.yaml",
 ]).map((path) => ({ path: `/activities/${slugFromPath(path)}` }));
+
+// And releases, which all live in one file. Commented-out entries start with `#`, so
+// anchoring on a bare `- slug:` skips them.
+const releasePages = [
+    ...readFileSync("data/releases.yaml", "utf8").matchAll(/^- slug: (\S+)$/gm),
+].map(([, slug]) => ({ path: `/releases/${slug}` }));
 
 // Folder index routes (`_layout/tracks/index.tsx`) are discovered with a
 // trailing slash (`/tracks/`), but the site serves them without one (Cloudflare
@@ -82,6 +88,7 @@ const config = defineConfig({
                 ...trackPages,
                 ...motifPages,
                 ...activityPages,
+                ...releasePages,
             ],
             sitemap: { host: "https://orchestrios.elpis.garden" },
         }),
