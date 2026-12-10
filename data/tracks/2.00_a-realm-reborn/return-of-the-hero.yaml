@@ -8,8 +8,11 @@
 title: Return of the Hero
 composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 15
+order: 14
 duration: "2:16"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 15
 motifs:
   - motifSlug: return-of-the-hero
     origin: true

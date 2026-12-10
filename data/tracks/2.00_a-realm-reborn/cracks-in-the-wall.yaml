@@ -6,5 +6,8 @@
 title: Cracks in the Wall
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 93
+order: 81
 duration: "1:15"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 93

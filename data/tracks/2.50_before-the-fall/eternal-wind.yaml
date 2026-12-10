@@ -11,5 +11,8 @@
 title: Eternal Wind
 composers: [Masayoshi Soken]
 arrangers: [Yoshitaka Suzuki]
-order: 57
+order: 11
 duration: "2:39"
+albums:
+  - albumSlug: before-the-fall
+    track: 57

@@ -8,8 +8,11 @@
 title: Dawn of a New Era
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 114
+order: 96
 duration: "1:07"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 114
 motifs:
   - motifSlug: victory
     at: ["0:55-1:02"]

@@ -7,8 +7,11 @@
 title: And You! A Realm Reborn Medley
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
-order: 115
+order: 97
 duration: "2:40"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 115
 motifs:
   - motifSlug: return-of-the-hero
     at: ["2:03-2:15"]

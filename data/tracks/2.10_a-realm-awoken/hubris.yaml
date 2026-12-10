@@ -9,5 +9,8 @@
 title: Hubris
 composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 98
+order: 1
 duration: "5:52"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 98

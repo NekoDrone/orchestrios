@@ -7,5 +7,8 @@
 title: The Land Bends
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 28
+order: 26
 duration: "2:49"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 28

@@ -6,8 +6,11 @@
 title: Skullduggery
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 94
+order: 82
 duration: "2:13"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 94
 motifs:
   - motifSlug: return-of-the-hero
     at: ["0:17-0:27", "0:41-0:44", "1:47-1:57"]

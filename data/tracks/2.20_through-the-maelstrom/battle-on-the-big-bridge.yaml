@@ -6,5 +6,8 @@
 title: Battle on the Big Bridge
 composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
-order: 13
+order: 9
 duration: "4:25"
+albums:
+  - albumSlug: before-the-fall
+    track: 13

@@ -9,3 +9,8 @@ composers: [Ryo Yamazaki]
 arrangers: [Ryo Yamazaki]
 order: 88
 duration: "4:06"
+albums:
+  - albumSlug: before-meteor
+    track: 88
+  - albumSlug: before-the-fall
+    track: 15

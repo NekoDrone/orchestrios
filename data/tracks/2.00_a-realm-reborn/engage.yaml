@@ -7,8 +7,11 @@
 title: Engage
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 80
+order: 70
 duration: "3:36"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 80
 motifs:
   - motifSlug: prelude
     at: ["0:17-0:25"]

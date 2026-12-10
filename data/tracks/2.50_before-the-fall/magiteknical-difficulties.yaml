@@ -8,5 +8,8 @@
 title: Magiteknical Difficulties
 composers: [Masayoshi Soken]
 arrangers: [Ken Ito]
-order: 52
+order: 6
 duration: "3:37"
+albums:
+  - albumSlug: before-the-fall
+    track: 52

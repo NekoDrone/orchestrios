@@ -15,3 +15,6 @@ lyricists: [Michael-Christopher Koji Fox]
 performers: [Tidus Seven, Masayoshi Soken]
 order: 2
 duration: "7:28"
+albums:
+  - albumSlug: before-the-fall
+    track: 2

@@ -9,3 +9,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 6
 duration: "3:04"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 6

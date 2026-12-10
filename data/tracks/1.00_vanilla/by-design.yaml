@@ -8,3 +8,6 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 31
 duration: "2:20"
+albums:
+  - albumSlug: before-meteor
+    track: 31

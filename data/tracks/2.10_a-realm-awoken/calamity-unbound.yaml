@@ -10,5 +10,8 @@
 title: Calamity Unbound
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 119
+order: 7
 duration: "8:08"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 119

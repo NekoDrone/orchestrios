@@ -8,5 +8,8 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 lyricists: [Michael-Christopher Koji Fox]
 performers: [Akane Ikeya]
-order: 69
+order: 60
 duration: "3:33"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 69

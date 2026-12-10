@@ -15,6 +15,11 @@ lyricists: [Michael-Christopher Koji Fox, Eva Kappeller]
 performers: [Music Creation]
 order: 103
 duration: "5:50"
+albums:
+  - albumSlug: before-meteor
+    track: 103
+  - albumSlug: before-the-fall
+    track: 18
 motifs:
   - motifSlug: white-raven
     origin: true

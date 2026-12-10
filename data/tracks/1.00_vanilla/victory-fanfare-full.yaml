@@ -9,6 +9,9 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 71
 duration: "0:40"
+albums:
+  - albumSlug: before-meteor
+    track: 71
 motifs:
   - motifSlug: victory
     origin: true

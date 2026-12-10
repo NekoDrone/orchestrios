@@ -7,8 +7,11 @@
 title: The War Room
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 26
+order: 6
 duration: "4:01"
+albums:
+  - albumSlug: before-the-fall
+    track: 26
 motifs:
   - motifSlug: return-of-the-hero
     at: ["1:38-1:54", "3:31-3:47"]

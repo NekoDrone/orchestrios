@@ -8,8 +8,11 @@
 title: Bite of the Black Wolf
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 108
+order: 90
 duration: "4:36"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 108
 playsIn:
   - activitySlug: the-praetorium
     note: Final boss

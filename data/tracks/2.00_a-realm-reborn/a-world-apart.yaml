@@ -8,8 +8,11 @@
 title: A World Apart
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 16
+order: 15
 duration: "3:38"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 16
 motifs:
   - motifSlug: return-of-the-hero
     at: ["0:30-0:42", "1:42-1:54", "2:52-3:04"]

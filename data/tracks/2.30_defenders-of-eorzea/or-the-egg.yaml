@@ -7,5 +7,8 @@
 title: Or the Egg?
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 29
+order: 9
 duration: "0:19"
+albums:
+  - albumSlug: before-the-fall
+    track: 29

@@ -8,3 +8,6 @@ composers: [Ai Yamashita]
 arrangers: [Masayoshi Soken]
 order: 64
 duration: "1:18"
+albums:
+  - albumSlug: before-meteor
+    track: 64

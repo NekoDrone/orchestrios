@@ -7,5 +7,8 @@
 title: The Great Gubal Library
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 62
+order: 16
 duration: "3:59"
+albums:
+  - albumSlug: before-the-fall
+    track: 62

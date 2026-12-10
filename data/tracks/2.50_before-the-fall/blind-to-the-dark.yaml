@@ -8,5 +8,8 @@
 title: Blind to the Dark
 composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
-order: 53
+order: 7
 duration: "5:19"
+albums:
+  - albumSlug: before-the-fall
+    track: 53

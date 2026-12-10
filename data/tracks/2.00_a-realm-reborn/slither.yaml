@@ -6,5 +6,8 @@
 title: Slither
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 89
+order: 78
 duration: "0:23"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 89

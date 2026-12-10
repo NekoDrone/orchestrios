@@ -9,3 +9,6 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 6
 duration: "3:16"
+albums:
+  - albumSlug: before-meteor
+    track: 6

@@ -6,5 +6,8 @@
 title: Damnation
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 81
+order: 71
 duration: "1:03"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 81

@@ -9,3 +9,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 8
 duration: "2:04"
+albums:
+  - albumSlug: before-meteor
+    track: 8

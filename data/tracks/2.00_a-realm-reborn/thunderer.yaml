@@ -10,8 +10,11 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 lyricists: [Michael-Christopher Koji Fox]
 performers: [Fukiko Sekine]
-order: 76
+order: 67
 duration: "5:04"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 76
 motifs:
   - motifSlug: prelude
     at: ["0:35-0:45"]

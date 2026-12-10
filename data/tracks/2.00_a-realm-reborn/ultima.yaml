@@ -14,5 +14,8 @@
 title: Ultima
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 110
+order: 92
 duration: "7:10"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 110

@@ -7,8 +7,11 @@
 title: Sultana Dreaming
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 11
+order: 10
 duration: "7:05"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 11
 motifs:
   - motifSlug: return-of-the-hero
     at: ["4:00-4:23"]

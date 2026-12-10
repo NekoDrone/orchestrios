@@ -7,5 +7,8 @@
 title: Weight of the World
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 65
+order: 56
 duration: "1:35"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 65

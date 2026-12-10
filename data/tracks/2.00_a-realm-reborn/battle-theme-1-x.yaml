@@ -7,5 +7,8 @@
 title: Battle Theme 1.x
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 48
+order: 41
 duration: "3:30"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 48

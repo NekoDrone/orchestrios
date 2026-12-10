@@ -6,5 +6,8 @@
 title: The Dragon's Dirge
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 72
+order: 63
 duration: "1:01"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 72

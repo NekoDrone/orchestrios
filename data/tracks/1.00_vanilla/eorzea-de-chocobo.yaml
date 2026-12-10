@@ -9,3 +9,8 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 76
 duration: "4:23"
+albums:
+  - albumSlug: before-meteor
+    track: 76
+  - albumSlug: a-realm-reborn
+    track: 22

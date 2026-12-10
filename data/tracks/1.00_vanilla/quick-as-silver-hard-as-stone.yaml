@@ -9,3 +9,8 @@ composers: [Naoshi Mizuta]
 arrangers: [Naoshi Mizuta]
 order: 84
 duration: "4:59"
+albums:
+  - albumSlug: before-meteor
+    track: 84
+  - albumSlug: a-realm-reborn
+    track: 62

@@ -13,5 +13,8 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 lyricists: [Michael-Christopher Koji Fox]
 performers: [Akane Ikeya]
-order: 23
+order: 4
 duration: "10:37"
+albums:
+  - albumSlug: before-the-fall
+    track: 23

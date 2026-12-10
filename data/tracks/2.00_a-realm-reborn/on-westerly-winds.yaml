@@ -8,8 +8,11 @@
 title: On Westerly Winds
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 18
+order: 17
 duration: "5:19"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 18
 motifs:
   - motifSlug: a-realm-reborn
     at: ["0:00-0:15"]

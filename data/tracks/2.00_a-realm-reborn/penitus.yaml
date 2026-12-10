@@ -7,8 +7,11 @@
 title: Penitus
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 107
+order: 89
 duration: "14:18"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 107
 playsIn:
   - activitySlug: the-praetorium
     note: Tween

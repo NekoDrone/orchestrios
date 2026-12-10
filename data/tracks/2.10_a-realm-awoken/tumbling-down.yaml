@@ -8,5 +8,8 @@
 title: Tumbling Down
 composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 100
+order: 3
 duration: "6:46"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 100

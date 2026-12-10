@@ -9,5 +9,8 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 lyricists: [Michael-Christopher Koji Fox]
 performers: [Masami Abe, Masayoshi Soken]
-order: 9
+order: 7
 duration: "4:40"
+albums:
+  - albumSlug: before-the-fall
+    track: 9

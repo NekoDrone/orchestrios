@@ -9,6 +9,9 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 1
 duration: "5:50"
+albums:
+  - albumSlug: before-meteor
+    track: 1
 motifs:
   - motifSlug: prelude
     origin: true

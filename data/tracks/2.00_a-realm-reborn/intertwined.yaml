@@ -6,5 +6,8 @@
 title: Intertwined
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 85
+order: 74
 duration: "3:32"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 85

@@ -8,3 +8,8 @@ composers: [Masayoshi Soken]
 arrangers: [Tsuyoshi Sekito]
 order: 92
 duration: "3:19"
+albums:
+  - albumSlug: before-meteor
+    track: 92
+  - albumSlug: a-realm-reborn
+    track: 95

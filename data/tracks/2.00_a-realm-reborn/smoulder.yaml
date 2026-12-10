@@ -8,5 +8,8 @@
 title: Smoulder
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 41
+order: 36
 duration: "1:29"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 41

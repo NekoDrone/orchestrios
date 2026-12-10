@@ -13,6 +13,9 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 order: 4
 duration: "11:24"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 4
 motifs:
     - motifSlug: return-of-the-hero
       at: ["2:52-3:14", "7:58-8:20"]

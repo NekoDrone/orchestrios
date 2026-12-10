@@ -8,5 +8,8 @@
 title: Hunger
 composers: [Masayoshi Soken]
 arrangers: [Yoshitaka Suzuki]
-order: 55
+order: 9
 duration: "0:38"
+albums:
+  - albumSlug: before-the-fall
+    track: 55

@@ -12,3 +12,8 @@ lyricists: [Michael-Christopher Koji Fox]
 performers: [Michael-Christopher Koji Fox, Yuriko Nagata]
 order: 90
 duration: "5:37"
+albums:
+  - albumSlug: before-meteor
+    track: 90
+  - albumSlug: a-realm-reborn
+    track: 90

@@ -7,5 +7,8 @@
 title: Gateway to Paradise
 composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
-order: 48
+order: 2
 duration: "3:59"
+albums:
+  - albumSlug: before-the-fall
+    track: 48

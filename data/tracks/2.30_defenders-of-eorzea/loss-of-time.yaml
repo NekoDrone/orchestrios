@@ -8,8 +8,11 @@
 title: Loss of Time
 composers: [Masayoshi Soken]
 arrangers: [Yoshitaka Suzuki]
-order: 34
+order: 14
 duration: "1:40"
+albums:
+  - albumSlug: before-the-fall
+    track: 34
 motifs:
   - motifSlug: return-of-the-hero
     at: ["0:29-0:57", "1:26-1:40"]

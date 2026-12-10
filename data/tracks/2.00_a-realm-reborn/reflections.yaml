@@ -7,5 +7,8 @@
 title: Reflections
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 84
+order: 73
 duration: "2:08"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 84

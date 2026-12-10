@@ -9,5 +9,8 @@ title: Answers - Reprise
 composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
 lyricists: [Michael-Christopher Koji Fox, Yaeko Sato]
-order: 22
+order: 3
 duration: "1:56"
+albums:
+  - albumSlug: before-the-fall
+    track: 22

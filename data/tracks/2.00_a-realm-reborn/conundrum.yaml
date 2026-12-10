@@ -7,8 +7,11 @@
 title: Conundrum
 composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 49
+order: 42
 duration: "2:07"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 49
 motifs:
   - motifSlug: return-of-the-hero
     at: ["1:15-1:27"]

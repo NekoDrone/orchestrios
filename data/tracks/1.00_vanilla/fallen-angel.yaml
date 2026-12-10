@@ -12,3 +12,8 @@ lyricists: [Michael-Christopher Koji Fox]
 performers: [Fukiko Sekine]
 order: 101
 duration: "7:08"
+albums:
+  - albumSlug: before-meteor
+    track: 101
+  - albumSlug: a-realm-reborn
+    track: 82

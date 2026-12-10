@@ -7,8 +7,11 @@
 title: Defender of the Realm
 composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 101
+order: 83
 duration: "2:20"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 101
 motifs:
   - motifSlug: a-realm-reborn
     at: ["0:09-0:17", "0:53-1:09", "1:35-1:43"]

@@ -7,5 +7,8 @@
 title: Weight of His Will
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 64
+order: 55
 duration: "2:52"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 64

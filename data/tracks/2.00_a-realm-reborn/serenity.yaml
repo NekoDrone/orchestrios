@@ -10,8 +10,11 @@
 title: Serenity
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 27
+order: 25
 duration: "5:52"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 27
 motifs:
   - motifSlug: return-of-the-hero
     at: ["4:22-4:34"]

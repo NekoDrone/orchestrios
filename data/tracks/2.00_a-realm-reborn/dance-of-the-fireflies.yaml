@@ -7,8 +7,11 @@
 title: Dance of the Fireflies
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 31
+order: 28
 duration: "4:24"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 31
 playsIn:
   - activitySlug: gridania
     note: Night

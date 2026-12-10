@@ -7,8 +7,11 @@
 title: Bliss
 composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 12
+order: 11
 duration: "1:56"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 12
 motifs:
   - motifSlug: return-of-the-hero
     at: ["0:54-1:23"]

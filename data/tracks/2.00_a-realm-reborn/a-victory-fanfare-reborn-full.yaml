@@ -6,8 +6,11 @@
 title: A Victory Fanfare Reborn (Full)
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 39
+order: 34
 duration: "1:41"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 39
 motifs:
   - motifSlug: victory
     at: ["0:00-0:05"]

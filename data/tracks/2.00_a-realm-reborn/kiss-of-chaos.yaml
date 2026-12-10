@@ -6,5 +6,8 @@
 title: Kiss of Chaos
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 77
+order: 68
 duration: "1:43"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 77

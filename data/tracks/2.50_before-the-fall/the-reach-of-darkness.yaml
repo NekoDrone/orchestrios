@@ -8,5 +8,8 @@
 title: The Reach of Darkness
 composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
-order: 56
+order: 10
 duration: "4:28"
+albums:
+  - albumSlug: before-the-fall
+    track: 56

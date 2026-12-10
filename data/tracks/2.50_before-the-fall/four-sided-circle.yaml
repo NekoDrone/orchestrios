@@ -7,5 +7,8 @@
 title: Four-sided Circle
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 47
+order: 1
 duration: "4:11"
+albums:
+  - albumSlug: before-the-fall
+    track: 47

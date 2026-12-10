@@ -11,6 +11,9 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 98
 duration: "5:08"
+albums:
+  - albumSlug: before-meteor
+    track: 98
 motifs:
   - motifSlug: garlean-empire
     origin: true

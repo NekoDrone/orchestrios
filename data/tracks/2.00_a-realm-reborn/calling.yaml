@@ -7,8 +7,11 @@
 title: Calling
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 45
+order: 38
 duration: "0:36"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 45
 motifs:
   - motifSlug: prelude
     at: ["0:18-0:36"]

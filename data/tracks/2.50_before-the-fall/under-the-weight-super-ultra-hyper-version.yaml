@@ -7,5 +7,8 @@
 title: Under the Weight (Super Ultra Hyper Version)
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 63
+order: 17
 duration: "2:24"
+albums:
+  - albumSlug: before-the-fall
+    track: 63

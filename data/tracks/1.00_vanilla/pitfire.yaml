@@ -9,3 +9,8 @@ composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
 order: 86
 duration: "2:55"
+albums:
+  - albumSlug: before-meteor
+    track: 86
+  - albumSlug: a-realm-reborn
+    track: 42

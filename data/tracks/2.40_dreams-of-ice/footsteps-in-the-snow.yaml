@@ -8,5 +8,8 @@
 title: Footsteps in the Snow
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 42
+order: 5
 duration: "7:00"
+albums:
+  - albumSlug: before-the-fall
+    track: 42

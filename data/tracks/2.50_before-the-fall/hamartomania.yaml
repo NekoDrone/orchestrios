@@ -8,5 +8,8 @@
 title: Hamartomania
 composers: [Masayoshi Soken]
 arrangers: [Yoshitaka Suzuki]
-order: 54
+order: 8
 duration: "5:08"
+albums:
+  - albumSlug: before-the-fall
+    track: 54

@@ -8,5 +8,8 @@
 title: Far from Home
 composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
-order: 20
+order: 1
 duration: "1:41"
+albums:
+  - albumSlug: before-the-fall
+    track: 20

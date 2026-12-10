@@ -7,8 +7,11 @@
 title: From Fear to Fortitude
 composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 56
+order: 48
 duration: "4:21"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 56
 motifs:
   - motifSlug: return-of-the-hero
     at: ["2:23-2:35"]

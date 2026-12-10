@@ -8,6 +8,9 @@ composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 3
 duration: "10:30"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 3
 motifs:
   - motifSlug: prelude
     at: ["0:00"]

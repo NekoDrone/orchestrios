@@ -8,8 +8,11 @@
 title: The Seventh Sun
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 113
+order: 95
 duration: "5:00"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 113
 motifs:
   - motifSlug: prelude
     at: ["4:34-4:45"]

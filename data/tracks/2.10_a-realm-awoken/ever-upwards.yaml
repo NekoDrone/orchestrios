@@ -9,5 +9,8 @@
 title: Ever Upwards
 composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 99
+order: 2
 duration: "6:00"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 99

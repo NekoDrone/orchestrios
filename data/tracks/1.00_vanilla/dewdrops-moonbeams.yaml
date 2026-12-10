@@ -8,3 +8,6 @@ composers: [Ryo Yamazaki]
 arrangers: [Ryo Yamazaki]
 order: 79
 duration: "1:44"
+albums:
+  - albumSlug: before-meteor
+    track: 79

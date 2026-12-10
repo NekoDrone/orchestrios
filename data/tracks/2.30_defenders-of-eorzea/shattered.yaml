@@ -11,5 +11,8 @@
 title: Shattered
 composers: [Masayoshi Soken]
 arrangers: [Yoshitaka Suzuki]
-order: 33
+order: 13
 duration: "5:20"
+albums:
+  - albumSlug: before-the-fall
+    track: 33

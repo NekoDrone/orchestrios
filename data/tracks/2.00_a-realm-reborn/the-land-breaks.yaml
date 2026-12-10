@@ -7,5 +7,8 @@
 title: The Land Breaks
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 71
+order: 62
 duration: "3:19"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 71

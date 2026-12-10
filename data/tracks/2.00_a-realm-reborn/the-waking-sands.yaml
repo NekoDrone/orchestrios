@@ -6,5 +6,8 @@
 title: The Waking Sands
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 40
+order: 35
 duration: "4:10"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 40

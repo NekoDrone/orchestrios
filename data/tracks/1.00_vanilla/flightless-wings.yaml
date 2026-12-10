@@ -9,3 +9,8 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 85
 duration: "4:13"
+albums:
+  - albumSlug: before-meteor
+    track: 85
+  - albumSlug: a-realm-reborn
+    track: 78

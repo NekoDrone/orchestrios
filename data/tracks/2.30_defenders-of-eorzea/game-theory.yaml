@@ -7,8 +7,11 @@
 title: Game Theory
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 30
+order: 10
 duration: "2:38"
+albums:
+  - albumSlug: before-the-fall
+    track: 30
 motifs:
   - motifSlug: prelude
     at: ["0:00"]

@@ -3,6 +3,9 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 99
 duration: "4:16"
+albums:
+  - albumSlug: before-meteor
+    track: 99
 playsIn:
   - activitySlug: the-praetorium
     note: Boss 2

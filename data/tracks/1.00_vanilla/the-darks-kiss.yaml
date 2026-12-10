@@ -10,3 +10,8 @@ composers: [Nobuo Uematsu]
 arrangers: [Naoshi Mizuta]
 order: 69
 duration: "3:28"
+albums:
+  - albumSlug: before-meteor
+    track: 69
+  - albumSlug: a-realm-reborn
+    track: 97

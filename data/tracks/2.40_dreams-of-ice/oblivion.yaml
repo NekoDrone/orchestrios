@@ -12,5 +12,8 @@
 title: Oblivion
 composers: [Masayoshi Soken]
 arrangers: [Yoshitaka Suzuki]
-order: 43
+order: 6
 duration: "7:59"
+albums:
+  - albumSlug: before-the-fall
+    track: 43

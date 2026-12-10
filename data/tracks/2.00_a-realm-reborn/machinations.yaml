@@ -6,5 +6,8 @@
 title: Machinations
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 102
+order: 84
 duration: "1:28"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 102

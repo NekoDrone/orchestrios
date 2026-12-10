@@ -69,7 +69,7 @@ function RouteComponent() {
                     Releases
                 </h1>
                 <p className="text-[18px] text-subtext-1 max-w-xl">
-                    The songbook spans{" "}
+                    The soundtrack spans{" "}
                     <CountUp
                         to={total}
                         className="text-accent-alt underline"

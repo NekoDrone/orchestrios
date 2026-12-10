@@ -9,3 +9,6 @@ composers: [Tsuyoshi Sekito]
 arrangers: [Tsuyoshi Sekito]
 order: 73
 duration: "5:00"
+albums:
+  - albumSlug: before-meteor
+    track: 73

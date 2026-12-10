@@ -8,5 +8,8 @@
 title: Blades
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 16
+order: 11
 duration: "6:09"
+albums:
+  - albumSlug: before-the-fall
+    track: 16

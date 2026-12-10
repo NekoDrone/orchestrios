@@ -8,6 +8,9 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 2
 duration: "5:55"
+albums:
+  - albumSlug: before-meteor
+    track: 2
 motifs:
   - motifSlug: main-theme
     origin: true

@@ -9,5 +9,8 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 lyricists: [Michael-Christopher Koji Fox]
 performers: [Srisombut Preechaya, Tidu Seven, Masayoshi Soken]
-order: 14
+order: 10
 duration: "7:29"
+albums:
+  - albumSlug: before-the-fall
+    track: 14

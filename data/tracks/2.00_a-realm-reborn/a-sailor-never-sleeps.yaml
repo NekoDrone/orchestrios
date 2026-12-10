@@ -8,8 +8,11 @@
 title: A Sailor Never Sleeps
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 23
+order: 21
 duration: "7:45"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 23
 playsIn:
   - activitySlug: limsa-lominsa
     note: Night

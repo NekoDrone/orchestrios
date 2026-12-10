@@ -6,8 +6,11 @@
 title: From the Depths
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 33
+order: 30
 duration: "1:34"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 33
 playsIn:
   - activitySlug: sastasha
     note: Tween

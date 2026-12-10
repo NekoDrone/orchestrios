@@ -8,5 +8,8 @@
 title: Aftermath
 composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
-order: 50
+order: 4
 duration: "6:23"
+albums:
+  - albumSlug: before-the-fall
+    track: 50

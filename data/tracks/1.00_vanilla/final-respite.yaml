@@ -4,3 +4,6 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 67
 duration: "3:30"
+albums:
+  - albumSlug: before-meteor
+    track: 67

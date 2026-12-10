@@ -9,3 +9,6 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 34
 duration: "2:29"
+albums:
+  - albumSlug: before-meteor
+    track: 34

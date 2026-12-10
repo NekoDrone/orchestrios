@@ -6,5 +6,8 @@
 title: Miser's Folly
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 75
+order: 66
 duration: "1:09"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 75

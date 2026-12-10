@@ -8,5 +8,8 @@
 title: The Maker's Ruin
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 109
+order: 91
 duration: "2:51"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 109

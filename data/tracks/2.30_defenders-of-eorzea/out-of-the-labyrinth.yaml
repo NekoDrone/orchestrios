@@ -11,5 +11,8 @@
 title: Out of the Labyrinth
 composers: [Nobuo Uematsu]
 arrangers: [Masayoshi Soken]
-order: 32
+order: 12
 duration: "5:18"
+albums:
+  - albumSlug: before-the-fall
+    track: 32

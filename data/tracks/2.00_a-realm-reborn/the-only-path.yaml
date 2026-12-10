@@ -7,8 +7,11 @@
 title: The Only Path
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 106
+order: 88
 duration: "0:59"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 106
 motifs:
   - motifSlug: prelude
     at: ["0:20-0:34"]

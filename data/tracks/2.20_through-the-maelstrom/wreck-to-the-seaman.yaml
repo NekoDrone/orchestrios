@@ -9,3 +9,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 1
 duration: "1:59"
+albums:
+  - albumSlug: before-the-fall
+    track: 1

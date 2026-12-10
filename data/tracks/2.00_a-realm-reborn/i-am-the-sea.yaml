@@ -9,8 +9,11 @@
 title: I Am the Sea
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 17
+order: 16
 duration: "13:58"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 17
 playsIn:
   - activitySlug: limsa-lominsa
     note: Day

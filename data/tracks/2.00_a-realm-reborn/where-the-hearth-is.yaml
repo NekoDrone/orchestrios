@@ -8,8 +8,11 @@
 title: Where the Hearth Is
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 47
+order: 40
 duration: "5:21"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 47
 motifs:
   - motifSlug: prelude
     at: ["1:04-1:20"]

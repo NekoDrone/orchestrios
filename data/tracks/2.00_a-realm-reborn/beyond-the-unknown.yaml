@@ -6,5 +6,8 @@
 title: Beyond the Unknown
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 105
+order: 87
 duration: "0:13"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 105

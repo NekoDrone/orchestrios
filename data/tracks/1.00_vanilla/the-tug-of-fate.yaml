@@ -8,3 +8,6 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 96
 duration: "4:30"
+albums:
+  - albumSlug: before-meteor
+    track: 96

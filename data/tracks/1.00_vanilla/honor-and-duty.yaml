@@ -9,6 +9,9 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 75
 duration: "0:08"
+albums:
+  - albumSlug: before-meteor
+    track: 75
 motifs:
   - motifSlug: victory
     at: ["0:00-0:08"]

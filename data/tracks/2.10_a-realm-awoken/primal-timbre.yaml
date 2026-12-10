@@ -7,5 +7,8 @@
 title: Primal Timbre
 composers: [Masayoshi Soken]
 arrangers: [Nobuko Toda, Yoshitaka Suzuki]
-order: 117
+order: 5
 duration: "6:31"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 117

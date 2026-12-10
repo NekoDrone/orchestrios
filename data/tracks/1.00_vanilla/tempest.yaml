@@ -10,3 +10,8 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 102
 duration: "7:50"
+albums:
+  - albumSlug: before-meteor
+    track: 102
+  - albumSlug: before-the-fall
+    track: 17

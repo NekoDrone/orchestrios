@@ -8,5 +8,8 @@
 title: Spiral
 composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
-order: 118
+order: 6
 duration: "6:54"
+albums:
+  - albumSlug: a-realm-reborn
+    track: 118

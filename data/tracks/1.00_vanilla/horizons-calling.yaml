@@ -8,6 +8,11 @@ composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
 order: 27
 duration: "2:50"
+albums:
+  - albumSlug: before-meteor
+    track: 27
+  - albumSlug: before-the-fall
+    track: 19
 playsIn:
   - activitySlug: hullbreaker-isle
     note: Tween

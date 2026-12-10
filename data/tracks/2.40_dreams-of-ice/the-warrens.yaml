@@ -6,5 +6,8 @@
 title: The Warrens
 composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
-order: 41
+order: 4
 duration: "7:14"
+albums:
+  - albumSlug: before-the-fall
+    track: 41

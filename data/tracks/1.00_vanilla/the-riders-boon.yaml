@@ -8,3 +8,8 @@ composers: [Tsuyoshi Sekito]
 arrangers: [Tsuyoshi Sekito]
 order: 91
 duration: "3:19"
+albums:
+  - albumSlug: before-meteor
+    track: 91
+  - albumSlug: a-realm-reborn
+    track: 30

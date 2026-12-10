@@ -8,5 +8,8 @@
 title: Tricksome
 composers: [Masayoshi Soken]
 arrangers: [Ken Ito]
-order: 51
+order: 5
 duration: "6:02"
+albums:
+  - albumSlug: before-the-fall
+    track: 51

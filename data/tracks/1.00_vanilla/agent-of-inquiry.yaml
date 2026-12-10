@@ -9,3 +9,8 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken]
 order: 95
 duration: "2:43"
+albums:
+  - albumSlug: before-meteor
+    track: 95
+  - albumSlug: a-realm-reborn
+    track: 50
