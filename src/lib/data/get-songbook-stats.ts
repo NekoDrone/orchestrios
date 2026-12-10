@@ -27,7 +27,6 @@ export type SongbookStats = {
     busiestRelease?: Tally;
     topMotif?: Tally & { slug: string };
     sharedCompositions: number;
-    /** The newest release in `data/releases.yaml`, by patch number. */
     latestRelease?: Release;
 };
 
@@ -45,7 +44,6 @@ const toRef = (t: (typeof tracksParsed)[number]): TrackRef => ({
     duration: t.duration
 });
 
-/** Release slugs start with their patch (`2.10_…`), so a numeric sort orders them. */
 const latestRelease = (): Release | undefined => {
     const collator = new Intl.Collator(undefined, { numeric: true });
     return releasesParsed
@@ -54,12 +52,7 @@ const latestRelease = (): Release | undefined => {
         .at(-1);
 };
 
-/**
- * Counts and superlatives for the landing page, worked out from our actual data.
- */
 export const getSongbookStats = (): SongbookStats => {
-    // Jingles still count towards motif tallies, but not as "tracks": a 4-second quest
-    // fanfare shouldn't win "shortest track" or pad out the soundtrack's totals.
     const soundtrack = tracksParsed.filter((t) => t.kind !== "jingle");
     const released = soundtrack.filter((t) => t.release.slug !== "unreleased");
     const byLength = [...soundtrack].sort(

@@ -19,10 +19,6 @@ const RELEASES_WITH_LOGO: ReadonlySet<string> = new Set([
     "2.00_a-realm-reborn"
 ]);
 
-/**
- * The logo of the expansion a release belongs to: its own if it has one, else its
- * expansion's (2.1 → 2.0), found by major version.
- */
 export const releaseLogo = (
     release: Release
 ): { src: string; name: string } | undefined => {

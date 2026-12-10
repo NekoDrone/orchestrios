@@ -3,9 +3,6 @@ import { err, ok } from "#/lib/result";
 import type { Result } from "#/lib/result";
 import type { Release } from "#/lib/types/data/releases";
 
-/**
- * Given the relative path to a activity's releaseSlug key, return the release that the activity belongs to.
- */
 export const activityReleaseFromSlug = (
     slug: string
 ): Result<Release, string> => {
