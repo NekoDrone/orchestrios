@@ -16,7 +16,12 @@ export const releasePatchLabel = (release: Release): string => {
  */
 const RELEASES_WITH_LOGO: ReadonlySet<string> = new Set([
     "1.00_vanilla",
-    "2.00_a-realm-reborn"
+    "2.00_a-realm-reborn",
+    "2.10_a-realm-awoken",
+    "2.20_through-the-maelstrom",
+    "2.30_defenders-of-eorzea",
+    "2.40_dreams-of-ice",
+    "2.50_before-the-fall"
 ]);
 
 export const releaseLogo = (

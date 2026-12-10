@@ -24,7 +24,12 @@ export const hexToRgba = (hex: string, opacity?: number): string => {
 
 export const RELEASE_COLOR: Record<string, string> = {
     "1.00_vanilla": "#9b1b1f",
-    "2.00_a-realm-reborn": "#007ac3"
+    "2.00_a-realm-reborn": "#007ac3",
+    "2.10_a-realm-awoken": "#f2ae85",
+    "2.20_through-the-maelstrom": "#c1fcff",
+    "2.30_defenders-of-eorzea": "#a79675",
+    "2.40_dreams-of-ice": "#cdffff",
+    "2.50_before-the-fall": "#d3bb8c"
 };
 
 const RELEASE_ATMOSPHERE_OPACITY = 0x21 / 255;
