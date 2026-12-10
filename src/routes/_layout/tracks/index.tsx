@@ -1,3 +1,4 @@
+import { seo } from "#/lib/seo";
 import { CountUp } from "#/components/animated/CountUp";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { SectionSpine } from "#/components/page/SectionSpine";
@@ -12,7 +13,14 @@ import { AnimatePresence } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_layout/tracks/")({
-    head: () => ({ meta: [{ title: "Orchestrios - Tracks" }] }),
+    head: () =>
+        seo({
+            title: "Tracks",
+            kind: "FFXIV music",
+            description:
+                "Every Final Fantasy XIV track in the songbook, by release: composers, where each plays in game, and the motifs it carries.",
+            path: "/tracks"
+        }),
     component: RouteComponent
 });
 

@@ -12,8 +12,10 @@ import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
 import { trackCode } from "#/lib/utils/track-code";
 import {
     DEFAULT_ATMOSPHERE_COLOR,
-    RELEASE_ATMOSPHERE_COLOR
+    RELEASE_ATMOSPHERE_COLOR,
+    RELEASE_COLOR
 } from "#/lib/utils/color";
+import { notFoundSeo, plural, seo } from "#/lib/seo";
 import { releaseLogo } from "#/lib/utils/release";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
@@ -24,15 +26,21 @@ export const Route = createFileRoute("/_layout/motifs/$motifSlug")({
         return summary.value;
     },
     notFoundComponent: MotifNotFound,
-    head: ({ loaderData }) => ({
-        meta: [
-            {
-                title: loaderData
-                    ? `Orchestrios - ${loaderData.motif.name}`
-                    : "Orchestrios - Motif not found"
-            }
-        ]
-    }),
+    head: ({ loaderData, params }) => {
+        if (!loaderData)
+            return notFoundSeo("Motif", `/motifs/${params.motifSlug}`);
+        const { motif, appearances, origin } = loaderData;
+        return seo({
+            title: motif.name,
+            kind: "FFXIV leitmotif",
+            description: [
+                `${motif.name} is a Final Fantasy XIV leitmotif${origin ? ` that originates in ${origin.track.title}` : ""}, heard in ${plural(appearances.length, "track")}.`,
+                motif.description
+            ].join(" "),
+            path: `/motifs/${params.motifSlug}`,
+            themeColor: origin && RELEASE_COLOR[origin.track.release.slug]
+        });
+    },
     component: RouteComponent
 });
 

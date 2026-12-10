@@ -14,8 +14,11 @@ import { toRomanNumeral } from "#/lib/utils";
 import { releaseLogo, releasePatchLabel } from "#/lib/utils/release";
 import {
     DEFAULT_ATMOSPHERE_COLOR,
-    RELEASE_ATMOSPHERE_COLOR
+    RELEASE_ATMOSPHERE_COLOR,
+    RELEASE_COLOR
 } from "#/lib/utils/color";
+import { albumCover } from "#/lib/utils/album";
+import { listJoin, notFoundSeo, seo } from "#/lib/seo";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_layout/tracks/$trackSlug")({
@@ -65,15 +68,32 @@ export const Route = createFileRoute("/_layout/tracks/$trackSlug")({
             </div>
         );
     },
-    head: ({ loaderData }) => ({
-        meta: [
-            {
-                title: loaderData
-                    ? `Orchestrios - ${loaderData.title}`
-                    : "Orchestrios - Track not found"
-            }
-        ]
-    }),
+    head: ({ loaderData: track, params }) => {
+        if (!track) return notFoundSeo("Track", `/tracks/${params.trackSlug}`);
+        const kind = track.kind === "jingle" ? "jingle" : "track";
+        // The first album with art; resolved albums carry no slug, so go by the entry's.
+        const album = track.albums.find((a) =>
+            albumCover({ slug: a.albumSlug })
+        );
+        const cover = album && albumCover({ slug: album.albumSlug });
+        return seo({
+            title: track.title,
+            kind: `FFXIV ${kind}`,
+            description: [
+                `${track.title} is a Final Fantasy XIV ${kind} from ${track.release.name}, composed by ${listJoin(track.composers)}.`,
+                track.description
+            ]
+                .filter(Boolean)
+                .join(" "),
+            path: `/tracks/${track.slug}`,
+            image:
+                album && cover
+                    ? { src: cover, alt: `Cover art for ${album.album.title}` }
+                    : undefined,
+            themeColor: RELEASE_COLOR[track.release.slug],
+            type: "music.song"
+        });
+    },
     component: RouteComponent
 });
 

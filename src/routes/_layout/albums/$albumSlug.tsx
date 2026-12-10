@@ -10,7 +10,12 @@ import {
     getAlbumSummaryBySlug
 } from "#/lib/data/get-album-summaries";
 import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
-import { albumCover, albumTitleParts } from "#/lib/utils/album";
+import {
+    albumCover,
+    albumReleaseDate,
+    albumTitleParts
+} from "#/lib/utils/album";
+import { notFoundSeo, plural, seo } from "#/lib/seo";
 import {
     DEFAULT_ATMOSPHERE_COLOR,
     RELEASE_ATMOSPHERE_COLOR
@@ -27,15 +32,22 @@ export const Route = createFileRoute("/_layout/albums/$albumSlug")({
         return summary.value;
     },
     notFoundComponent: AlbumNotFound,
-    head: ({ loaderData }) => ({
-        meta: [
-            {
-                title: loaderData
-                    ? `Orchestrios - ${albumTitleParts(loaderData.album).name}`
-                    : "Orchestrios - Album not found"
-            }
-        ]
-    }),
+    head: ({ loaderData, params }) => {
+        if (!loaderData)
+            return notFoundSeo("Album", `/albums/${params.albumSlug}`);
+        const { album, tracks } = loaderData;
+        const cover = albumCover(album);
+        return seo({
+            title: albumTitleParts(album).name,
+            kind: "FFXIV soundtrack",
+            description: `${album.title} (${albumReleaseDate(album)}). All ${plural(tracks.length, "track")}, with composers, motifs and where each plays in game.`,
+            path: `/albums/${album.slug}`,
+            image: cover
+                ? { src: cover, alt: `Cover art for ${album.title}` }
+                : undefined,
+            type: "music.album"
+        });
+    },
     component: RouteComponent
 });
 

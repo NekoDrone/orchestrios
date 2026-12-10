@@ -1,3 +1,4 @@
+import { seo } from "#/lib/seo";
 import {
     ACTIVITY_ROW_GRID,
     ActivityRow
@@ -19,7 +20,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_layout/activities/")({
-    head: () => ({ meta: [{ title: "Orchestrios - Activities" }] }),
+    head: () =>
+        seo({
+            title: "Activities",
+            kind: "FFXIV music",
+            description:
+                "Final Fantasy XIV's cities, dungeons, trials, menus and more, and the music that plays in each one.",
+            path: "/activities"
+        }),
     component: RouteComponent
 });
 

@@ -1,3 +1,4 @@
+import { seo } from "#/lib/seo";
 import { Diamond } from "#/components/misc/Diamond";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { PageWrapper } from "#/components/page/PageWrapper";
@@ -25,7 +26,14 @@ export const Route = createFileRoute("/_layout/search")({
                 : undefined,
         type: isSearchKind(search.type) ? search.type : undefined
     }),
-    head: () => ({ meta: [{ title: "Orchestrios - Search" }] }),
+    head: () =>
+        seo({
+            title: "Search",
+            description:
+                "Search every Final Fantasy XIV track, motif, release, album and activity in the Orchestrios songbook.",
+            path: "/search",
+            noindex: true
+        }),
     component: RouteComponent
 });
 

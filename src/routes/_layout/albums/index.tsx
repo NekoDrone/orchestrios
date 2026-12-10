@@ -1,3 +1,4 @@
+import { seo } from "#/lib/seo";
 import { ALBUM_ROW_GRID, AlbumRow } from "#/components/albums/AlbumRow";
 import { CountUp } from "#/components/animated/CountUp";
 import { PageWrapper } from "#/components/page/PageWrapper";
@@ -16,7 +17,14 @@ import { motion } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_layout/albums/")({
-    head: () => ({ meta: [{ title: "Orchestrios - Albums" }] }),
+    head: () =>
+        seo({
+            title: "Albums",
+            kind: "FFXIV soundtracks",
+            description:
+                "The official Final Fantasy XIV soundtrack albums and their tracklists, linked to every track in the songbook.",
+            path: "/albums"
+        }),
     component: RouteComponent
 });
 

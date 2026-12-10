@@ -12,6 +12,7 @@ import yaml from "@rollup/plugin-yaml";
 
 import { globSync, readFileSync } from "node:fs";
 import { slugFromPath } from "./src/lib/utils/data";
+import { SITE_URL } from "./src/lib/seo";
 
 // Nothing links to a track page yet, so link crawling alone would not find them.
 // Enumerate every track from the data directory instead — build-time only.
@@ -89,6 +90,8 @@ const config = defineConfig({
                 autoStaticPathsDiscovery: true,
             },
             pages: [
+                // Still prerendered, but it's `noindex` and thin until a query runs.
+                { path: "/search", sitemap: { exclude: true } },
                 ...folderIndexPages,
                 ...trackPages,
                 ...motifPages,
@@ -96,7 +99,7 @@ const config = defineConfig({
                 ...releasePages,
                 ...albumPages,
             ],
-            sitemap: { host: "https://orchestrios.elpis.garden" },
+            sitemap: { host: SITE_URL },
         }),
         viteReact(),
         babel({ presets: [reactCompilerPreset()] }),

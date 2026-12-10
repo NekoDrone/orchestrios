@@ -10,9 +10,11 @@ import { getReleaseSummaryBySlug } from "#/lib/data/get-release-summaries";
 import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
 import {
     DEFAULT_ATMOSPHERE_COLOR,
-    RELEASE_ATMOSPHERE_COLOR
+    RELEASE_ATMOSPHERE_COLOR,
+    RELEASE_COLOR
 } from "#/lib/utils/color";
-import { releaseOwnLogo } from "#/lib/utils/release";
+import { releaseOwnLogo, releasePatchLabel } from "#/lib/utils/release";
+import { notFoundSeo, plural, seo } from "#/lib/seo";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
@@ -23,15 +25,22 @@ export const Route = createFileRoute("/_layout/releases/$releaseSlug")({
         return summary.value;
     },
     notFoundComponent: ReleaseNotFound,
-    head: ({ loaderData }) => ({
-        meta: [
-            {
-                title: loaderData
-                    ? `Orchestrios - ${loaderData.release.name}`
-                    : "Orchestrios - Release not found"
-            }
-        ]
-    }),
+    head: ({ loaderData, params }) => {
+        if (!loaderData)
+            return notFoundSeo("Release", `/releases/${params.releaseSlug}`);
+        const { release, tracks, sources, activities } = loaderData;
+        const logo = releaseOwnLogo(release);
+        return seo({
+            title: release.name,
+            kind: `FFXIV ${releasePatchLabel(release)} music`,
+            description: `The music of Final Fantasy XIV: ${release.name}. ${plural(tracks.length, "track")}, ${plural(sources.length, "new leitmotif")} and ${plural(activities.length, "activity", "activities")}, with composers and where each track plays.`,
+            path: `/releases/${release.slug}`,
+            image: logo
+                ? { src: logo, alt: `${release.name} logo` }
+                : undefined,
+            themeColor: RELEASE_COLOR[release.slug]
+        });
+    },
     component: RouteComponent
 });
 

@@ -7,6 +7,7 @@ import { Providers } from "#/lib/providers";
 import { Footer } from "#/components/nav/Footer";
 import { Header } from "#/components/nav/Header";
 import { NotFound } from "#/components/page/NotFound";
+import { DEFAULT_THEME_COLOR, SITE_NAME } from "#/lib/seo";
 
 export const Route = createRootRoute({
     head: ({ matches }) => ({
@@ -18,17 +19,24 @@ export const Route = createRootRoute({
                 name: "viewport",
                 content: "width=device-width, initial-scale=1",
             },
-            {
-                title: matches.some(isNotFound)
-                    ? "Orchestrios - Not found"
-                    : "Orchestrios - Eorzea's Newest Songbook",
-            },
+            // Site-wide; every route adds its own page tags through `seo()`, and the
+            // deepest match wins wherever a `name`/`property` repeats.
+            { property: "og:site_name", content: SITE_NAME },
+            { property: "og:locale", content: "en_GB" },
+            { name: "theme-color", content: DEFAULT_THEME_COLOR },
+            ...(matches.some(isNotFound)
+                ? [
+                      { title: `Not found · ${SITE_NAME}` },
+                      { name: "robots", content: "noindex" },
+                  ]
+                : [{ title: SITE_NAME }]),
         ],
         links: [
             {
                 rel: "stylesheet",
                 href: appCss,
             },
+            { rel: "icon", href: "/favicon.ico", sizes: "any" },
         ],
     }),
     shellComponent: RootDocument,

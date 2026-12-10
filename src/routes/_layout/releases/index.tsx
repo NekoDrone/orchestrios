@@ -1,3 +1,4 @@
+import { seo } from "#/lib/seo";
 import { CountUp } from "#/components/animated/CountUp";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { Toolbar } from "#/components/page/Toolbar";
@@ -16,7 +17,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_layout/releases/")({
-    head: () => ({ meta: [{ title: "Orchestrios - Releases" }] }),
+    head: () =>
+        seo({
+            title: "Releases",
+            kind: "FFXIV music",
+            description:
+                "Final Fantasy XIV's soundtrack, patch by patch: the tracks, motifs and activities each expansion and patch introduced.",
+            path: "/releases"
+        }),
     component: RouteComponent
 });
 

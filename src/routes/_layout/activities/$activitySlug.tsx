@@ -11,8 +11,10 @@ import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
 import { ACTIVITY_TYPE_LABEL } from "#/lib/search/songbook";
 import {
     DEFAULT_ATMOSPHERE_COLOR,
-    RELEASE_ATMOSPHERE_COLOR
+    RELEASE_ATMOSPHERE_COLOR,
+    RELEASE_COLOR
 } from "#/lib/utils/color";
+import { notFoundSeo, plural, seo } from "#/lib/seo";
 import { releaseLogo, releasePatchLabel } from "#/lib/utils/release";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
@@ -23,15 +25,31 @@ export const Route = createFileRoute("/_layout/activities/$activitySlug")({
         return summary.value;
     },
     notFoundComponent: ActivityNotFound,
-    head: ({ loaderData }) => ({
-        meta: [
-            {
-                title: loaderData
-                    ? `Orchestrios - ${loaderData.activity.name}`
-                    : "Orchestrios - Activity not found"
-            }
-        ]
-    }),
+    head: ({ loaderData, params }) => {
+        if (!loaderData)
+            return notFoundSeo(
+                "Activity",
+                `/activities/${params.activitySlug}`
+            );
+        const { activity, tracks } = loaderData;
+        // Labels keep their capitals ("PvP", "Gold Saucer"); "Other" reads as no type at all.
+        const type =
+            activity.type === "other"
+                ? undefined
+                : ACTIVITY_TYPE_LABEL[activity.type];
+        return seo({
+            title: activity.name,
+            kind: type ? `FFXIV ${type} music` : "FFXIV music",
+            description: [
+                `The music of ${activity.name}, a Final Fantasy XIV ${type ?? "activity"} from ${activity.release.name}: ${plural(tracks.length, "track")} heard there.`,
+                activity.description
+            ]
+                .filter(Boolean)
+                .join(" "),
+            path: `/activities/${params.activitySlug}`,
+            themeColor: RELEASE_COLOR[activity.release.slug]
+        });
+    },
     component: RouteComponent
 });
 

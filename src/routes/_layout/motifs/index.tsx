@@ -1,3 +1,4 @@
+import { seo } from "#/lib/seo";
 import { CountUp } from "#/components/animated/CountUp";
 import { MOTIF_ROW_GRID, MotifRow } from "#/components/motifs/MotifRow";
 import { PageWrapper } from "#/components/page/PageWrapper";
@@ -15,7 +16,14 @@ import { motion } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_layout/motifs/")({
-    head: () => ({ meta: [{ title: "Orchestrios - Motifs" }] }),
+    head: () =>
+        seo({
+            title: "Motifs",
+            kind: "FFXIV leitmotifs",
+            description:
+                "The recurring leitmotifs of Final Fantasy XIV's soundtrack: where each one comes from and every track it reappears in.",
+            path: "/motifs"
+        }),
     component: RouteComponent
 });
 

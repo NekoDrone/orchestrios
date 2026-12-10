@@ -10,10 +10,20 @@ import { TextLink } from "#/components/misc/TextLink";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { SongbookSearch } from "#/components/search/SongbookSearch";
 import { getSongbookStats } from "#/lib/data/get-songbook-stats";
+import { SITE_NAME, seo } from "#/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_layout/")({
     loader: () => getSongbookStats(),
+    head: ({ loaderData: stats }) =>
+        seo({
+            title: SITE_NAME,
+            kind: "Eorzea's Newest Songbook",
+            description: stats
+                ? `A songbook of Final Fantasy XIV's music: ${stats.counts.tracks} tracks and ${stats.counts.motifs} leitmotifs, traced across every release, album and place they play in game.`
+                : "A songbook of Final Fantasy XIV's music: every track and leitmotif, traced across every release, album and place they play in game.",
+            path: "/"
+        }),
     component: Home
 });
 

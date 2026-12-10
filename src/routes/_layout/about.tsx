@@ -1,3 +1,4 @@
+import { seo } from "#/lib/seo";
 import { RuleMark } from "#/components/misc/RuleMark";
 import { SectionHead } from "#/components/misc/SectionHead";
 import { TextLink } from "#/components/misc/TextLink";
@@ -6,7 +7,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 export const Route = createFileRoute("/_layout/about")({
-    head: () => ({ meta: [{ title: "Orchestrios - About" }] }),
+    head: () =>
+        seo({
+            title: "About",
+            description:
+                "Who made Orchestrios, the people and sources it builds on, and how to contribute corrections to the Final Fantasy XIV songbook.",
+            path: "/about"
+        }),
     component: RouteComponent
 });
 
