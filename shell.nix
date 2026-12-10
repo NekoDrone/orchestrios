@@ -11,6 +11,7 @@
   typescript,
   typescript-language-server,
   prettier,
+  imagemagick,
 
   glibc,
   patchelf,
@@ -47,6 +48,7 @@ mkShellNoCC {
     typescript
     typescript-language-server
     prettier
+    imagemagick
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux patchelf;
 
