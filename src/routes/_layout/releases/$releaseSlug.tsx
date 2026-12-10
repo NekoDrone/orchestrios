@@ -1,6 +1,5 @@
 import { CountUp } from "#/components/animated/CountUp";
 import { ArcRule } from "#/components/misc/ArcRule";
-import { Diamond } from "#/components/misc/Diamond";
 import { TextLink } from "#/components/misc/TextLink";
 import { HeroStat, HeroStatUnit } from "#/components/page/HeroStat";
 import { PageWrapper } from "#/components/page/PageWrapper";
@@ -13,8 +12,8 @@ import {
     DEFAULT_ATMOSPHERE_COLOR,
     RELEASE_ATMOSPHERE_COLOR
 } from "#/lib/utils/color";
-import { releaseOwnLogo, releasePatchLabel } from "#/lib/utils/release";
-import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { releaseOwnLogo } from "#/lib/utils/release";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 export const Route = createFileRoute("/_layout/releases/$releaseSlug")({
