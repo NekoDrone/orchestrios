@@ -114,30 +114,6 @@ function RouteComponent() {
                 </p>
             </section>
 
-            <section className="pt-16" aria-label="With thanks">
-                <SectionHead label="With thanks" num={1} />
-                <p className="text-[18px] leading-relaxed text-subtext-1 max-w-2xl">
-                    Orchestrios could not exist without the following people,
-                    all of whom I thank deeply for their contributions and
-                    inspiration.
-                </p>
-                <ul className="mt-8 border-t border-text/13">
-                    {THANKS.map(({ name, body }) => (
-                        <li
-                            key={name}
-                            className="grid gap-x-10 gap-y-2 border-b border-text/13 py-6 md:grid-cols-[260px_1fr]"
-                        >
-                            <span className="font-serif text-2xl leading-tight text-text">
-                                {name}
-                            </span>
-                            <p className="m-0 max-w-2xl text-[16px] leading-relaxed text-subtext-1">
-                                {body}
-                            </p>
-                        </li>
-                    ))}
-                </ul>
-            </section>
-
             <section className="pt-16" aria-label="Behind the pages">
                 <SectionHead label="Behind the pages" num={2} />
                 <Prose>
@@ -161,6 +137,29 @@ function RouteComponent() {
                 </Prose>
             </section>
 
+            <section className="pt-16" aria-label="With thanks">
+                <SectionHead label="With thanks" num={1} />
+                <p className="text-[18px] leading-relaxed text-subtext-1 max-w-2xl">
+                    Orchestrios could not exist without the following people,
+                    all of whom I thank deeply for their contributions and
+                    inspiration.
+                </p>
+                <ul className="mt-8 border-t border-text/13">
+                    {THANKS.map(({ name, body }) => (
+                        <li
+                            key={name}
+                            className="grid gap-x-10 gap-y-2 border-b border-text/13 py-6 md:grid-cols-[260px_1fr]"
+                        >
+                            <span className="font-serif text-2xl leading-tight text-text">
+                                {name}
+                            </span>
+                            <p className="m-0 max-w-2xl text-[16px] leading-relaxed text-subtext-1">
+                                {body}
+                            </p>
+                        </li>
+                    ))}
+                </ul>
+            </section>
             <section className="pt-16" aria-label="Contributing">
                 <SectionHead label="Contributing" num={3} />
                 <Prose>
@@ -179,7 +178,6 @@ function RouteComponent() {
                     </p>
                 </Prose>
             </section>
-
             <section className="pt-16 pb-28" aria-label="Notice">
                 <SectionHead label="Notice" num={4} />
                 <Prose>
