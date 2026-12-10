@@ -2,7 +2,11 @@
  * Albums with cover art at `public/xiv/albums/<slug>.webp`. Listed by hand, since files in
  * `public` can't be globbed from the bundle; add a slug here when its cover is added.
  */
-const ALBUMS_WITH_COVER: ReadonlySet<string> = new Set(["before-meteor"]);
+const ALBUMS_WITH_COVER: ReadonlySet<string> = new Set([
+    "a-realm-reborn",
+    "before-meteor",
+    "before-the-fall"
+]);
 
 /** The album's cover art, or `undefined` when it has none yet. */
 export const albumCover = (album: { slug: string }): string | undefined =>
