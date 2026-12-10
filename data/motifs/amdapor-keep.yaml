@@ -1,3 +1,6 @@
 name: Amdapor Keep
 # FIXME: placeholder description
 description: The Amdapor Keep motif.
+related:
+    - motifSlug: lost-city-of-amdapor
+      relation: Same city

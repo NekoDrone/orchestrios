@@ -1,3 +1,8 @@
 name: Shiva I
 # FIXME: placeholder description
 description: The Shiva I motif.
+related:
+    - motifSlug: shiva-ii
+      relation: Same primal
+    - motifSlug: shiva-iii
+      relation: Same primal

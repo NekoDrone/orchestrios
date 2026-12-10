@@ -1,3 +1,8 @@
 name: Shiva II
 # FIXME: placeholder description
 description: The Shiva II motif.
+related:
+    - motifSlug: shiva-i
+      relation: Same primal
+    - motifSlug: shiva-iii
+      relation: Same primal

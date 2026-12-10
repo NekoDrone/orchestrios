@@ -1,3 +1,6 @@
 name: Lost City of Amdapor
 # FIXME: placeholder description
 description: The Lost City of Amdapor motif.
+related:
+    - motifSlug: amdapor-keep
+      relation: Same city
