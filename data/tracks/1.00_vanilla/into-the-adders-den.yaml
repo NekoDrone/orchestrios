@@ -12,3 +12,5 @@ duration: "5:00"
 albums:
   - albumSlug: before-meteor
     track: 73
+playsIn:
+  - activitySlug: adders-nest
