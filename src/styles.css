@@ -22,25 +22,6 @@
     }
 }
 
-/*
- * Colour is three layers deep:
- *
- *   1. Palettes   --color-arc-{dark,light}-*   raw values, never change
- *   2. Active     --color-canvas, -surface…    which palette is live
- *   3. Legacy     --color-base, -accent…       previous iteration's names,
- *                                              expressed through layer 2
- *
- * Utilities read layers 2 and 3 through var(), so swapping the palette means
- * repointing layer 2 on <html>, e.g.
- *
- *   root.style.setProperty("--color-canvas", "var(--color-arc-light-canvas)")
- *
- * and everything downstream, legacy tokens included, follows.
- *
- * Palettes are `static` so every value is emitted, even ones no utility uses
- * yet, otherwise a palette that's only swapped in at runtime would be missing.
- */
-
 /* Arc of Light · dark — night, hairline, prism */
 @theme static {
     --color-arc-dark-canvas: #07090f;
@@ -86,51 +67,6 @@
     --color-warning: var(--color-arc-dark-warning);
 }
 
-/* Legacy tokens — previous iteration's names, built from the active palette.
- * Steps the new palette doesn't have are mixed from its neighbours, so they
- * keep their place in the ramp in either palette. `text`, `positive` and
- * `negative` share their name with the active palette and need no alias.
- * The previous gold accent has no Arc counterpart; it becomes `info`.
- */
-@theme {
-    --color-crust: var(--color-canvas);
-    --color-base: var(--color-surface);
-    --color-surface0: var(--color-surface-alt);
-    --color-surface1: color-mix(
-        in oklab,
-        var(--color-surface-alt),
-        var(--color-overlay) 25%
-    );
-
-    --color-overlay-0: color-mix(
-        in oklab,
-        var(--color-surface-alt),
-        var(--color-overlay) 60%
-    );
-    --color-overlay-1: var(--color-overlay);
-    --color-overlay-2: var(--color-overlay-alt);
-
-    --color-subtext-0: color-mix(
-        in oklab,
-        var(--color-subtext),
-        var(--color-canvas) 35%
-    );
-    --color-subtext-1: var(--color-subtext);
-
-    --color-accent: var(--color-info);
-    --color-accent-alt: color-mix(
-        in oklab,
-        var(--color-info),
-        var(--color-text) 30%
-    );
-
-    --color-haze: color-mix(
-        in oklab,
-        var(--color-info),
-        var(--color-canvas) 35%
-    );
-}
-
 @layer base {
     body {
         background-color: var(--color-surface);
@@ -152,12 +88,7 @@
     }
 }
 
-/* atmosphere
- * Registered so the browser can interpolate it: `background-image` is a
- * discrete property, so a gradient colour can only be transitioned through a
- * custom property typed as <color>. Browsers without @property support simply
- * snap to the new colour instead of easing.
- */
+/* atmosphere */
 @property --atmosphere-color {
     syntax: "<color>";
     inherits: false;
