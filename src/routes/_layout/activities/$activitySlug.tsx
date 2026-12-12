@@ -1,3 +1,4 @@
+import { ActivityChildren } from "#/components/activities/ActivityChildren";
 import { ActivityTracks } from "#/components/activities/ActivityTracks";
 import { CountUp } from "#/components/animated/CountUp";
 import { ArcRule } from "#/components/misc/ArcRule";
@@ -166,6 +167,7 @@ function RouteComponent() {
             <ArcRule className="mt-16" />
 
             <ActivityTracks />
+            <ActivityChildren />
         </PageWrapper>
     );
 }

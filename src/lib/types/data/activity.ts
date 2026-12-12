@@ -5,6 +5,7 @@ export const Activity = z.object({
     type: z.enum([
         "city", // city-states and sanctuaries (e.g. Gridania, Idyllshire)
         "zone", // field areas, housing
+        "area", // a place that is neither a zone nor a city, e.g. a landmark within a city
         "dungeon",
         "trial",
         "raid", // 8-man; normal and savage share music

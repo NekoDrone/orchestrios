@@ -10,22 +10,22 @@ import { trackReleaseFromPath } from "#/lib/utils/track";
 import { z } from "zod";
 
 const releasesFile = import.meta.glob("/data/releases.yaml", {
-    eager: true,
+    eager: true
 });
 const motifFiles = import.meta.glob("/data/motifs/*.yaml", { eager: true });
 const albumFiles = import.meta.glob("/data/albums/*.yaml", { eager: true });
 const activityFiles = import.meta.glob("/data/activities/*/*.yaml", {
-    eager: true,
+    eager: true
 });
 
 const trackFiles = import.meta.glob("/data/tracks/*/*.yaml", {
-    eager: true,
+    eager: true
 });
 
 // Files at the wrong nesting level would silently not match — catch them.
 const strayTracks = import.meta.glob("/data/tracks/*.yaml", { eager: true });
 const strayActivities = import.meta.glob("/data/activities/*.yaml", {
-    eager: true,
+    eager: true
 });
 
 export const releasesParsed = (() => {
@@ -35,7 +35,7 @@ export const releasesParsed = (() => {
     if (!releasesParseResult.success) {
         console.error(z.prettifyError(releasesParseResult.error));
         throw new Error(
-            "`/data/releases.yaml` was not successfully parsed. Please check that the format of the yaml file follows that of the Releases schema.",
+            "`/data/releases.yaml` was not successfully parsed. Please check that the format of the yaml file follows that of the Releases schema."
         );
     }
 
@@ -50,7 +50,7 @@ export const releasesMap = (() => {
         slug: "unreleased",
         name: "Unreleased",
         year: 0,
-        shorthand: "UNRL",
+        shorthand: "UNRL"
     });
     return res;
 })();
@@ -60,7 +60,7 @@ export const motifsParsed = Object.entries(motifFiles).map(([k, v]) => {
     if (!motifParse.success) {
         console.error(z.prettifyError(motifParse.error));
         throw new Error(
-            `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Motif schema.`,
+            `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Motif schema.`
         );
     }
 
@@ -79,7 +79,7 @@ export const albumsParsed = Object.entries(albumFiles).map(([k, v]) => {
     if (!albumParse.success) {
         console.error(z.prettifyError(albumParse.error));
         throw new Error(
-            `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Album schema.`,
+            `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Album schema.`
         );
     }
     return { ...albumParse.data, slug: slugFromPath(k) };
@@ -99,7 +99,7 @@ export const activitiesParsed = Object.entries(activityFiles)
         if (!activityParse.success) {
             console.error(z.prettifyError(activityParse.error));
             throw new Error(
-                `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Activity schema.`,
+                `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Activity schema.`
             );
         }
 
@@ -107,7 +107,7 @@ export const activitiesParsed = Object.entries(activityFiles)
         const activityDirectoryType = segments[segments.length - 2];
         if (activityParse.data.type !== activityDirectoryType) {
             throw new Error(
-                `\`${k}\` was not successfully parsed. Please check that the you have placed the right activity type into the right directory. E.g. \`dungeon\`s should go into \`/data/activities/dungeon/sastasha.yaml\`. `,
+                `\`${k}\` was not successfully parsed. Please check that the you have placed the right activity type into the right directory. E.g. \`dungeon\`s should go into \`/data/activities/dungeon/sastasha.yaml\`. `
             );
         }
 
@@ -117,9 +117,9 @@ export const activitiesParsed = Object.entries(activityFiles)
             // if an activity exists, it's probably gonna have been released at *some* point in the game
             // it does not make sense for an activity to be playable yet not be released into the game at some point in history.
             release: unwrap(
-                activityReleaseFromSlug(activityParse.data.releaseSlug),
+                activityReleaseFromSlug(activityParse.data.releaseSlug)
             ),
-            slug: slugFromPath(k),
+            slug: slugFromPath(k)
         };
     });
 
@@ -127,8 +127,46 @@ export const activitiesParsed = Object.entries(activityFiles)
 export const activitiesMap = (() => {
     const res = new Map<string, (typeof activitiesParsed)[number]>();
     activitiesParsed.forEach((activity) => res.set(activity.slug, activity));
+    validateActivityParents(res);
     return res;
 })();
+
+function validateActivityParents(
+    activities: ReadonlyMap<
+        string,
+        { slug: string; parentActivitySlug?: string }
+    >
+) {
+    const settled = new Set<string>();
+
+    for (const activity of activities.values()) {
+        const chain: Array<string> = [];
+        let current: { slug: string; parentActivitySlug?: string } = activity;
+
+        while (!settled.has(current.slug)) {
+            if (chain.includes(current.slug)) {
+                const cycle = chain.slice(chain.indexOf(current.slug));
+                throw new Error(
+                    `Activity parents form a cycle: ${[...cycle, current.slug].map((s) => `\`${s}\``).join(" → ")}. Following \`parentActivitySlug\` upward must end at an activity without a parent.`
+                );
+            }
+            chain.push(current.slug);
+
+            const parentSlug = current.parentActivitySlug;
+            if (parentSlug === undefined) break;
+
+            const parent = activities.get(parentSlug);
+            if (!parent) {
+                throw new Error(
+                    `Activity \`${current.slug}\` has \`parentActivitySlug: ${parentSlug}\`, but no activity has that slug. The slug is the parent's file name without \`.yaml\`, e.g. \`gridania\` for \`/data/activities/city/gridania.yaml\`.`
+                );
+            }
+            current = parent;
+        }
+
+        chain.forEach((slug) => settled.add(slug));
+    }
+}
 
 export const tracksParsed = Object.entries(trackFiles)
     .map(([k, v]) => {
@@ -136,7 +174,7 @@ export const tracksParsed = Object.entries(trackFiles)
         if (!trackParse.success) {
             console.error(z.prettifyError(trackParse.error));
             throw new Error(
-                `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Track schema.`,
+                `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Track schema.`
             );
         }
 
@@ -145,7 +183,7 @@ export const tracksParsed = Object.entries(trackFiles)
             // if an activity is explicitly filed in a directory, we should assume that a release should be findable
             // so we actively force unwrap and crash if there's a nonexistent release on a track filed into a directory
             release: unwrap(trackReleaseFromPath(k)),
-            slug: slugFromPath(k),
+            slug: slugFromPath(k)
         };
     })
     .concat(
@@ -155,7 +193,7 @@ export const tracksParsed = Object.entries(trackFiles)
             if (!trackParse.success) {
                 console.error(z.prettifyError(trackParse.error));
                 throw new Error(
-                    `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Track schema.`,
+                    `\`${k}\` was not successfully parsed. Please check that the format of the yaml file follows that of the Track schema.`
                 );
             }
 
@@ -167,11 +205,11 @@ export const tracksParsed = Object.entries(trackFiles)
                     slug: "unreleased",
                     name: "Unreleased",
                     year: 0,
-                    shorthand: "UNRL",
+                    shorthand: "UNRL"
                 }),
-                slug: slugFromPath(k),
+                slug: slugFromPath(k)
             };
-        }),
+        })
     );
 
 // map of track slug to track object

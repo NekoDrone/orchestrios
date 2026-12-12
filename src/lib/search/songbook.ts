@@ -34,6 +34,7 @@ export const isSearchKind = (value: unknown): value is SearchKind =>
 export const ACTIVITY_TYPE_LABEL: Record<Activity["type"], string> = {
     city: "City",
     zone: "Zone",
+    area: "Area",
     dungeon: "Dungeon",
     trial: "Trial",
     raid: "Raid",
@@ -54,6 +55,7 @@ export const ACTIVITY_TYPE_LABEL: Record<Activity["type"], string> = {
 export const ACTIVITY_TYPE_PLURAL: Record<Activity["type"], string> = {
     city: "Cities",
     zone: "Zones",
+    area: "Areas",
     dungeon: "Dungeons",
     trial: "Trials",
     raid: "Raids",

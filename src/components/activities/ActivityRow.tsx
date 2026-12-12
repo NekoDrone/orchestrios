@@ -15,7 +15,7 @@ const TRACKS_SHOWN = 6;
 
 export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
     const [open, setOpen] = useState(false);
-    const { activity, parent, tracks } = summary;
+    const { activity, parent, children, tracks } = summary;
     const panelId = `activity-${activity.slug}-details`;
     const toggle = () => setOpen((o) => !o);
 
@@ -25,8 +25,6 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
 
     return (
         <li className={"group/row" + (open ? " bg-text/3" : "")}>
-            {/* The whole row toggles on click; the button is the keyboard and screen
-                reader route to the same thing, since a link can't sit inside a button. */}
             <div
                 className={
                     ACTIVITY_ROW_GRID +
@@ -116,7 +114,6 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                                 </Link>
                             </p>
                         )}
-
                         {tracks.length > 0 ? (
                             <div>
                                 <ol className="list-none m-0 p-0 divide-y divide-overlay-0">

@@ -19,9 +19,17 @@ export type ActivityTrack = {
     notes: Array<string>;
 };
 
+/** An activity directly inside another, e.g. a sanctuary within a zone. */
+export type ActivityChild = {
+    activity: ParsedActivity;
+    trackCount: number;
+};
+
 export type ActivitySummary = {
     activity: ParsedActivity;
     parent?: ParsedActivity;
+    /** Activities whose parent is this one, by name. Only one level down. */
+    children: Array<ActivityChild>;
     tracks: Array<ActivityTrack>;
 };
 
@@ -56,6 +64,36 @@ export const byName = (a: ActivitySummary, b: ActivitySummary) =>
 export const byTrackCount = (a: ActivitySummary, b: ActivitySummary) =>
     b.tracks.length - a.tracks.length || byName(a, b);
 
+/** How many tracks play in each activity, counting a track once however many entries it has. */
+const trackCountBySlug = (() => {
+    const res = new Map<string, number>();
+    tracksParsed.forEach((track) =>
+        new Set(track.playsIn.map((p) => p.activitySlug)).forEach((slug) =>
+            res.set(slug, (res.get(slug) ?? 0) + 1)
+        )
+    );
+    return res;
+})();
+
+const childrenByParent = (() => {
+    const res = new Map<string, Array<ActivityChild>>();
+    activitiesParsed.forEach((activity) => {
+        if (!activity.parentActivitySlug) return;
+        const siblings = res.get(activity.parentActivitySlug) ?? [];
+        siblings.push({
+            activity,
+            trackCount: trackCountBySlug.get(activity.slug) ?? 0
+        });
+        res.set(activity.parentActivitySlug, siblings);
+    });
+    res.forEach((siblings) =>
+        siblings.sort((a, b) =>
+            collator.compare(a.activity.name, b.activity.name)
+        )
+    );
+    return res;
+})();
+
 export const activitySummaries: ReadonlyArray<ActivitySummary> =
     activitiesParsed.map((activity) => {
         const tracks = tracksParsed
@@ -76,7 +114,9 @@ export const activitySummaries: ReadonlyArray<ActivitySummary> =
             ? activitiesMap.get(activity.parentActivitySlug)
             : undefined;
 
-        return { activity, parent, tracks };
+        const children = childrenByParent.get(activity.slug) ?? [];
+
+        return { activity, parent, children, tracks };
     });
 
 export const getActivitySummaryBySlug = (
