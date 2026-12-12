@@ -15,7 +15,7 @@ const TRACKS_SHOWN = 6;
 
 export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
     const [open, setOpen] = useState(false);
-    const { activity, parent, children, tracks } = summary;
+    const { activity, parent, tracks } = summary;
     const panelId = `activity-${activity.slug}-details`;
     const toggle = () => setOpen((o) => !o);
 
