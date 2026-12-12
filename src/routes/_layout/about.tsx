@@ -184,8 +184,35 @@ function RouteComponent() {
                     </p>
                 </Prose>
             </section>
+            <section className="pt-16" aria-label="AI usage disclosure">
+                <SectionHead label="AI usage disclosure" num={4} />
+                <Prose>
+                    <p>
+                        No AI was used in the ideation, design, or deployment of
+                        this project.
+                    </p>
+                    <p>
+                        Orchestrios is a TanStack Start and Router application
+                        running on Cloudflare Workers. These tools, along with
+                        countless other dependencies in the chain, involve the
+                        use of Large Language Models (LLMs) to write, produce,
+                        review, verify, and inspect code.
+                    </p>
+                    <p>
+                        LLMs were involved in the creation of the data tagging
+                        scripts in order to create a smoother and easier
+                        experience tagging the over 1,000 tracks with their
+                        respective motifs, locations, and other marginalia. This
+                        involves listening to the soundtrack in its entirety,
+                        and noting down, by hand, which motif plays in given
+                        tracks, when, and where the track itself plays within
+                        the game.
+                    </p>
+                    <p>Otherwise, Orchestrios remains fully human work.</p>
+                </Prose>
+            </section>
             <section className="pt-16 pb-28" aria-label="Notice">
-                <SectionHead label="Notice" num={4} />
+                <SectionHead label="Notice" num={5} />
                 <Prose>
                     <p>
                         Orchestrios is a fan site for the massively multiplayer
