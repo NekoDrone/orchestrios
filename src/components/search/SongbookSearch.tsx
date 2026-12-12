@@ -237,7 +237,7 @@ export const SongbookSearch = ({
                     >
                         {groups.length === 0 && (
                             <p className="m-0 px-4 py-5 italic text-[16px] text-subtext-1">
-                                Nothing matches “{deferredQuery.trim()}”.
+                                No matches for “{deferredQuery.trim()}”.
                             </p>
                         )}
 
