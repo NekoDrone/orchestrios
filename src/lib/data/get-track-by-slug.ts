@@ -6,6 +6,7 @@ import {
     tracksMap
 } from "#/lib/load";
 import { err, ok } from "#/lib/result";
+import { activityAncestors } from "#/lib/utils/activity";
 import type { Result } from "#/lib/result";
 import type {
     TrackActivityResolved,
@@ -42,10 +43,14 @@ export const getTrackBySlug = (slug: string): Result<TrackResolved, string> => {
             `Could not find track ${track.title}'s motif(s), even though slug(s) were provided: \`[${track.motifs.map((a) => a.motifSlug).join(", ")}]\`. Check to ensure that you have correctly linked a track's motif(s) to an existing motif in \`/data/motifs/*.yaml\``
         );
 
-    const trackPlaysIns = track.playsIn.map((a) => ({
-        ...a,
-        activity: activitiesMap.get(a.activitySlug)
-    }));
+    const trackPlaysIns = track.playsIn.map((a) => {
+        const activity = activitiesMap.get(a.activitySlug);
+        return {
+            ...a,
+            activity,
+            ancestors: activity ? activityAncestors(activity) : []
+        };
+    });
     if (trackPlaysIns.some((e) => e.activity === undefined))
         return err(
             `Could not find track ${track.title}'s activity(ies), even though slug(s) were provided: \`[${track.playsIn.map((a) => a.activitySlug).join(", ")}]\`. Check to ensure that you have correctly linked a track's activity(ies) to an existing activity in \`/data/activities/*.yaml\``

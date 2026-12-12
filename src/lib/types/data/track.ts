@@ -105,6 +105,8 @@ export const hasAlbum = (entry: {
 
 export const TrackActivityResolved = z.object({
     activity: Activity,
+    /** The activity's parents, outermost first, e.g. Gridania for Adder's Nest. */
+    ancestors: z.array(z.object({ ...Activity.shape, slug: z.string() })),
     note: z.string().optional(),
     activitySlug: z.string()
 });

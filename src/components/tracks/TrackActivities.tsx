@@ -3,11 +3,17 @@ import { SectionHead } from "#/components/misc/SectionHead";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { getReleaseBySlug } from "#/lib/data/get-release-by-slug";
 import { unwrap } from "#/lib/result";
+import type { TrackActivityResolved } from "#/lib/types/data/track";
 import { albumCover, albumTitleParts, albumYear } from "#/lib/utils/album";
 import { humaniseSourceType } from "#/lib/utils/data";
 import { Route } from "#/routes/_layout/tracks/$trackSlug";
-import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import {
+    ArrowRightIcon,
+    ArrowUpRightIcon,
+    CaretRightIcon
+} from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
+import { Fragment } from "react";
 
 export const TrackActivities = () => {
     return (
@@ -27,46 +33,84 @@ const PlaysIn = () => {
     return (
         <div className="pb-12 flex flex-col gap-2">
             {track.playsIn.length > 0 ? (
-                track.playsIn.map((a) => {
-                    const activityRelease = unwrap(
-                        getReleaseBySlug(a.activity.releaseSlug)
-                    );
-                    return (
-                        <div
-                            key={a.activitySlug}
-                            className="border border-overlay-0 bg-surface0 px-4 py-4 flex flex-col gap-1"
-                        >
-                            <Link
-                                to="/activities/$activitySlug"
-                                params={{ activitySlug: a.activitySlug }}
-                                className="hover:text-accent transition-colors text-lg"
-                            >
-                                {a.activity.name}
-                            </Link>
-                            <span className="font-mono uppercase tracking-widest text-xs text-subtext-0">
-                                {a.activity.type} · {activityRelease.name} —{" "}
-                                {activityRelease.year}
-                            </span>{" "}
-                            <span className="text-subtext-1 italic text-sm tracking-wide">
-                                {a.note}
-                            </span>{" "}
-                            {/* FIXME: this is pointing to an activity where it should be pointing to a release instead. */}
-                            <Link
-                                className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 py-1 hover:text-accent flex gap-1 items-center"
-                                to="/activities/$activitySlug"
-                                params={{ activitySlug: activityRelease.slug }}
-                            >
-                                <span>See more</span>
-                                <ArrowRightIcon size={12} />
-                            </Link>
-                        </div>
-                    );
-                })
+                track.playsIn.map((entry) => (
+                    <PlaysInCard key={entry.activitySlug} entry={entry} />
+                ))
             ) : (
                 <SubmitChangeCallout>
                     ...nowhere! This track does not play in an activity.
                 </SubmitChangeCallout>
             )}
+        </div>
+    );
+};
+
+const PlaysInCard = ({
+    entry: { activity, activitySlug, ancestors, note }
+}: {
+    entry: TrackActivityResolved;
+}) => {
+    const activityRelease = unwrap(getReleaseBySlug(activity.releaseSlug));
+
+    const details = (
+        <>
+            <Link
+                to="/activities/$activitySlug"
+                params={{ activitySlug }}
+                className="hover:text-accent transition-colors text-lg"
+            >
+                {activity.name}
+            </Link>
+            <span className="font-mono uppercase tracking-widest text-xs text-subtext-0">
+                {activity.type} · {activityRelease.name} —{" "}
+                {activityRelease.year}
+            </span>
+            {note && (
+                <span className="text-subtext-1 italic text-sm tracking-wide">
+                    {note}
+                </span>
+            )}
+        </>
+    );
+
+    return (
+        <div className="border border-overlay-0 bg-surface0 px-4 py-4 flex flex-col gap-1">
+            {ancestors.length > 0 ? (
+                <>
+                    <nav
+                        aria-label={`${activity.name} is part of`}
+                        className="flex flex-wrap items-center gap-x-1.5 font-serif text-subtext"
+                    >
+                        {ancestors.map((parent, i) => (
+                            <Fragment key={parent.slug}>
+                                {i > 0 && (
+                                    <CaretRightIcon size={10} aria-hidden />
+                                )}
+                                <Link
+                                    to="/activities/$activitySlug"
+                                    params={{ activitySlug: parent.slug }}
+                                    className="hover:text-accent transition-colors"
+                                >
+                                    {parent.name}
+                                </Link>
+                            </Fragment>
+                        ))}
+                    </nav>
+                    <div className="ml-1 mt-1 pl-3 border-l border-overlay-0 flex flex-col gap-1">
+                        {details}
+                    </div>
+                </>
+            ) : (
+                details
+            )}
+            <Link
+                className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 pb-1 pt-3 hover:text-accent flex gap-1 items-center"
+                to="/releases/$releaseSlug"
+                params={{ releaseSlug: activityRelease.slug }}
+            >
+                <span>See more</span>
+                <ArrowRightIcon size={12} />
+            </Link>
         </div>
     );
 };
