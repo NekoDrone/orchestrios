@@ -22,7 +22,7 @@ export const ActivityTracks = () => {
                     <div
                         className={
                             ROW_GRID +
-                            " pb-3 border-b border-text/13 font-mono text-[10px] uppercase tracking-[0.28em] text-subtext-0 items-baseline"
+                            " pb-3 border-b border-text/13 font-mono text-[10px] uppercase tracking-[0.28em] text-subtext items-baseline"
                         }
                         aria-hidden="true"
                     >
@@ -31,7 +31,7 @@ export const ActivityTracks = () => {
                         <span className="hidden md:block">Version</span>
                         <span className="text-right">Length</span>
                     </div>
-                    <ol className="list-none m-0 p-0 divide-y divide-overlay-0">
+                    <ol className="list-none m-0 p-0 divide-y divide-overlay">
                         {tracks.map((t) => (
                             <Row key={t.track.slug} entry={t} />
                         ))}
@@ -48,30 +48,30 @@ const ROW_GRID =
 
 const Row = ({ entry: { track, notes } }: { entry: ActivityTrack }) => (
     <li className={ROW_GRID + " gap-y-1 items-baseline py-3.5"}>
-        <span className="font-mono text-xs tracking-wide text-subtext-0">
+        <span className="font-mono text-xs tracking-wide text-subtext">
             {trackCode(track)}
         </span>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
             <Link
                 to="/tracks/$trackSlug"
                 params={{ trackSlug: track.slug }}
-                className="font-serif text-[20px] leading-tight hover:text-accent transition-colors"
+                className="font-serif text-[20px] leading-tight hover:text-info transition-colors"
             >
                 {track.title}
             </Link>
             {notes.length > 0 && (
-                <span className="italic text-[15px] text-subtext-1">
+                <span className="italic text-[15px] text-subtext">
                     {notes.join(" · ")}
                 </span>
             )}
         </div>
         <span
-            className="hidden md:block font-mono text-[12px] tabular-nums text-subtext-1"
+            className="hidden md:block font-mono text-[12px] tabular-nums text-subtext"
             title={track.release.name}
         >
             {releasePatchLabel(track.release)}
         </span>
-        <span className="font-mono text-[12px] tabular-nums text-subtext-1 text-right">
+        <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
             {track.duration}
         </span>
     </li>

@@ -22,7 +22,7 @@ export const ReleaseTracks = () => {
             ) : (
                 <>
                     <div
-                        className="text-[10px] tracking-[0.28em] uppercase pt-0 pr-[10px] pb-[12px] pl-1 border-b border-text/13 font-mono text-subtext-0 grid grid-cols-[86px_1.5fr_1.25fr_1.05fr_108px_26px] gap-4 items-baseline"
+                        className="text-[10px] tracking-[0.28em] uppercase pt-0 pr-[10px] pb-[12px] pl-1 border-b border-text/13 font-mono text-subtext grid grid-cols-[86px_1.5fr_1.25fr_1.05fr_108px_26px] gap-4 items-baseline"
                         aria-hidden="true"
                     >
                         <span>No.</span>
@@ -32,16 +32,16 @@ export const ReleaseTracks = () => {
                         <span className="text-right">Motifs</span>
                         <span />
                     </div>
-                    <ul className="divide-y divide-overlay-0 list-none m-0 p-0">
+                    <ul className="divide-y divide-overlay list-none m-0 p-0">
                         {tracks.map((t) => (
                             <TrackRow track={t} key={t.slug} />
                         ))}
                     </ul>
                     {jingles.length > 0 && (
-                        <div className="border-t border-overlay-0">
+                        <div className="border-t border-overlay">
                             <button
                                 type="button"
-                                className="group flex w-full items-center gap-2 appearance-none bg-transparent border-0 text-left pl-3 py-2 cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.24em] text-subtext-0 hover:text-accent transition-colors"
+                                className="group flex w-full items-center gap-2 appearance-none bg-transparent border-0 text-left pl-3 py-2 cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.24em] text-subtext hover:text-info transition-colors"
                                 aria-expanded={jinglesExpanded}
                                 aria-controls={jinglesId}
                                 onClick={() => setJinglesExpanded((e) => !e)}
@@ -59,7 +59,7 @@ export const ReleaseTracks = () => {
                                 id={jinglesId}
                                 expanded={jinglesExpanded}
                             >
-                                <ul className="divide-y divide-overlay-0 list-none m-0 p-0">
+                                <ul className="divide-y divide-overlay list-none m-0 p-0">
                                     {jingles.map((t) => (
                                         <TrackRow track={t} key={t.slug} />
                                     ))}

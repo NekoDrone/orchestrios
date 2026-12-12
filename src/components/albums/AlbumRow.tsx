@@ -46,8 +46,8 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                     className={
                         "size-20 border border-solid overflow-hidden flex items-center justify-center transition-colors duration-180 " +
                         (cover
-                            ? "border-text/13 bg-canvas group-hover/row:border-accent/40"
-                            : "border-dashed border-overlay-0 bg-surface0/30")
+                            ? "border-text/13 bg-canvas group-hover/row:border-info/40"
+                            : "border-dashed border-overlay bg-surface-alt/30")
                     }
                 >
                     {cover ? (
@@ -68,21 +68,21 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                     <Link
                         to="/albums/$albumSlug"
                         params={{ albumSlug: album.slug }}
-                        className="self-start max-w-full font-serif text-[22px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis hover:text-accent transition-colors"
+                        className="self-start max-w-full font-serif text-[22px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis hover:text-info transition-colors"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {name}
                     </Link>
                     {subtitle && (
-                        <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-subtext-0 whitespace-nowrap overflow-hidden text-ellipsis">
+                        <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-subtext whitespace-nowrap overflow-hidden text-ellipsis">
                             {subtitle}
                         </span>
                     )}
                 </div>
-                <span className="font-mono text-[12px] tabular-nums text-subtext-1">
+                <span className="font-mono text-[12px] tabular-nums text-subtext">
                     {albumReleaseDate(album)}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext-1 text-right">
+                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
                     {tracks.length}
                 </span>
                 <button
@@ -99,8 +99,8 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                     <PlusIcon
                         size={12}
                         className={
-                            "transition-all group-hover/row:text-accent group-hover/row:-rotate-45 " +
-                            (open ? "text-accent -rotate-45" : "text-subtext-1")
+                            "transition-all group-hover/row:text-info group-hover/row:-rotate-45 " +
+                            (open ? "text-info -rotate-45" : "text-subtext")
                         }
                     />
                 </button>
@@ -118,12 +118,12 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
             >
                 <div className="overflow-hidden">
                     <div className="pt-0.5 pl-[112px] pb-6 pr-12 flex flex-col gap-4">
-                        <p className="text-[16px] text-subtext-1 m-0 font-medium">
+                        <p className="text-[16px] text-subtext m-0 font-medium">
                             {album.title}, released {albumReleaseDate(album)}.
                         </p>
 
                         {tracks.length > 0 && (
-                            <p className="text-[11px] tracking-widest m-0 font-mono text-subtext-1">
+                            <p className="text-[11px] tracking-widest m-0 font-mono text-subtext">
                                 {tracks.length}{" "}
                                 {tracks.length === 1 ? "track" : "tracks"}{" "}
                                 catalogued · from {patches.join(", ")}
@@ -132,16 +132,16 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
 
                         {tracks.length > 0 ? (
                             <div>
-                                <p className="text-[10px] tracking-[0.28em] uppercase font-mono text-subtext-0 m-0 pb-2 border-b border-overlay-0">
+                                <p className="text-[10px] tracking-[0.28em] uppercase font-mono text-subtext m-0 pb-2 border-b border-overlay">
                                     Tracklist
                                 </p>
-                                <ol className="list-none m-0 p-0 divide-y divide-overlay-0">
+                                <ol className="list-none m-0 p-0 divide-y divide-overlay">
                                     {shown.map(({ track, number }) => (
                                         <li
                                             key={`${track.slug}-${number}`}
                                             className="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-x-4 items-center py-2.5"
                                         >
-                                            <span className="font-mono text-xs tabular-nums text-subtext-0">
+                                            <span className="font-mono text-xs tabular-nums text-subtext">
                                                 {String(number).padStart(
                                                     2,
                                                     "0"
@@ -152,11 +152,11 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                                                 params={{
                                                     trackSlug: track.slug
                                                 }}
-                                                className="font-serif text-[18px] leading-tight hover:text-accent transition-colors overflow-hidden text-ellipsis whitespace-nowrap"
+                                                className="font-serif text-[18px] leading-tight hover:text-info transition-colors overflow-hidden text-ellipsis whitespace-nowrap"
                                             >
                                                 {track.title}
                                             </Link>
-                                            <span className="font-mono text-xs tracking-wide text-subtext-0">
+                                            <span className="font-mono text-xs tracking-wide text-subtext">
                                                 {trackCode(track)}
                                             </span>
                                         </li>
@@ -166,7 +166,7 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                                     <button
                                         type="button"
                                         onClick={() => setShowAll(true)}
-                                        className="appearance-none bg-transparent border-0 p-0 mt-3 cursor-pointer uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 hover:text-accent transition-colors"
+                                        className="appearance-none bg-transparent border-0 p-0 mt-3 cursor-pointer uppercase font-sans tracking-[0.2em] text-[9px] text-subtext hover:text-info transition-colors"
                                     >
                                         Show all {tracks.length} tracks
                                     </button>
@@ -183,12 +183,12 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
 
                         {links.length > 0 && (
                             <p className="text-[11px] tracking-widest m-0 font-mono flex gap-2">
-                                <span className="text-subtext-1">Listen —</span>
+                                <span className="text-subtext">Listen —</span>
                                 {links.map((l, i) => (
                                     <Fragment key={l.url}>
                                         <a
                                             href={l.url}
-                                            className="hover:text-accent transition-colors flex"
+                                            className="hover:text-info transition-colors flex"
                                             target="_blank"
                                             rel="noreferrer"
                                         >
@@ -198,7 +198,7 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                                             </span>
                                         </a>
                                         {i < links.length - 1 && (
-                                            <span className="text-subtext-0">
+                                            <span className="text-subtext">
                                                 ·
                                             </span>
                                         )}

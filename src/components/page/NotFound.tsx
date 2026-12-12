@@ -26,7 +26,7 @@ export function NotFound() {
     return (
         <PageWrapper variant="half">
             <section className="pt-16 pb-28">
-                <p className="m-0 inline-flex items-center gap-4 font-sans font-light text-[11px] uppercase tracking-[0.42em] text-accent">
+                <p className="m-0 inline-flex items-center gap-4 font-sans font-light text-[11px] uppercase tracking-[0.42em] text-info">
                     404
                     <Diamond size={5} />
                     Not found
@@ -36,7 +36,7 @@ export function NotFound() {
                     Lost in the Aetherial Sea...
                 </h1>
 
-                <p className="text-[18px] text-subtext-1 max-w-xl">
+                <p className="text-[18px] text-subtext max-w-xl">
                     Did you get swept up when trying to visit Hydaelyn? We don't
                     have anything listed at{" "}
                     <code className="font-mono text-[15px] text-text/80 break-all">
@@ -48,7 +48,7 @@ export function NotFound() {
                 <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
                     <Link
                         to="/"
-                        className="inline-flex items-center gap-3 border border-accent/60 px-5 py-3 font-sans text-[11px] uppercase tracking-[0.24em] text-accent transition-colors duration-200 ease-[ease] hover:border-accent hover:bg-accent/10 focus-visible:border-accent focus-visible:bg-accent/10"
+                        className="inline-flex items-center gap-3 border border-info/60 px-5 py-3 font-sans text-[11px] uppercase tracking-[0.24em] text-info transition-colors duration-200 ease-[ease] hover:border-info hover:bg-info/10 focus-visible:border-info focus-visible:bg-info/10"
                     >
                         <Diamond size={5} />
                         Cast Return
@@ -64,7 +64,7 @@ export function NotFound() {
                     )}
                 </div>
 
-                <p className="mt-3 text-sm italic text-subtext-0">
+                <p className="mt-3 text-sm italic text-subtext">
                     Did you know that you can cast Return while in a dungeon?
                     Try it!
                 </p>

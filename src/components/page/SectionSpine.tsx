@@ -58,7 +58,7 @@ export const SectionSpine = ({
         >
             <motion.span
                 aria-hidden="true"
-                className="absolute -left-px top-0 w-px h-6 bg-accent"
+                className="absolute -left-px top-0 w-px h-6 bg-info"
                 animate={{ y: activeIndex * STRIDE }}
                 transition={{
                     type: "spring",
@@ -82,8 +82,8 @@ export const SectionSpine = ({
                         className={
                             "h-6 flex items-center pl-2.5 appearance-none bg-transparent border-0 cursor-pointer text-left font-mono text-[10px] tracking-[0.08em] whitespace-nowrap transition-colors duration-200 ease-[ease] " +
                             (isActive
-                                ? "text-accent"
-                                : "text-subtext-0 hover:text-subtext-1")
+                                ? "text-info"
+                                : "text-subtext hover:text-text")
                         }
                     >
                         <span aria-hidden="true">{label}</span>

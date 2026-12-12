@@ -49,26 +49,26 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
                     <Link
                         to="/motifs/$motifSlug"
                         params={{ motifSlug: motif.slug }}
-                        className="font-serif text-[20px] leading-tight whitespace-nowrap hover:text-accent transition-colors"
+                        className="font-serif text-[20px] leading-tight whitespace-nowrap hover:text-info transition-colors"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {motif.name}
                     </Link>
                     {motif.aka.length > 0 && (
-                        <span className="font-serif italic text-[15px] text-subtext-0 overflow-hidden text-ellipsis whitespace-nowrap">
+                        <span className="font-serif italic text-[15px] text-subtext overflow-hidden text-ellipsis whitespace-nowrap">
                             {motif.aka.join(", ")}
                         </span>
                     )}
                 </div>
-                <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext-0">
+                <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext">
                     {origin
                         ? `${trackCode(origin.track)} · ${origin.track.title}`
                         : "—"}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext-1">
+                <span className="font-mono text-[12px] tabular-nums text-subtext">
                     {origin ? releasePatchLabel(origin.track.release) : "—"}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext-1 text-right">
+                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
                     {appearances.length}
                 </span>
                 <button
@@ -85,8 +85,8 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
                     <PlusIcon
                         size={12}
                         className={
-                            "transition-all group-hover/row:text-accent group-hover/row:-rotate-45 " +
-                            (open ? "text-accent -rotate-45" : "text-subtext-1")
+                            "transition-all group-hover/row:text-info group-hover/row:-rotate-45 " +
+                            (open ? "text-info -rotate-45" : "text-subtext")
                         }
                     />
                 </button>
@@ -104,19 +104,17 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
             >
                 <div className="overflow-hidden">
                     <div className="pt-0.5 pl-[42px] pb-6 pr-12 flex flex-col gap-4">
-                        <p className="text-[16px] text-subtext-1 m-0 max-w-[60ch] font-medium">
+                        <p className="text-[16px] text-subtext m-0 max-w-[60ch] font-medium">
                             {motif.description}
                         </p>
 
                         {motif.related.length > 0 && (
                             <p className="text-[11px] tracking-widest m-0 font-mono flex flex-wrap gap-x-2 gap-y-1">
-                                <span className="text-subtext-1">
-                                    Related —
-                                </span>
+                                <span className="text-subtext">Related —</span>
                                 {motif.related.map((r, i) => (
                                     <Fragment key={r.motifSlug}>
                                         <span>
-                                            <span className="text-subtext-0">
+                                            <span className="text-subtext">
                                                 {r.relation}{" "}
                                             </span>
                                             <Link
@@ -124,14 +122,14 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
                                                 params={{
                                                     motifSlug: r.motifSlug
                                                 }}
-                                                className="hover:text-accent transition-colors"
+                                                className="hover:text-info transition-colors"
                                             >
                                                 {motifsMap.get(r.motifSlug)
                                                     ?.name ?? r.motifSlug}
                                             </Link>
                                         </span>
                                         {i < motif.related.length - 1 && (
-                                            <span className="text-subtext-0">
+                                            <span className="text-subtext">
                                                 ·
                                             </span>
                                         )}
@@ -142,10 +140,10 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
 
                         {appearances.length > 0 ? (
                             <div>
-                                <p className="text-[10px] tracking-[0.28em] uppercase font-mono text-subtext-0 m-0 pb-2 border-b border-overlay-0">
+                                <p className="text-[10px] tracking-[0.28em] uppercase font-mono text-subtext m-0 pb-2 border-b border-overlay">
                                     Heard in
                                 </p>
-                                <ol className="list-none m-0 p-0 divide-y divide-overlay-0">
+                                <ol className="list-none m-0 p-0 divide-y divide-overlay">
                                     {shown.map(({ track, entry }) => (
                                         <Appearance
                                             key={track.slug}
@@ -168,7 +166,7 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
                         <Link
                             to="/motifs/$motifSlug"
                             params={{ motifSlug: motif.slug }}
-                            className="self-start uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 hover:text-accent transition-colors flex gap-1 items-center"
+                            className="self-start uppercase font-sans tracking-[0.2em] text-[9px] text-subtext hover:text-info transition-colors flex gap-1 items-center"
                         >
                             <span>
                                 {hidden > 0
@@ -204,23 +202,23 @@ const Appearance = ({
             className={
                 "grid grid-cols-[86px_minmax(0,1fr)_auto] gap-x-4 gap-y-1 items-center py-2.5 pl-2 -ml-2" +
                 (origin
-                    ? " bg-linear-to-r from-accent/5.5 to-transparent to-55%"
+                    ? " bg-linear-to-r from-info/5.5 to-transparent to-55%"
                     : "")
             }
         >
-            <span className="font-mono text-xs tracking-wide text-subtext-0">
+            <span className="font-mono text-xs tracking-wide text-subtext">
                 {code}
             </span>
             <div className="flex items-end gap-2 min-w-0">
                 <Link
                     to="/tracks/$trackSlug"
                     params={{ trackSlug: slug }}
-                    className="font-serif text-[18px] leading-tight hover:text-accent transition-colors overflow-hidden text-ellipsis whitespace-nowrap"
+                    className="font-serif text-[18px] leading-tight hover:text-info transition-colors overflow-hidden text-ellipsis whitespace-nowrap"
                 >
                     {title}
                 </Link>
                 {origin && (
-                    <span className="text-[9.5px] tracking-[0.26em] uppercase font-mono pb-0.5 text-accent">
+                    <span className="text-[9.5px] tracking-[0.26em] uppercase font-mono pb-0.5 text-info">
                         source
                     </span>
                 )}
@@ -231,7 +229,7 @@ const Appearance = ({
                         <Stamp seconds={start} />
                         {end !== undefined && (
                             <>
-                                <span className="h-px w-2 bg-overlay-0" />
+                                <span className="h-px w-2 bg-overlay" />
                                 <Stamp seconds={end} />
                             </>
                         )}
@@ -239,7 +237,7 @@ const Appearance = ({
                 ))}
             </span>
             {note && (
-                <span className="col-start-2 col-span-2 italic text-[14.5px] text-subtext-1">
+                <span className="col-start-2 col-span-2 italic text-[14.5px] text-subtext">
                     {note}
                 </span>
             )}
@@ -248,7 +246,7 @@ const Appearance = ({
 };
 
 const Stamp = ({ seconds }: { seconds: number }) => (
-    <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext-1">
+    <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext">
         {secondsToMinSecondsString(seconds)}
     </span>
 );

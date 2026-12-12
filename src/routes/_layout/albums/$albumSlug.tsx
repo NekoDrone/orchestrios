@@ -80,14 +80,14 @@ function RouteComponent() {
                 <div className={EYEBROW}>
                     <Link
                         to="/albums"
-                        className="text-accent hover:text-accent-alt focus-visible:text-accent-alt transition-colors"
+                        className="text-info hover:text-text focus-visible:text-text transition-colors"
                     >
                         Album
                     </Link>
                     {releases.length > 0 && (
                         <>
                             <Diamond filled size={5} />
-                            <span className="text-subtext-0 tracking-[0.24em]">
+                            <span className="text-subtext tracking-[0.24em]">
                                 From{" "}
                                 {releases
                                     .map((r) => releasePatchLabel(r.release))
@@ -100,7 +100,7 @@ function RouteComponent() {
                     {name}
                 </h1>
                 {subtitle && (
-                    <p className="mt-3 mb-0 font-serif italic text-[20px] text-subtext-1 max-w-[60ch]">
+                    <p className="mt-3 mb-0 font-serif italic text-[20px] text-subtext max-w-[60ch]">
                         {subtitle}
                     </p>
                 )}
@@ -116,9 +116,9 @@ function RouteComponent() {
                                 className="block w-full h-auto border border-text/13"
                             />
                         ) : (
-                            <div className="aspect-square w-full border border-dashed border-overlay-0 bg-surface0/30 flex flex-col items-center justify-center gap-4 p-8 text-center">
+                            <div className="aspect-square w-full border border-dashed border-overlay bg-surface-alt/30 flex flex-col items-center justify-center gap-4 p-8 text-center">
                                 <Diamond filled={false} size={10} />
-                                <p className="m-0 italic text-[15px] text-subtext-0">
+                                <p className="m-0 italic text-[15px] text-subtext">
                                     No cover art yet.
                                 </p>
                             </div>
@@ -144,12 +144,12 @@ function RouteComponent() {
                         </dl>
                         {links.length > 0 && (
                             <p className="m-0 pl-6 font-mono text-[11px] tracking-widest flex flex-wrap gap-2">
-                                <span className="text-subtext-1">Listen —</span>
+                                <span className="text-subtext">Listen —</span>
                                 {links.map((l, i) => (
                                     <Fragment key={l.url}>
                                         <a
                                             href={l.url}
-                                            className="hover:text-accent transition-colors flex"
+                                            className="hover:text-info transition-colors flex"
                                             target="_blank"
                                             rel="noreferrer"
                                         >
@@ -159,7 +159,7 @@ function RouteComponent() {
                                             </span>
                                         </a>
                                         {i < links.length - 1 && (
-                                            <span className="text-subtext-0">
+                                            <span className="text-subtext">
                                                 ·
                                             </span>
                                         )}
@@ -185,13 +185,13 @@ function AlbumNotFound() {
     return (
         <PageWrapper variant="half">
             <section className="pt-16">
-                <p className="font-light font-sans text-accent uppercase tracking-[0.42em] text-[11px] m-0">
+                <p className="font-light font-sans text-info uppercase tracking-[0.42em] text-[11px] m-0">
                     Album
                 </p>
                 <h1 className="mt-5 font-serif font-normal text-[42px] tracking-wide">
                     Not yet pressed
                 </h1>
-                <p className="text-[18px] text-subtext-1 max-w-xl">
+                <p className="text-[18px] text-subtext max-w-xl">
                     No album in the songbook goes by that name. Try the{" "}
                     <TextLink to="/albums">full list of albums</TextLink>{" "}
                     instead.

@@ -41,29 +41,29 @@ export const Footer = () => {
                     <div>
                         <Link
                             to="/"
-                            className="font-sans text-[13px] uppercase tracking-[0.34em] text-info transition-colors duration-200 hover:text-accent-alt"
+                            className="font-sans text-[13px] uppercase tracking-[0.34em] text-info transition-colors duration-200 hover:text-text"
                         >
                             Orchestrios
                         </Link>
-                        <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-subtext-1">
+                        <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-subtext">
                             A songbook for XIV. Every track, motif, placement,
                             and note is meticulously catalogued so that you can
                             find exactly what tune is stuck in your head.
                         </p>{" "}
-                        <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-subtext-1">
+                        <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-subtext">
                             <span className="text-warning">
                                 Full of spoilers!!!
                             </span>{" "}
                             If you haven't finished the Main Scenario Quest,
                             come back once you have.
                         </p>
-                        <p className="mt-3 text-sm italic text-subtext-0">
+                        <p className="mt-3 text-sm italic text-subtext">
                             Inspired by the{" "}
                             <a
                                 href="https://eorzeasongbook.com/"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="group text-subtext-0 transition-colors duration-200 hover:text-accent cursor-pointer underline"
+                                className="group text-subtext transition-colors duration-200 hover:text-info cursor-pointer underline"
                             >
                                 Eorzea Songbook
                             </a>
@@ -79,7 +79,7 @@ export const Footer = () => {
                                 <li key={link.to}>
                                     <Link
                                         to={link.to}
-                                        className="text-subtext-1 transition-colors duration-200 hover:text-accent"
+                                        className="text-subtext transition-colors duration-200 hover:text-info"
                                     >
                                         {link.label}
                                     </Link>
@@ -98,12 +98,12 @@ export const Footer = () => {
                                         href={link.href}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="group text-subtext-1 transition-colors duration-200 hover:text-accent"
+                                        className="group text-subtext transition-colors duration-200 hover:text-info"
                                     >
                                         {link.label}
                                         <span
                                             aria-hidden="true"
-                                            className="ml-1.5 inline-block font-sans text-[10px] text-subtext-0 transition-colors duration-200 group-hover:text-accent"
+                                            className="ml-1.5 inline-block font-sans text-[10px] text-subtext transition-colors duration-200 group-hover:text-info"
                                         >
                                             ↗
                                         </span>
@@ -116,18 +116,18 @@ export const Footer = () => {
                 <RuleMark />
                 <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-5 pt-8">
                     <div>
-                        <p className="max-w-[56ch] text-sm leading-relaxed text-subtext-1">
+                        <p className="max-w-[56ch] text-sm leading-relaxed text-subtext">
                             All audio is © 2010 – {new Date().getFullYear()},
                             Square Enix Co. Ltd. Orchestrios is unaffiliated fan
                             work.
                         </p>
 
-                        <p className="mt-3 font-sans text-[10.5px] uppercase tracking-[0.3em] text-subtext-0">
+                        <p className="mt-3 font-sans text-[10.5px] uppercase tracking-[0.3em] text-subtext">
                             Live, Die, Know.
                         </p>
                     </div>
                     <div className="flex items-end flex-col gap-2">
-                        <p className="font-mono text-[12px] font-light tracking-[0.4em] text-subtext-0">
+                        <p className="font-mono text-[12px] font-light tracking-[0.4em] text-subtext">
                             {toRomanYear(new Date())}
                         </p>
                     </div>
@@ -147,7 +147,7 @@ export const Footer = () => {
 
 const ColumnLabel = ({ children }: { children: ReactNode }) => {
     return (
-        <div className="font-sans text-[10.5px] uppercase tracking-[0.3em] text-subtext-0">
+        <div className="font-sans text-[10.5px] uppercase tracking-[0.3em] text-subtext">
             {children}
         </div>
     );

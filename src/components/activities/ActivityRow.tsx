@@ -36,29 +36,29 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                     <Link
                         to="/activities/$activitySlug"
                         params={{ activitySlug: activity.slug }}
-                        className="font-serif text-[20px] leading-tight whitespace-nowrap hover:text-accent transition-colors"
+                        className="font-serif text-[20px] leading-tight whitespace-nowrap hover:text-info transition-colors"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {activity.name}
                     </Link>
                     {parent && (
-                        <span className="font-serif italic text-[15px] text-subtext-0 overflow-hidden text-ellipsis whitespace-nowrap">
+                        <span className="font-serif italic text-[15px] text-subtext overflow-hidden text-ellipsis whitespace-nowrap">
                             {parent.name}
                         </span>
                     )}
                 </div>
-                <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext-0">
+                <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext">
                     {tracks.length > 0
                         ? tracks.map(({ track }) => track.title).join(" · ")
                         : "—"}
                 </span>
                 <span
-                    className="font-mono text-[12px] tabular-nums text-subtext-1"
+                    className="font-mono text-[12px] tabular-nums text-subtext"
                     title={activity.release.name}
                 >
                     {releasePatchLabel(activity.release)}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext-1 text-right">
+                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
                     {tracks.length}
                 </span>
                 <button
@@ -75,8 +75,8 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                     <PlusIcon
                         size={12}
                         className={
-                            "transition-all group-hover/row:text-accent group-hover/row:-rotate-45 " +
-                            (open ? "text-accent -rotate-45" : "text-subtext-1")
+                            "transition-all group-hover/row:text-info group-hover/row:-rotate-45 " +
+                            (open ? "text-info -rotate-45" : "text-subtext")
                         }
                     />
                 </button>
@@ -95,20 +95,18 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                 <div className="overflow-hidden">
                     <div className="pt-0.5 pl-3 pb-6 pr-12 flex flex-col gap-4">
                         {blurb && (
-                            <p className="text-[16px] text-subtext-1 m-0 max-w-[60ch] font-medium">
+                            <p className="text-[16px] text-subtext m-0 max-w-[60ch] font-medium">
                                 {blurb}
                             </p>
                         )}
 
                         {parent && (
                             <p className="text-[11px] tracking-widest m-0 font-mono">
-                                <span className="text-subtext-1">
-                                    Part of —{" "}
-                                </span>
+                                <span className="text-subtext">Part of — </span>
                                 <Link
                                     to="/activities/$activitySlug"
                                     params={{ activitySlug: parent.slug }}
-                                    className="hover:text-accent transition-colors"
+                                    className="hover:text-info transition-colors"
                                 >
                                     {parent.name}
                                 </Link>
@@ -116,13 +114,13 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                         )}
                         {tracks.length > 0 ? (
                             <div>
-                                <ol className="list-none m-0 p-0 divide-y divide-overlay-0">
+                                <ol className="list-none m-0 p-0 divide-y divide-overlay">
                                     {shown.map(({ track, notes }) => (
                                         <li
                                             key={track.slug}
                                             className="grid grid-cols-[86px_minmax(0,1fr)_auto] gap-x-4 items-center py-2.5"
                                         >
-                                            <span className="font-mono text-xs tracking-wide text-subtext-0">
+                                            <span className="font-mono text-xs tracking-wide text-subtext">
                                                 {trackCode(track)}
                                             </span>
                                             <Link
@@ -130,11 +128,11 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                                                 params={{
                                                     trackSlug: track.slug
                                                 }}
-                                                className="font-serif text-[18px] leading-tight hover:text-accent transition-colors overflow-hidden text-ellipsis whitespace-nowrap"
+                                                className="font-serif text-[18px] leading-tight hover:text-info transition-colors overflow-hidden text-ellipsis whitespace-nowrap"
                                             >
                                                 {track.title}
                                             </Link>
-                                            <span className="italic text-[14.5px] text-subtext-1">
+                                            <span className="italic text-[14.5px] text-subtext">
                                                 {notes.join(" · ")}
                                             </span>
                                         </li>
@@ -150,7 +148,7 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                         <Link
                             to="/activities/$activitySlug"
                             params={{ activitySlug: activity.slug }}
-                            className="self-start uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 hover:text-accent transition-colors flex gap-1 items-center"
+                            className="self-start uppercase font-sans tracking-[0.2em] text-[9px] text-subtext hover:text-info transition-colors flex gap-1 items-center"
                         >
                             <span>
                                 {hidden > 0

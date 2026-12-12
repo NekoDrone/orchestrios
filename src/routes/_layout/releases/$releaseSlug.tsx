@@ -127,13 +127,13 @@ function ReleaseNotFound() {
     return (
         <PageWrapper variant="half">
             <section className="pt-16">
-                <p className="font-light font-sans text-accent uppercase tracking-[0.42em] text-[11px] m-0">
+                <p className="font-light font-sans text-info uppercase tracking-[0.42em] text-[11px] m-0">
                     Release
                 </p>
                 <h1 className="mt-5 font-serif font-normal text-[42px] tracking-wide">
                     Not yet released
                 </h1>
-                <p className="text-[18px] text-subtext-1 max-w-xl">
+                <p className="text-[18px] text-subtext max-w-xl">
                     No release in the songbook goes by that name. Try the{" "}
                     <TextLink to="/releases">full list of releases</TextLink>{" "}
                     instead.

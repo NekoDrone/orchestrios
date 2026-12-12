@@ -42,7 +42,7 @@ export const SearchResult = ({
                 onClick={onClick}
                 className="grid grid-cols-[64px_1fr_auto] gap-3 items-baseline px-3 py-2"
             >
-                <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-subtext-0 truncate">
+                <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-subtext truncate">
                     <MarginLabel hit={hit} />
                 </span>
                 <span className="min-w-0">
@@ -55,12 +55,12 @@ export const SearchResult = ({
                         )}
                     </span>
                     {context && (
-                        <span className="block font-mono text-[10.5px] text-subtext-0 truncate mt-0.5">
+                        <span className="block font-mono text-[10.5px] text-subtext truncate mt-0.5">
                             <ContextLine context={context} />
                         </span>
                     )}
                 </span>
-                <span className="font-mono text-[10.5px] text-subtext-0 whitespace-nowrap">
+                <span className="font-mono text-[10.5px] text-subtext whitespace-nowrap">
                     <TrailingDetail hit={hit} />
                 </span>
             </Link>
@@ -75,11 +75,11 @@ export const SearchResult = ({
             onClick={onClick}
             className="group grid grid-cols-[86px_1fr_auto] gap-4 items-baseline px-3 py-4 transition-colors duration-180 ease-[ease] hover:bg-text/3"
         >
-            <span className="font-mono text-xs tracking-wide uppercase text-subtext-0">
+            <span className="font-mono text-xs tracking-wide uppercase text-subtext">
                 <MarginLabel hit={hit} />
             </span>
             <span className="min-w-0 flex flex-col gap-1">
-                <span className="flex items-center gap-2.5 font-serif text-[22px] leading-tight text-text transition-colors group-hover:text-accent">
+                <span className="flex items-center gap-2.5 font-serif text-[22px] leading-tight text-text transition-colors group-hover:text-info">
                     <Highlight text={doc.title} ranges={titleRanges} />
                     {doc.kind === "track" && doc.meta.hasOrigin && (
                         <span title="Source of a motif">
@@ -87,16 +87,16 @@ export const SearchResult = ({
                         </span>
                     )}
                 </span>
-                <span className="font-mono text-[11.5px] tracking-[0.06em] text-subtext-1">
+                <span className="font-mono text-[11.5px] tracking-[0.06em] text-subtext">
                     <Subtitle hit={hit} />
                 </span>
                 {context && (
-                    <span className="italic text-[15px] text-subtext-1 mt-0.5">
+                    <span className="italic text-[15px] text-subtext mt-0.5">
                         <ContextLine context={context} />
                     </span>
                 )}
             </span>
-            <span className="font-mono text-[11.5px] text-subtext-0 whitespace-nowrap">
+            <span className="font-mono text-[11.5px] text-subtext whitespace-nowrap">
                 <TrailingDetail hit={hit} />
             </span>
         </Link>
@@ -228,7 +228,7 @@ const Joined = ({
     <>
         {items.map((item, i) => (
             <Fragment key={i}>
-                {i > 0 && <span className="text-subtext-0">{separator}</span>}
+                {i > 0 && <span className="text-subtext">{separator}</span>}
                 {"node" in item ? (
                     item.node
                 ) : (
@@ -241,10 +241,10 @@ const Joined = ({
 
 const ContextLine = ({ context }: { context: HitContext }) => (
     <>
-        <span className="not-italic font-mono text-[10px] tracking-[0.18em] uppercase text-subtext-0">
+        <span className="not-italic font-mono text-[10px] tracking-[0.18em] uppercase text-subtext">
             {context.label}
         </span>
-        <span className="text-subtext-0"> — </span>
+        <span className="text-subtext"> — </span>
         <Highlight text={context.text} ranges={context.ranges} />
     </>
 );

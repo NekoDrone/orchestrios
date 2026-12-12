@@ -19,7 +19,7 @@ export const ReleaseMotifs = () => {
                     <div
                         className={
                             MOTIF_ROW_GRID +
-                            " text-[10px] tracking-[0.28em] uppercase pb-[12px] border-b border-text/13 font-mono text-subtext-0 items-baseline"
+                            " text-[10px] tracking-[0.28em] uppercase pb-[12px] border-b border-text/13 font-mono text-subtext items-baseline"
                         }
                         aria-hidden="true"
                     >
@@ -29,7 +29,7 @@ export const ReleaseMotifs = () => {
                         <span className="text-right">Tracks</span>
                         <span />
                     </div>
-                    <ul className="divide-y divide-overlay-0 list-none m-0 p-0">
+                    <ul className="divide-y divide-overlay list-none m-0 p-0">
                         {sources.map((s) => (
                             <MotifRow key={s.motif.slug} summary={s} />
                         ))}

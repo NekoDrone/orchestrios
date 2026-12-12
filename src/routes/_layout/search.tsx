@@ -77,12 +77,12 @@ function RouteComponent() {
                 <h1 className="font-medium text-[42px] tracking-wide">
                     Search
                 </h1>
-                <p className="text-[18px] text-subtext-1 max-w-xl">
+                <p className="text-[18px] text-subtext max-w-xl">
                     Search is fuzzy, and works across multiple categories at the
                     same time.
                 </p>
 
-                <label className="flex items-center gap-3 mt-8 border border-text/13 bg-surface0/50 px-4 py-3.5 transition-colors duration-200 ease-[ease] focus-within:border-accent/40">
+                <label className="flex items-center gap-3 mt-8 border border-text/13 bg-surface-alt/50 px-4 py-3.5 transition-colors duration-200 ease-[ease] focus-within:border-info/40">
                     <Diamond filled={draft !== ""} size={7} />
                     <input
                         className="flex-1 min-w-0 bg-transparent border-0 outline-0 text-text font-serif text-[22px] placeholder:text-text/40"
@@ -160,12 +160,12 @@ const KindFilter = ({
         className={
             "appearance-none bg-transparent border font-sans text-[11px] tracking-[0.24em] uppercase px-4 py-2.5 inline-flex items-center gap-2.5 transition-colors duration-200 ease-[ease] disabled:opacity-40 disabled:cursor-default " +
             (active
-                ? "border-accent/60 text-accent"
-                : "border-text/13 text-text/70 enabled:hover:border-accent/40 enabled:hover:text-text")
+                ? "border-info/60 text-info"
+                : "border-text/13 text-text/70 enabled:hover:border-info/40 enabled:hover:text-text")
         }
     >
         {label}
-        <span className="font-mono text-[11px] tracking-normal text-subtext-0">
+        <span className="font-mono text-[11px] tracking-normal text-subtext">
             {count}
         </span>
     </button>
@@ -190,8 +190,8 @@ const ResultGroup = ({
             <h2 className="font-medium text-2xl m-0">
                 {SEARCH_KIND_LABEL[kind].plural}
             </h2>
-            <span className="flex-1 h-px bg-overlay-0" />
-            <span className="text-subtext-1">
+            <span className="flex-1 h-px bg-overlay" />
+            <span className="text-subtext">
                 {hits.length} {hits.length === 1 ? "result" : "results"}
             </span>
         </header>
@@ -200,7 +200,7 @@ const ResultGroup = ({
 );
 
 const ResultList = ({ hits }: { hits: Array<SongbookHit> }) => (
-    <ul className="list-none m-0 p-0 divide-y divide-overlay-0">
+    <ul className="list-none m-0 p-0 divide-y divide-overlay">
         {hits.map((hit) => (
             <li key={hit.doc.id}>
                 <SearchResult hit={hit} variant="full" />
@@ -216,7 +216,7 @@ const NoResults = ({
     query: string;
     filtered: boolean;
 }) => (
-    <div className="text-[18px] text-subtext-1">
+    <div className="text-[18px] text-subtext">
         <p className="m-0 italic">
             {filtered
                 ? `Nothing of that kind matches “${query}”.`

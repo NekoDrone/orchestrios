@@ -46,7 +46,7 @@ export const Header = () => {
     const [showDropdown, setShowDropdown] = useState(false);
 
     return (
-        <header className="flex max-w-full items-center gap-9 border-b border-overlay-1 px-7 py-5">
+        <header className="flex max-w-full items-center gap-9 border-b border-overlay px-7 py-5">
             <Link
                 to="/"
                 className="font-sans text-[13px] uppercase tracking-[0.34em] text-info"
@@ -65,7 +65,7 @@ export const Header = () => {
                                 to={item.href}
                                 preload="intent"
                                 preloadIntentProximity={30}
-                                className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext-1 transition-colors duration-200 hover:text-accent"
+                                className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext transition-colors duration-200 hover:text-info"
                             >
                                 {item.label}
                             </Link>
@@ -73,11 +73,11 @@ export const Header = () => {
                     ) : (
                         <DropdownModal
                             buttonComponent={
-                                <div className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext-1 transition-colors duration-200 hover:text-accent">
+                                <div className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext transition-colors duration-200 hover:text-info">
                                     {item.label}
                                 </div>
                             }
-                            className="flex flex-col gap-3 bg-surface0 border-overlay-1 border p-3 mt-2 ml-1"
+                            className="flex flex-col gap-3 bg-surface-alt border-overlay border p-3 mt-2 ml-1"
                             key={item.label}
                             showDropdownState={showDropdown}
                             setShowDropdownState={setShowDropdown}
@@ -85,7 +85,7 @@ export const Header = () => {
                             {item.dropdownItems.map((dropdownItem) => (
                                 <Link
                                     to={dropdownItem.href}
-                                    className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext-1 transition-colors duration-200 hover:text-accent"
+                                    className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext transition-colors duration-200 hover:text-info"
                                     onClick={() => setShowDropdown(false)}
                                     key={dropdownItem.label}
                                 >
@@ -101,7 +101,7 @@ export const Header = () => {
             <Link
                 to="/search"
                 aria-label="Search the songbook"
-                className="text-subtext-1 transition-colors duration-200 hover:text-accent md:hidden"
+                className="text-subtext transition-colors duration-200 hover:text-info md:hidden"
             >
                 <MagnifyingGlassIcon size={16} />
             </Link>

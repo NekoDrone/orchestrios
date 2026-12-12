@@ -180,13 +180,13 @@ export const SongbookSearch = ({
     return (
         <div ref={containerRef} className={`relative ${className}`}>
             <label
-                className={`flex items-center gap-2.5 border border-overlay-1 transition-colors duration-200 focus-within:border-accent/40 ${styles.field}`}
+                className={`flex items-center gap-2.5 border border-overlay transition-colors duration-200 focus-within:border-info/40 ${styles.field}`}
             >
                 {!shortcuts && (
                     <MagnifyingGlassIcon
                         aria-hidden
                         size={14}
-                        className="shrink-0 text-subtext-0"
+                        className="shrink-0 text-subtext"
                     />
                 )}
                 <input
@@ -201,7 +201,7 @@ export const SongbookSearch = ({
                     aria-activedescendant={open ? optionId(active) : undefined}
                     autoComplete="off"
                     spellCheck={false}
-                    className={`bg-transparent font-mono font-light text-text outline-none placeholder:text-subtext-0 ${styles.input}`}
+                    className={`bg-transparent font-mono font-light text-text outline-none placeholder:text-subtext ${styles.input}`}
                     value={query}
                     onChange={(e) => {
                         setQuery(e.target.value);
@@ -217,7 +217,7 @@ export const SongbookSearch = ({
                     onKeyDown={onKeyDown}
                 />
                 {shortcuts && (
-                    <kbd className="border border-overlay-1 px-1.5 font-mono text-[10px] text-subtext-0 whitespace-nowrap">
+                    <kbd className="border border-overlay px-1.5 font-mono text-[10px] text-subtext whitespace-nowrap">
                         {shortcut}
                     </kbd>
                 )}
@@ -233,10 +233,10 @@ export const SongbookSearch = ({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.1, ease: "easeOut" }}
-                        className={`absolute top-full z-50 mt-2 max-h-[min(70vh,640px)] overflow-y-auto border border-overlay-1 bg-surface0 text-left shadow-xl ${styles.listbox}`}
+                        className={`absolute top-full z-50 mt-2 max-h-[min(70vh,640px)] overflow-y-auto border border-overlay bg-surface-alt text-left shadow-xl ${styles.listbox}`}
                     >
                         {groups.length === 0 && (
-                            <p className="m-0 px-4 py-5 italic text-[16px] text-subtext-1">
+                            <p className="m-0 px-4 py-5 italic text-[16px] text-subtext">
                                 No matches for “{deferredQuery.trim()}”.
                             </p>
                         )}
@@ -246,17 +246,17 @@ export const SongbookSearch = ({
                                 key={group.kind}
                                 role="group"
                                 aria-labelledby={`${id}-${group.kind}`}
-                                className="py-1.5 border-b border-overlay-0"
+                                className="py-1.5 border-b border-overlay"
                             >
                                 <div
                                     id={`${id}-${group.kind}`}
-                                    className="flex justify-between px-3 pt-1.5 pb-1 font-sans text-[10px] font-light uppercase tracking-[0.28em] text-accent"
+                                    className="flex justify-between px-3 pt-1.5 pb-1 font-sans text-[10px] font-light uppercase tracking-[0.28em] text-info"
                                 >
                                     <span>
                                         {SEARCH_KIND_LABEL[group.kind].plural}
                                     </span>
                                     {group.hits.length > group.shown.length && (
-                                        <span className="font-mono tracking-normal text-subtext-0 normal-case">
+                                        <span className="font-mono tracking-normal text-subtext normal-case">
                                             {group.shown.length} of{" "}
                                             {group.hits.length}
                                         </span>
@@ -307,7 +307,7 @@ export const SongbookSearch = ({
                                 search={{ q: query }}
                                 tabIndex={-1}
                                 onClick={close}
-                                className="flex items-center justify-between px-3 py-2.5 font-sans text-[11px] font-light uppercase tracking-[0.24em] text-subtext-1 hover:text-accent"
+                                className="flex items-center justify-between px-3 py-2.5 font-sans text-[11px] font-light uppercase tracking-[0.24em] text-subtext hover:text-info"
                             >
                                 <span className="flex items-center gap-2">
                                     {hits.length === 0
@@ -315,7 +315,7 @@ export const SongbookSearch = ({
                                         : `See all ${hits.length} ${hits.length === 1 ? "result" : "results"}`}
                                     <ArrowRightIcon size={10} />
                                 </span>
-                                <span className="hidden font-mono text-[10px] tracking-normal normal-case text-subtext-0 sm:inline">
+                                <span className="hidden font-mono text-[10px] tracking-normal normal-case text-subtext sm:inline">
                                     ↑↓ move · ↵ open · ⇧↵ all
                                 </span>
                             </Link>

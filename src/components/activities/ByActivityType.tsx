@@ -43,7 +43,7 @@ export const ByActivityType = ({
             </ReleaseSectionHeader>
 
             <CollapsibleBody id={bodyId} expanded={expanded}>
-                <ul className="divide-y divide-overlay-0 list-none m-0 p-0">
+                <ul className="divide-y divide-overlay list-none m-0 p-0">
                     {activities.map((s) => (
                         <ActivityRow key={s.activity.slug} summary={s} />
                     ))}

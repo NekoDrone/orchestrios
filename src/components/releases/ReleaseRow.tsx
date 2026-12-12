@@ -26,32 +26,32 @@ export const ReleaseRow = ({ summary }: { summary: ReleaseSummary }) => {
                 }
                 onClick={toggle}
             >
-                <span className="font-mono text-[13px] tabular-nums text-accent">
+                <span className="font-mono text-[13px] tabular-nums text-info">
                     {releasePatchLabel(release)}
                 </span>
                 <div className="flex items-center gap-3 min-w-0">
                     <Link
                         to="/releases/$releaseSlug"
                         params={{ releaseSlug: release.slug }}
-                        className="font-serif text-[20px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis hover:text-accent transition-colors"
+                        className="font-serif text-[20px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis hover:text-info transition-colors"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {release.name}
                     </Link>
-                    <span className="font-mono text-[11px] tracking-[0.18em] text-subtext-0">
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-subtext">
                         {release.shorthand}
                     </span>
                 </div>
-                <span className="font-mono text-[12px] tabular-nums text-subtext-1">
+                <span className="font-mono text-[12px] tabular-nums text-subtext">
                     {release.year}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext-1 text-right">
+                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
                     {tracks.length}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext-1 text-right">
+                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
                     {sources.length}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext-1 text-right">
+                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
                     {activities.length}
                 </span>
                 <button
@@ -68,8 +68,8 @@ export const ReleaseRow = ({ summary }: { summary: ReleaseSummary }) => {
                     <PlusIcon
                         size={12}
                         className={
-                            "transition-all group-hover/row:text-accent group-hover/row:-rotate-45 " +
-                            (open ? "text-accent -rotate-45" : "text-subtext-1")
+                            "transition-all group-hover/row:text-info group-hover/row:-rotate-45 " +
+                            (open ? "text-info -rotate-45" : "text-subtext")
                         }
                     />
                 </button>
@@ -93,7 +93,7 @@ export const ReleaseRow = ({ summary }: { summary: ReleaseSummary }) => {
                                 yet.
                             </p>
                         ) : (
-                            <p className="text-[16px] text-subtext-1 m-0 font-medium">
+                            <p className="text-[16px] text-subtext m-0 font-medium">
                                 {tracks.length}{" "}
                                 {tracks.length === 1 ? "track" : "tracks"}
                                 {jingles.length > 0 &&
@@ -102,7 +102,7 @@ export const ReleaseRow = ({ summary }: { summary: ReleaseSummary }) => {
                             </p>
                         )}
 
-                        <p className="text-[11px] tracking-widest m-0 font-mono text-subtext-1">
+                        <p className="text-[11px] tracking-widest m-0 font-mono text-subtext">
                             {sources.length}{" "}
                             {sources.length === 1
                                 ? "motif origin"
@@ -117,7 +117,7 @@ export const ReleaseRow = ({ summary }: { summary: ReleaseSummary }) => {
                             <Link
                                 to="/tracks"
                                 hash={releaseSectionId(release.slug)}
-                                className="self-start uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 hover:text-accent transition-colors flex gap-1 items-center"
+                                className="self-start uppercase font-sans tracking-[0.2em] text-[9px] text-subtext hover:text-info transition-colors flex gap-1 items-center"
                             >
                                 <span>See tracks</span>
                                 <ArrowRightIcon size={12} />

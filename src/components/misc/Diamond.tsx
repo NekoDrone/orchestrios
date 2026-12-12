@@ -13,13 +13,13 @@ export const Diamond = ({
         <span
             aria-hidden="true"
             className={
-                "relative inline-block align-middle border border-solid border-accent rounded-[1px] " +
+                "relative inline-block align-middle border border-solid border-info rounded-[1px] " +
                 className
             }
             style={{ width: size, height: size, rotate: "45deg" }}
         >
             <motion.span
-                className="absolute inset-0 bg-accent rounded-[0.5px]"
+                className="absolute inset-0 bg-info rounded-[0.5px]"
                 initial={false}
                 animate={{ scale: filled ? 1 : 0, opacity: filled ? 1 : 0 }}
                 transition={{

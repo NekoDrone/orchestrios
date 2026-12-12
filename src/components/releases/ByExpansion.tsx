@@ -36,7 +36,7 @@ export const ByExpansion = ({
             </ReleaseSectionHeader>
 
             <CollapsibleBody id={bodyId} expanded={expanded}>
-                <ul className="divide-y divide-overlay-0 list-none m-0 p-0">
+                <ul className="divide-y divide-overlay list-none m-0 p-0">
                     {releases.map((s) => (
                         <ReleaseRow key={s.release.slug} summary={s} />
                     ))}

@@ -16,7 +16,7 @@ export const ActivityChildren = () => {
             <div
                 className={
                     ROW_GRID +
-                    " pb-3 border-b border-text/13 font-mono text-[10px] uppercase tracking-[0.28em] text-subtext-0 items-baseline"
+                    " pb-3 border-b border-text/13 font-mono text-[10px] uppercase tracking-[0.28em] text-subtext items-baseline"
                 }
                 aria-hidden="true"
             >
@@ -25,7 +25,7 @@ export const ActivityChildren = () => {
                 <span className="hidden md:block">Patch</span>
                 <span className="text-right">Tracks</span>
             </div>
-            <ol className="list-none m-0 p-0 divide-y divide-overlay-0">
+            <ol className="list-none m-0 p-0 divide-y divide-overlay">
                 {children.map((child) => (
                     <Row key={child.activity.slug} child={child} />
                 ))}
@@ -46,26 +46,26 @@ const Row = ({ child: { activity, trackCount } }: { child: ActivityChild }) => {
                 <Link
                     to="/activities/$activitySlug"
                     params={{ activitySlug: activity.slug }}
-                    className="font-serif text-[20px] leading-tight hover:text-accent transition-colors"
+                    className="font-serif text-[20px] leading-tight hover:text-info transition-colors"
                 >
                     {activity.name}
                 </Link>
                 {blurb && (
-                    <span className="italic text-[15px] text-subtext-1">
+                    <span className="italic text-[15px] text-subtext">
                         {blurb}
                     </span>
                 )}
             </div>
-            <span className="hidden md:block font-mono text-[11px] uppercase tracking-[0.2em] text-subtext-0">
+            <span className="hidden md:block font-mono text-[11px] uppercase tracking-[0.2em] text-subtext">
                 {ACTIVITY_TYPE_LABEL[activity.type]}
             </span>
             <span
-                className="hidden md:block font-mono text-[12px] tabular-nums text-subtext-1"
+                className="hidden md:block font-mono text-[12px] tabular-nums text-subtext"
                 title={activity.release.name}
             >
                 {releasePatchLabel(activity.release)}
             </span>
-            <span className="font-mono text-[12px] tabular-nums text-subtext-1 text-right">
+            <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
                 {trackCount}
             </span>
         </li>

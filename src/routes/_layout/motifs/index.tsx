@@ -81,18 +81,18 @@ function RouteComponent() {
     return (
         <PageWrapper variant="half">
             <section className="pt-8 max-w-[1080px]">
-                <p className="font-light font-sans text-accent uppercase tracking-[0.42em] text-[11px] m-0">
+                <p className="font-light font-sans text-info uppercase tracking-[0.42em] text-[11px] m-0">
                     Sorted by
                 </p>
                 <h1 className="font-medium text-[42px] tracking-wide">
                     Motifs
                 </h1>
-                <div className="text-[18px] text-subtext-1 max-w-xl flex flex-col gap-2">
+                <div className="text-[18px] text-subtext max-w-xl flex flex-col gap-2">
                     <p className="m-0">
                         {total === 1 ? "There is" : "There are"}{" "}
                         <CountUp
                             to={total}
-                            className="text-accent-alt underline"
+                            className="text-info underline"
                             duration={1}
                             startOnView={false}
                         />{" "}
@@ -127,7 +127,7 @@ function RouteComponent() {
                     <div
                         className={
                             MOTIF_ROW_GRID +
-                            " text-[10px] tracking-[0.28em] uppercase pb-[12px] border-b border-text/13 font-mono text-subtext-0 items-baseline mb-6"
+                            " text-[10px] tracking-[0.28em] uppercase pb-[12px] border-b border-text/13 font-mono text-subtext items-baseline mb-6"
                         }
                         aria-hidden="true"
                     >
@@ -138,7 +138,7 @@ function RouteComponent() {
                         <span />
                     </div>
                     {motifsCount === 0 ? (
-                        <p className="italic text-[17px] text-subtext-1 pl-3">
+                        <p className="italic text-[17px] text-subtext pl-3">
                             No motif answers to “{deferredQuery.trim()}”.
                         </p>
                     ) : sections ? (
@@ -159,7 +159,7 @@ function RouteComponent() {
                     ) : (
                         <motion.ul
                             key={sortStrategy}
-                            className="divide-y divide-overlay-0 list-none m-0 p-0"
+                            className="divide-y divide-overlay list-none m-0 p-0"
                             initial={{ opacity: 0, y: -12 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.2, ease: "easeOut" }}

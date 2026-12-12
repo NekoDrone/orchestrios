@@ -68,17 +68,17 @@ function RouteComponent() {
                         aria-label={`Motif, source ${trackCode(origin.track)}: ${origin.track.title}`}
                         className={`group ${EYEBROW}`}
                     >
-                        <span className="text-accent">Motif</span>
+                        <span className="text-info">Motif</span>
                         <Diamond filled size={5} />
-                        <span className="text-subtext-0 tracking-[0.24em] transition-colors group-hover:text-accent-alt group-focus-visible:text-accent-alt">
+                        <span className="text-subtext tracking-[0.24em] transition-colors group-hover:text-info group-focus-visible:text-info">
                             Source · {trackCode(origin.track)}
                         </span>
                     </Link>
                 ) : (
                     <div className={EYEBROW}>
-                        <span className="text-accent">Motif</span>
+                        <span className="text-info">Motif</span>
                         <Diamond filled size={5} />
-                        <span className="text-subtext-0 tracking-[0.24em]">
+                        <span className="text-subtext tracking-[0.24em]">
                             Source unknown
                         </span>
                     </div>
@@ -87,9 +87,9 @@ function RouteComponent() {
                     {motif.name}
                 </h1>
                 {motif.aka.length > 0 && (
-                    <p className="mt-3 mb-0 font-serif italic text-[20px] text-subtext-0">
+                    <p className="mt-3 mb-0 font-serif italic text-[20px] text-subtext">
                         also known as{" "}
-                        <span className="text-subtext-1">
+                        <span className="text-subtext">
                             {motif.aka.join(", ")}
                         </span>
                     </p>
@@ -97,13 +97,13 @@ function RouteComponent() {
 
                 <div className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-[minmax(0,1fr)_240px]">
                     <div className="flex flex-col gap-4 max-w-[60ch]">
-                        <p className="m-0 text-[20px] leading-relaxed text-subtext-1">
+                        <p className="m-0 text-[20px] leading-relaxed text-subtext">
                             {motif.description}
                         </p>
                         {notesParagraphs.map((paragraph, i) => (
                             <p
                                 key={i}
-                                className="m-0 text-[17px] leading-relaxed text-subtext-1/85"
+                                className="m-0 text-[17px] leading-relaxed text-subtext/85"
                             >
                                 {paragraph}
                             </p>
@@ -158,13 +158,13 @@ function MotifNotFound() {
     return (
         <PageWrapper variant="half">
             <section className="pt-16">
-                <p className="font-light font-sans text-accent uppercase tracking-[0.42em] text-[11px] m-0">
+                <p className="font-light font-sans text-info uppercase tracking-[0.42em] text-[11px] m-0">
                     Motif
                 </p>
                 <h1 className="mt-5 font-serif font-normal text-[42px] tracking-wide">
                     Nothing heard here
                 </h1>
-                <p className="text-[18px] text-subtext-1 max-w-xl">
+                <p className="text-[18px] text-subtext max-w-xl">
                     No motif in the songbook goes by that name. Try the{" "}
                     <TextLink to="/motifs">full list of motifs</TextLink>{" "}
                     instead.

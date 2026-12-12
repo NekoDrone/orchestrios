@@ -74,12 +74,12 @@ function RouteComponent() {
                 <div className={EYEBROW}>
                     <Link
                         to="/activities"
-                        className="text-accent hover:text-accent-alt focus-visible:text-accent-alt transition-colors"
+                        className="text-info hover:text-text focus-visible:text-text transition-colors"
                     >
                         Activity
                     </Link>
                     <Diamond filled size={5} />
-                    <span className="text-subtext-0 tracking-[0.24em]">
+                    <span className="text-subtext tracking-[0.24em]">
                         {ACTIVITY_TYPE_LABEL[activity.type]} ·{" "}
                         {releasePatchLabel(release)}
                     </span>
@@ -89,7 +89,7 @@ function RouteComponent() {
                             <Link
                                 to="/activities/$activitySlug"
                                 params={{ activitySlug: parent.slug }}
-                                className="text-subtext-0 tracking-[0.24em] hover:text-accent-alt focus-visible:text-accent-alt transition-colors"
+                                className="text-subtext tracking-[0.24em] hover:text-info focus-visible:text-info transition-colors"
                             >
                                 Part of {parent.name}
                             </Link>
@@ -100,7 +100,7 @@ function RouteComponent() {
                     {activity.name}
                 </h1>
                 {activity.flavorText && (
-                    <p className="mt-3 mb-0 font-serif italic text-[20px] text-subtext-1 max-w-[60ch]">
+                    <p className="mt-3 mb-0 font-serif italic text-[20px] text-subtext max-w-[60ch]">
                         {activity.flavorText}
                     </p>
                 )}
@@ -108,14 +108,14 @@ function RouteComponent() {
                 <div className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-[minmax(0,1fr)_240px]">
                     <div className="flex flex-col gap-4 max-w-[60ch]">
                         {activity.description && (
-                            <p className="m-0 text-[20px] leading-relaxed text-subtext-1">
+                            <p className="m-0 text-[20px] leading-relaxed text-subtext">
                                 {activity.description}
                             </p>
                         )}
                         {notesParagraphs.map((paragraph, i) => (
                             <p
                                 key={i}
-                                className="m-0 text-[17px] leading-relaxed text-subtext-1/85"
+                                className="m-0 text-[17px] leading-relaxed text-subtext/85"
                             >
                                 {paragraph}
                             </p>
@@ -124,7 +124,7 @@ function RouteComponent() {
                             notesParagraphs.length === 0 && (
                                 <SubmitChangeCallout
                                     prompt="Know it well?"
-                                    className="m-0 italic text-[17px] text-subtext-0"
+                                    className="m-0 italic text-[17px] text-subtext"
                                 >
                                     Nothing has been written about{" "}
                                     {activity.name} yet.
@@ -180,13 +180,13 @@ function ActivityNotFound() {
     return (
         <PageWrapper variant="half">
             <section className="pt-16">
-                <p className="font-light font-sans text-accent uppercase tracking-[0.42em] text-[11px] m-0">
+                <p className="font-light font-sans text-info uppercase tracking-[0.42em] text-[11px] m-0">
                     Activity
                 </p>
                 <h1 className="mt-5 font-serif font-normal text-[42px] tracking-wide">
                     Nothing plays here
                 </h1>
-                <p className="text-[18px] text-subtext-1 max-w-xl">
+                <p className="text-[18px] text-subtext max-w-xl">
                     No activity in the songbook goes by that name. Try the{" "}
                     <TextLink to="/activities">
                         full list of activities

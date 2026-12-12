@@ -26,7 +26,7 @@ const TextLinkAnchor = ({
             whileHover="hover"
             whileFocus="hover"
             className={
-                "relative inline-block text-info transition-colors duration-200 hover:text-accent-alt focus-visible:text-accent-alt " +
+                "relative inline-block text-info transition-colors duration-200 hover:text-text focus-visible:text-text " +
                 className
             }
         >

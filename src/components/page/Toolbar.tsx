@@ -49,7 +49,7 @@ export const Toolbar = <S extends string>({
     return (
         <div className="flex items-center flex-wrap mt-8 gap-4 justify-between">
             <div className="flex items-center flex-wrap gap-4">
-                <label className="flex items-center border border-text/13 bg-surface0/50 px-[14px] py-[11px] transition-colors duration-200 ease-[ease] focus-within:border-accent/40">
+                <label className="flex items-center border border-text/13 bg-surface-alt/50 px-[14px] py-[11px] transition-colors duration-200 ease-[ease] focus-within:border-info/40">
                     <input
                         className="bg-transparent border-0 outline-0 text-text font-mono font-light text-[12.5px] w-[330px] max-w-[60vw] placeholder:text-text/50"
                         type="search"
@@ -62,8 +62,8 @@ export const Toolbar = <S extends string>({
                 {setOriginsOnly && (
                     <button
                         className={
-                            "appearance-none bg-transparent border border-text/13 text-text/70 font-sans font-normal text-[11px] tracking-[0.24em] uppercase px-[18px] py-[12px] inline-flex items-center gap-[10px] transition-colors duration-200 ease-[ease] hover:border-accent/40 hover:text-text" +
-                            (originsOnly ? " border-accent text-accent" : "")
+                            "appearance-none bg-transparent border border-text/13 text-text/70 font-sans font-normal text-[11px] tracking-[0.24em] uppercase px-[18px] py-[12px] inline-flex items-center gap-[10px] transition-colors duration-200 ease-[ease] hover:border-info/40 hover:text-text" +
+                            (originsOnly ? " border-info text-info" : "")
                         }
                         aria-pressed={originsOnly}
                         onClick={() => setOriginsOnly(!originsOnly)}
@@ -75,19 +75,19 @@ export const Toolbar = <S extends string>({
                     buttonComponent={
                         <div
                             role="button"
-                            className="appearance-none bg-transparent border border-text/13 text-text/70 font-sans font-normal text-[11px] tracking-[0.24em] uppercase px-[18px] py-[12px] inline-flex items-center gap-[10px] transition-colors duration-200 ease-[ease] hover:border-accent/40 hover:text-text"
+                            className="appearance-none bg-transparent border border-text/13 text-text/70 font-sans font-normal text-[11px] tracking-[0.24em] uppercase px-[18px] py-[12px] inline-flex items-center gap-[10px] transition-colors duration-200 ease-[ease] hover:border-info/40 hover:text-text"
                         >
                             Sorted by {sortStrategy} <CaretDownIcon />
                         </div>
                     }
-                    className="flex flex-col gap-3 bg-base border-overlay-1 border p-3 mt-2 ml-1 items-start"
+                    className="flex flex-col gap-3 bg-surface border-overlay border p-3 mt-2 ml-1 items-start"
                     showDropdownState={showSortDropdown}
                     setShowDropdownState={setShowSortDropdown}
                 >
                     {sortOptions.map((strategy) => (
                         <div
                             role="button"
-                            className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext-1 transition-colors duration-200 hover:text-accent"
+                            className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext transition-colors duration-200 hover:text-info"
                             onClick={() => {
                                 setSortStrategy(strategy);
                                 setShowSortDropdown(false);
@@ -104,8 +104,8 @@ export const Toolbar = <S extends string>({
                         (query !== "" ||
                         originsOnly ||
                         sortStrategy !== defaultSort
-                            ? "text-subtext-1  hover:text-accent"
-                            : "text-subtext-0")
+                            ? "text-subtext hover:text-info"
+                            : "text-overlay-alt")
                     }
                     onClick={() => {
                         setQuery("");
@@ -125,7 +125,7 @@ export const Toolbar = <S extends string>({
                             exit={{ opacity: 0, x: 24 }}
                             transition={{ duration: 0.1, ease: "easeOut" }}
                         >
-                            <p className="text-subtext-1 italic">
+                            <p className="text-subtext italic">
                                 {numberFound}{" "}
                                 {numberFound === 1
                                     ? noun.singular

@@ -28,13 +28,13 @@ export const MotifPositionBar = ({
     return (
         <div aria-hidden className={"relative " + className}>
             <div className={"relative " + (detailed ? "h-6" : "h-3")}>
-                <span className="absolute inset-x-0 top-1/2 h-px bg-overlay-0" />
-                <span className="absolute left-0 top-1/2 h-2 w-px -translate-y-1/2 bg-overlay-1" />
-                <span className="absolute right-0 top-1/2 h-2 w-px -translate-y-1/2 bg-overlay-1" />
+                <span className="absolute inset-x-0 top-1/2 h-px bg-overlay" />
+                <span className="absolute left-0 top-1/2 h-2 w-px -translate-y-1/2 bg-overlay" />
+                <span className="absolute right-0 top-1/2 h-2 w-px -translate-y-1/2 bg-overlay" />
                 {minutes.map((t) => (
                     <span
                         key={t}
-                        className="absolute top-1/2 h-1.5 w-px -translate-y-1/2 bg-overlay-1"
+                        className="absolute top-1/2 h-1.5 w-px -translate-y-1/2 bg-overlay"
                         style={{ left: pct(t) }}
                     />
                 ))}
@@ -48,11 +48,11 @@ export const MotifPositionBar = ({
                         }}
                     >
                         {end !== undefined && (
-                            <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-linear-to-r from-accent to-accent/40 shadow-[0_0_6px_var(--color-info)]" />
+                            <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-linear-to-r from-info to-info/40 shadow-[0_0_6px_var(--color-info)]" />
                         )}
                         <span
                             className={
-                                "absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-accent " +
+                                "absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-info " +
                                 (detailed ? "size-[9px]" : "size-[6px]")
                             }
                         />
@@ -60,7 +60,7 @@ export const MotifPositionBar = ({
                 ))}
             </div>
             {detailed && (
-                <div className="relative h-5 font-mono text-[10px] tabular-nums text-subtext-0">
+                <div className="relative h-5 font-mono text-[10px] tabular-nums text-subtext">
                     <span className="absolute left-0 top-1">0:00</span>
                     {/* Minutes too close to either end would crowd its label. */}
                     {minutes

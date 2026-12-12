@@ -30,21 +30,21 @@ export const MotifAppearances = () => {
                         return (
                             <div key={release.slug}>
                                 <header className="flex items-baseline gap-4 pb-3 border-b border-text/13">
-                                    <span className="font-mono text-[13px] text-accent w-12 shrink-0">
+                                    <span className="font-mono text-[13px] text-info w-12 shrink-0">
                                         {releasePatchLabel(release)}
                                     </span>
                                     <h3 className="m-0 font-serif font-medium text-[22px]">
                                         {release.name}
                                     </h3>
                                     <span className="flex-1" />
-                                    <span className="font-serif italic text-[15px] text-subtext-0">
+                                    <span className="font-serif italic text-[15px] text-subtext">
                                         {group.length}{" "}
                                         {group.length === 1
                                             ? "track"
                                             : "tracks"}
                                     </span>
                                 </header>
-                                <ol className="list-none m-0 p-0 divide-y divide-overlay-0">
+                                <ol className="list-none m-0 p-0 divide-y divide-overlay">
                                     {group.map((a) => (
                                         <Row
                                             key={a.track.slug}
@@ -70,23 +70,23 @@ const Row = ({
         className={
             "grid grid-cols-[72px_minmax(0,1fr)_auto] md:grid-cols-[72px_minmax(0,1fr)_180px_auto] gap-x-5 gap-y-1 items-center py-3 pl-2 -ml-2" +
             (entry.origin
-                ? " bg-linear-to-r from-accent/6 to-transparent to-60%"
+                ? " bg-linear-to-r from-info/6 to-transparent to-60%"
                 : "")
         }
     >
-        <span className="font-mono text-xs tracking-wide text-subtext-0">
+        <span className="font-mono text-xs tracking-wide text-subtext">
             {trackCode(track)}
         </span>
         <div className="flex items-baseline gap-3 min-w-0">
             <Link
                 to="/tracks/$trackSlug"
                 params={{ trackSlug: track.slug }}
-                className="font-serif text-[19px] leading-tight hover:text-accent transition-colors overflow-hidden text-ellipsis whitespace-nowrap"
+                className="font-serif text-[19px] leading-tight hover:text-info transition-colors overflow-hidden text-ellipsis whitespace-nowrap"
             >
                 {track.title}
             </Link>
             {entry.origin && (
-                <span className="text-[9.5px] tracking-[0.26em] uppercase font-mono text-accent">
+                <span className="text-[9.5px] tracking-[0.26em] uppercase font-mono text-info">
                     source
                 </span>
             )}
@@ -103,7 +103,7 @@ const Row = ({
                     <Stamp seconds={start} />
                     {end !== undefined && (
                         <>
-                            <span className="h-px w-2 bg-overlay-0" />
+                            <span className="h-px w-2 bg-overlay" />
                             <Stamp seconds={end} />
                         </>
                     )}
@@ -111,7 +111,7 @@ const Row = ({
             ))}
             {entry.at.length > 1 && (
                 <span
-                    className="font-mono text-[10.5px] text-subtext-0"
+                    className="font-mono text-[10.5px] text-subtext"
                     title={`Heard ${entry.at.length} times in this track`}
                 >
                     +{entry.at.length - 1}
@@ -119,7 +119,7 @@ const Row = ({
             )}
         </span>
         {entry.note && (
-            <span className="col-start-2 col-span-full italic text-[15px] text-subtext-1">
+            <span className="col-start-2 col-span-full italic text-[15px] text-subtext">
                 {entry.note}
             </span>
         )}
@@ -127,7 +127,7 @@ const Row = ({
 );
 
 const Stamp = ({ seconds }: { seconds: number }) => (
-    <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext-1">
+    <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext">
         {secondsToMinSecondsString(seconds)}
     </span>
 );

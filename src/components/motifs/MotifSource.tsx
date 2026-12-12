@@ -42,25 +42,25 @@ const SourcePlate = ({ track, entry }: MotifAppearance) => {
         <div className="relative isolate grid gap-x-12 gap-y-8 md:grid-cols-[180px_minmax(0,1fr)] bg-surface/40 px-8 py-9">
             <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 -z-10 bg-radial-[ellipse_26%_55%_at_12%_50%] from-accent/4 to-transparent"
+                className="pointer-events-none absolute inset-0 -z-10 bg-radial-[ellipse_26%_55%_at_12%_50%] from-info/4 to-transparent"
             />
 
             <div className="flex flex-col items-center justify-center gap-5">
                 <Crystal height={84} />
-                <span className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent">
+                <span className="font-mono text-[10px] uppercase tracking-[0.36em] text-info">
                     Source
                 </span>
             </div>
 
             <div className="flex flex-col gap-3 min-w-0">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-subtext-0">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-subtext">
                     {trackCode(track)} · {releasePatchLabel(track.release)}{" "}
                     {track.release.name}
                 </span>
                 <Link
                     to="/tracks/$trackSlug"
                     params={{ trackSlug: track.slug }}
-                    className="self-start font-serif text-[36px] leading-tight hover:text-accent transition-colors"
+                    className="self-start font-serif text-[36px] leading-tight hover:text-info transition-colors"
                 >
                     {track.title}
                 </Link>
@@ -69,12 +69,10 @@ const SourcePlate = ({ track, entry }: MotifAppearance) => {
                         {credits.map(({ label, people }, i) => (
                             <span key={label}>
                                 {i > 0 && (
-                                    <span className="text-subtext-0 px-2">
-                                        ·
-                                    </span>
+                                    <span className="text-subtext px-2">·</span>
                                 )}
-                                <span className="text-subtext-0">{label}</span>{" "}
-                                <span className="italic text-subtext-1">
+                                <span className="text-subtext">{label}</span>{" "}
+                                <span className="italic text-subtext">
                                     {joinAmpersand(people)}
                                 </span>
                             </span>
@@ -82,15 +80,15 @@ const SourcePlate = ({ track, entry }: MotifAppearance) => {
                     </p>
                 )}
                 {entry.note && (
-                    <p className="m-0 italic text-[17px] text-subtext-1">
+                    <p className="m-0 italic text-[17px] text-subtext">
                         {entry.note}
                     </p>
                 )}
 
                 <div className="mt-4">
-                    <p className="m-0 mb-2 font-mono text-[10px] uppercase tracking-[0.28em] text-subtext-0">
+                    <p className="m-0 mb-2 font-mono text-[10px] uppercase tracking-[0.28em] text-subtext">
                         Stated at{" "}
-                        <span className="text-subtext-1 tracking-[0.12em]">
+                        <span className="text-subtext tracking-[0.12em]">
                             {passages}
                         </span>
                     </p>
@@ -104,7 +102,7 @@ const SourcePlate = ({ track, entry }: MotifAppearance) => {
                 <Link
                     to="/tracks/$trackSlug"
                     params={{ trackSlug: track.slug }}
-                    className="self-start mt-2 uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 hover:text-accent transition-colors flex gap-1 items-center"
+                    className="self-start mt-2 uppercase font-sans tracking-[0.2em] text-[9px] text-subtext hover:text-info transition-colors flex gap-1 items-center"
                 >
                     <span>Open the track</span>
                     <ArrowRightIcon size={12} />

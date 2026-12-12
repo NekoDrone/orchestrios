@@ -12,7 +12,7 @@ export const HeroStat = ({
     children: ReactNode;
 }) => (
     <div className="flex flex-col gap-1">
-        <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-subtext-0">
+        <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-subtext">
             {label}
         </dt>
         <dd className="m-0 font-serif text-[30px] leading-none flex items-baseline gap-2">
@@ -23,7 +23,7 @@ export const HeroStat = ({
 
 /** The italic word after a hero figure: "tracks", "A Realm Reborn". */
 export const HeroStatUnit = ({ children }: { children: ReactNode }) => (
-    <span className="font-serif italic text-[17px] text-subtext-1">
+    <span className="font-serif italic text-[17px] text-subtext">
         {children}
     </span>
 );

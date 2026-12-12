@@ -40,17 +40,15 @@ export const ReleaseSectionHeader = ({
             onClick={onToggle}
         >
             {label !== undefined && (
-                <span className="text-accent font-mono w-16 shrink-0 text-[13px]">
+                <span className="text-info font-mono w-16 shrink-0 text-[13px]">
                     {label}
                 </span>
             )}
             {/* TODO: Resolve full release object, then change this h2 to a link component that brings you to the release page. */}
             <h2 className="font-medium text-2xl m-0">{name}</h2>
-            {year !== undefined && (
-                <span className="text-subtext-1">{year}</span>
-            )}
-            <span className="flex-1 h-px bg-overlay-0" />
-            <span className="text-subtext-1">{children}</span>
+            {year !== undefined && <span className="text-subtext">{year}</span>}
+            <span className="flex-1 h-px bg-overlay" />
+            <span className="text-subtext">{children}</span>
             {onToggle && (
                 <button
                     type="button"
@@ -62,7 +60,7 @@ export const ReleaseSectionHeader = ({
                     aria-expanded={expanded}
                     aria-controls={controls}
                     aria-label={`${expanded ? "Collapse" : "Expand"} ${name}`}
-                    className="appearance-none bg-transparent border-0 p-0 cursor-pointer flex items-center text-subtext-0 transition-colors duration-200 ease-[ease] group-hover:text-accent"
+                    className="appearance-none bg-transparent border-0 p-0 cursor-pointer flex items-center text-subtext transition-colors duration-200 ease-[ease] group-hover:text-info"
                 >
                     <CaretDownIcon
                         aria-hidden="true"

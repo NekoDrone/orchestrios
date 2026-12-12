@@ -4,9 +4,9 @@ export const Tooltip = ({
     children,
     tooltip,
     className = "flex items-center",
-    tooltipClassName = "bg-surface1 mb-2 w-64 px-3 py-2 text-sm",
+    tooltipClassName = "bg-surface-alt mb-2 w-64 px-3 py-2 text-sm",
     showCaret = true,
-    caretClassName = "border-t-surface1 border-4 border-transparent"
+    caretClassName = "border-t-surface-alt border-4 border-transparent"
 }: {
     children: ReactNode;
     tooltip: ReactNode;

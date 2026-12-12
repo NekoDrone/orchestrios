@@ -13,7 +13,7 @@ export const Highlight = ({
             segment.highlighted ? (
                 <mark
                     key={i}
-                    className="bg-transparent text-accent-alt underline decoration-accent/40 underline-offset-[3px]"
+                    className="bg-transparent text-info underline decoration-info/40 underline-offset-[3px]"
                 >
                     {segment.text}
                 </mark>

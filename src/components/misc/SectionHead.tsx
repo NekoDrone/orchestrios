@@ -11,11 +11,11 @@ export const SectionHead = ({
 }) => {
     return (
         <div className={`flex items-center gap-[20px] ${className}`}>
-            <span className="font-sans font-normal text-[11px] tracking-[0.36em] uppercase text-accent whitespace-nowrap">
+            <span className="font-sans font-normal text-[11px] tracking-[0.36em] uppercase text-info whitespace-nowrap">
                 {label}
             </span>
-            <span className="flex-1 h-px bg-overlay-0" aria-hidden="true" />
-            <span className="font-serif text-[15px] text-subtext-0 italic">
+            <span className="flex-1 h-px bg-overlay" aria-hidden="true" />
+            <span className="font-serif text-[15px] text-subtext italic">
                 § {toRomanNumeral(num)}
             </span>
         </div>

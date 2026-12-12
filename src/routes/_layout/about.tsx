@@ -99,11 +99,11 @@ function RouteComponent() {
     return (
         <PageWrapper variant="half">
             <section className="pt-8 max-w-[1080px]">
-                <p className="font-light font-sans text-accent uppercase tracking-[0.42em] text-[11px] m-0">
+                <p className="font-light font-sans text-info uppercase tracking-[0.42em] text-[11px] m-0">
                     Credits
                 </p>
                 <h1 className="font-medium text-[42px] tracking-wide">About</h1>
-                <p className="text-[18px] leading-relaxed text-subtext-1 max-w-2xl">
+                <p className="text-[18px] leading-relaxed text-subtext max-w-2xl">
                     Orchestrios is a fork of{" "}
                     <TextLink href={LINKS.parachoral}>Parachoral</TextLink>,
                     which is itself inspired by the{" "}
@@ -145,7 +145,7 @@ function RouteComponent() {
 
             <section className="pt-16" aria-label="With thanks">
                 <SectionHead label="With thanks" num={1} />
-                <p className="text-[18px] leading-relaxed text-subtext-1 max-w-2xl">
+                <p className="text-[18px] leading-relaxed text-subtext max-w-2xl">
                     Orchestrios could not exist without the following people,
                     all of whom I thank deeply for their contributions and
                     inspiration.
@@ -159,7 +159,7 @@ function RouteComponent() {
                             <span className="font-serif text-2xl leading-tight text-text">
                                 {name}
                             </span>
-                            <p className="m-0 max-w-2xl text-[16px] leading-relaxed text-subtext-1">
+                            <p className="m-0 max-w-2xl text-[16px] leading-relaxed text-subtext">
                                 {body}
                             </p>
                         </li>
@@ -230,7 +230,7 @@ function RouteComponent() {
                 <div className="mt-8">
                     <RuleMark width={420} className="mx-auto" />
                 </div>
-                <p className="mt-6 text-center font-sans text-[11px] font-light uppercase tracking-[0.42em] indent-[0.42em] text-subtext-0">
+                <p className="mt-6 text-center font-sans text-[11px] font-light uppercase tracking-[0.42em] indent-[0.42em] text-subtext">
                     All rights reserved
                 </p>
             </section>
@@ -240,7 +240,7 @@ function RouteComponent() {
 
 const Prose = ({ children }: { children: ReactNode }) => {
     return (
-        <div className="max-w-2xl space-y-5 text-[18px] leading-relaxed text-subtext-1">
+        <div className="max-w-2xl space-y-5 text-[18px] leading-relaxed text-subtext">
             {children}
         </div>
     );
