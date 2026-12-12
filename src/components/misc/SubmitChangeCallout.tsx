@@ -13,7 +13,7 @@ const REPO_URL = "https://github.com/NekoDrone/orchestrios";
 export const SubmitChangeCallout = ({
     children,
     prompt = "Disagree?",
-    className = "m-0 italic text-sm text-subtext-0 tracking-wide",
+    className = "m-0 italic text-sm text-subtext tracking-wide"
 }: {
     children: ReactNode;
     prompt?: string;
