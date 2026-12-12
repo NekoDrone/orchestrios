@@ -26,7 +26,7 @@ export const TrackRow = ({
             className={
                 "group" +
                 (hasOrigin
-                    ? " bg-linear-to-r from-accent/5.5 to-transparent to-55%"
+                    ? " bg-linear-to-r from-info/5.5 to-transparent to-55%"
                     : "") +
                 (open ? " bg-text/3" : "")
             }
@@ -38,24 +38,24 @@ export const TrackRow = ({
                 }}
             >
                 <div className="flex gap-2 items-center">
-                    <span className="font-mono text-xs tracking-wide text-subtext-0 w-22">
+                    <span className="font-mono text-xs tracking-wide text-subtext w-22">
                         {trackCode(track)}
                     </span>
                     <span className="font-serif text-[20px] leading-tight transition-colors w-64">
                         <Link
                             to="/tracks/$trackSlug"
                             params={{ trackSlug: track.slug }}
-                            className=" hover:text-accent transition-colors"
+                            className=" hover:text-info transition-colors"
                         >
                             {track.title}
                         </Link>
                     </span>
-                    <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext-0 w-52">
+                    <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext w-52">
                         {track.composers
                             .map((c) => c.split(" ")[c.split(" ").length - 1])
                             .join(" · ")}
                     </span>
-                    <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext-0 max-w-60">
+                    <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext max-w-60">
                         -{" "}
                         {trackMainActivityResult && trackMainActivityResult.ok
                             ? `${trackMainActivityResult.value.name}`
@@ -76,15 +76,15 @@ export const TrackRow = ({
                                 <Diamond key={i} filled={m.origin} size={8} />
                             ))
                         ) : (
-                            <span className="font-mono text-subtext-0">—</span>
+                            <span className="font-mono text-subtext">—</span>
                         )}
                     </span>
                     <span
-                        className="text-[15px] text-subtext-0 text-center transition-colors inline-block font-mono"
+                        className="text-[15px] text-subtext text-center transition-colors inline-block font-mono"
                         aria-hidden="true"
                     >
                         <PlusIcon
-                            className="text-subtext-1 group-hover:text-accent group-hover:transform-[rotate(-45deg)] transition-all"
+                            className="text-subtext group-hover:text-info group-hover:transform-[rotate(-45deg)] transition-all"
                             size={12}
                         />
                     </span>
@@ -102,13 +102,13 @@ export const TrackRow = ({
                 <div className="overflow-hidden">
                     <div className="pt-0.5 pl-24 pb-6 pr-12">
                         {track.description && (
-                            <p className="text-[16px] text-subtext-1 my-1 max-w-[60ch] font-medium">
+                            <p className="text-[16px] text-subtext my-1 max-w-[60ch] font-medium">
                                 {track.description}
                             </p>
                         )}
 
                         {track.motifs.length > 0 ? (
-                            <ul className="list-none m-0 p-0 divide-y divide-overlay-0">
+                            <ul className="list-none m-0 p-0 divide-y divide-overlay">
                                 {track.motifs.map((m, i) => {
                                     const motifResolved = getMotifBySlug(
                                         m.motifSlug
@@ -137,7 +137,7 @@ export const TrackRow = ({
                                                                     motifSlug:
                                                                         m.motifSlug
                                                                 }}
-                                                                className="font-serif text-[18px] hover:text-accent transition-colors"
+                                                                className="font-serif text-[18px] hover:text-info transition-colors"
                                                             >
                                                                 {
                                                                     motifResolved
@@ -147,7 +147,7 @@ export const TrackRow = ({
                                                             </Link>
                                                         )}
                                                     </div>
-                                                    <span className="text-[9.5px] tracking-[0.26em] uppercase font-mono text-subtext-1 pb-1">
+                                                    <span className="text-[9.5px] tracking-[0.26em] uppercase font-mono text-subtext pb-1">
                                                         {m.origin
                                                             ? "source"
                                                             : "reflection"}
@@ -158,15 +158,15 @@ export const TrackRow = ({
                                                         <Fragment
                                                             key={ts.start}
                                                         >
-                                                            <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext-1">
+                                                            <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext">
                                                                 {secondsToMinSecondsString(
                                                                     ts.start
                                                                 )}
                                                             </span>
                                                             {ts.end && (
                                                                 <>
-                                                                    <span className="flex-1 h-0.5 bg-overlay-0 w-2" />
-                                                                    <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext-1">
+                                                                    <span className="flex-1 h-0.5 bg-overlay w-2" />
+                                                                    <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext">
                                                                         {secondsToMinSecondsString(
                                                                             ts.end
                                                                         )}
@@ -178,7 +178,7 @@ export const TrackRow = ({
                                                 </span>
                                             </div>
                                             {m.note && (
-                                                <span className="col-[2/-1] italic text-[14.5px] text-subtext-1 font-normal">
+                                                <span className="col-[2/-1] italic text-[14.5px] text-subtext font-normal">
                                                     {m.note}
                                                 </span>
                                             )}
@@ -194,13 +194,13 @@ export const TrackRow = ({
 
                         {track.links && (
                             <p className="text-[11px] tracking-widest mt-4 font-mono flex gap-2">
-                                <span className="text-subtext-1">Listen —</span>
+                                <span className="text-subtext">Listen —</span>
                                 {track.links.map((l, i) => (
                                     <Fragment key={i}>
                                         <a
                                             key={l.source}
                                             href={l.url}
-                                            className="hover:text-accent transition-colors flex"
+                                            className="hover:text-info transition-colors flex"
                                             target="_blank"
                                             rel="noreferrer"
                                         >
@@ -212,7 +212,7 @@ export const TrackRow = ({
                                         {track.links &&
                                         i < track.links.length - 1 ? (
                                             <span
-                                                className="text-subtext-0"
+                                                className="text-subtext"
                                                 key={l.source + "link"}
                                             >
                                                 {" "}

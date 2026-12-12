@@ -16,7 +16,7 @@ export const TrackMotifs = () => {
         <div>
             <SectionHead label="Motifs" num={2} className="w-full mb-2" />
             {track.motifs.length > 0 ? (
-                <div className="divide-y divide-overlay-0 flex flex-col items-center">
+                <div className="divide-y divide-overlay flex flex-col items-center">
                     {track.motifs.map((m) => {
                         return <Motif key={m.motifSlug} motif={m} />;
                     })}
@@ -38,13 +38,13 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
 
     return (
         <motion.div
-            className="relative pl-4 py-4 hover:bg-surface0 transition-colors w-[98%] grid grid-cols-[22px_1fr]"
+            className="relative pl-4 py-4 hover:bg-surface-alt transition-colors w-[98%] grid grid-cols-[22px_1fr]"
             initial="rest"
             whileHover="hover"
             animate="rest"
         >
             <motion.div
-                className="absolute left-0 top-0 h-full w-0.5 bg-accent"
+                className="absolute left-0 top-0 h-full w-0.5 bg-info"
                 variants={{
                     rest: { opacity: 0 },
                     hover: { opacity: 1 }
@@ -57,38 +57,38 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                     {motif.origin && (
                         <div
                             aria-hidden
-                            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-accent/5.5 to-transparent to-85%"
+                            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-info/5.5 to-transparent to-85%"
                         />
                     )}
                     <Link
-                        className="text-2xl hover:text-accent transition-colors pb-1"
+                        className="text-2xl hover:text-info transition-colors pb-1"
                         to="/motifs/$motifSlug"
                         params={{ motifSlug: motif.motifSlug }}
                     >
                         {motif.motif.name}
                     </Link>
                     {motif.motif.aka.length > 0 && (
-                        <span className="mb-1 font-light text-subtext-1 text-sm">
+                        <span className="mb-1 font-light text-subtext text-sm">
                             aka {motif.motif.aka.join(", ")}
                         </span>
                     )}
                 </div>
-                <div className="font-mono text-subtext-0 tracking-wide lowercase text-[11px]">
+                <div className="font-mono text-subtext tracking-wide lowercase text-[11px]">
                     <span>{motif.note}</span>
                 </div>
                 {motif.origin && (
                     <div className="py-1">
-                        <span className="font-mono text-xs uppercase text-accent-alt tracking-wide">
+                        <span className="font-mono text-xs uppercase text-info tracking-wide">
                             Source
                         </span>
                     </div>
                 )}
-                <div className="divide-x divide-subtext-0 flex py-1">
+                <div className="divide-x divide-subtext flex py-1">
                     {motif.at.map(({ start, end }) => {
                         return (
                             <span
                                 key={`${start}-${end ?? ""}`}
-                                className="whitespace-nowrap font-mono text-xs text-subtext-1 px-2 first:pl-0 last:pr-0"
+                                className="whitespace-nowrap font-mono text-xs text-subtext px-2 first:pl-0 last:pr-0"
                             >
                                 {numToDuration(start) +
                                     (end ? ` – ${numToDuration(end)}` : "")}
@@ -100,7 +100,7 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                     <span>{motif.motif.description}</span>
                 </div>
                 <Link
-                    className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 pb-1 pt-3 hover:text-accent flex gap-1 items-center"
+                    className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext pb-1 pt-3 hover:text-info flex gap-1 items-center"
                     to="/motifs/$motifSlug"
                     params={{ motifSlug: motif.motifSlug }}
                 >

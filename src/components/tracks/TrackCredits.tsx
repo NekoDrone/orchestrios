@@ -12,13 +12,13 @@ export const TrackCredits = () => {
             {groups.map(({ label, people }, i) => (
                 <Fragment key={label}>
                     {i > 0 && (
-                        <span aria-hidden="true" className="text-subtext-0">
+                        <span aria-hidden="true" className="text-subtext">
                             ·
                         </span>
                     )}
                     <span>
-                        <span className="text-subtext-0">{label}</span>{" "}
-                        <span className="italic text-subtext-1">
+                        <span className="text-subtext">{label}</span>{" "}
+                        <span className="italic text-subtext">
                             {joinAmpersand(people)}
                         </span>
                     </span>

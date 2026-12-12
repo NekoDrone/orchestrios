@@ -118,12 +118,12 @@ function RouteComponent() {
                 <div className={EYEBROW}>
                     <Link
                         to="/tracks"
-                        className="text-accent hover:text-accent-alt focus-visible:text-accent-alt transition-colors"
+                        className="text-info hover:text-text focus-visible:text-text transition-colors"
                     >
                         Track
                     </Link>
                     <Diamond filled size={5} />
-                    <span className="text-subtext-0 tracking-[0.24em]">
+                    <span className="text-subtext tracking-[0.24em]">
                         {trackCode(track)} · {toRomanNumeral(release.year)}
                     </span>
                     {sourceOf && (
@@ -132,7 +132,7 @@ function RouteComponent() {
                             <Link
                                 to="/motifs/$motifSlug"
                                 params={{ motifSlug: sourceOf.motifSlug }}
-                                className="text-subtext-0 tracking-[0.24em] hover:text-accent-alt focus-visible:text-accent-alt transition-colors"
+                                className="text-subtext tracking-[0.24em] hover:text-info focus-visible:text-info transition-colors"
                             >
                                 Source of {sourceOf.motif.name}
                             </Link>
@@ -147,14 +147,14 @@ function RouteComponent() {
                 <div className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-[minmax(0,1fr)_240px]">
                     <div className="flex flex-col gap-4 max-w-[60ch]">
                         {track.description && (
-                            <p className="m-0 text-[20px] leading-relaxed text-subtext-1">
+                            <p className="m-0 text-[20px] leading-relaxed text-subtext">
                                 {track.description}
                             </p>
                         )}
                         {notesParagraphs.map((paragraph, i) => (
                             <p
                                 key={i}
-                                className="m-0 text-[17px] leading-relaxed text-subtext-1/85"
+                                className="m-0 text-[17px] leading-relaxed text-subtext/85"
                             >
                                 {paragraph}
                             </p>
@@ -162,7 +162,7 @@ function RouteComponent() {
                         {!track.description && notesParagraphs.length === 0 && (
                             <SubmitChangeCallout
                                 prompt="Know it well?"
-                                className="m-0 italic text-[17px] text-subtext-0"
+                                className="m-0 italic text-[17px] text-subtext"
                             >
                                 Nothing has been written about {track.title}{" "}
                                 yet.

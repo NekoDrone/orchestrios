@@ -53,7 +53,7 @@ export const TrackTimeline = () => {
                         {minutes.map((t) => (
                             <span
                                 key={t}
-                                className="absolute inset-y-0 w-px bg-overlay-0"
+                                className="absolute inset-y-0 w-px bg-overlay"
                                 style={{ left: `${(t / duration) * 100}%` }}
                             />
                         ))}
@@ -71,18 +71,18 @@ export const TrackTimeline = () => {
                                 {m.origin && (
                                     <div
                                         aria-hidden
-                                        className="pointer-events-none absolute -inset-2 -z-10 col-span-2 bg-radial-[ellipse_80%_40%_at_50%_50%] from-accent/5.5 to-transparent to-85%"
+                                        className="pointer-events-none absolute -inset-2 -z-10 col-span-2 bg-radial-[ellipse_80%_40%_at_50%_50%] from-info/5.5 to-transparent to-85%"
                                     />
                                 )}
                                 <Tooltip
                                     tooltip={
-                                        <span className="whitespace-nowrap font-mono text-xs text-subtext-1">
+                                        <span className="whitespace-nowrap font-mono text-xs text-subtext">
                                             {m.motif.description}
                                         </span>
                                     }
                                     showCaret={false}
                                     className="flex items-center min-w-0"
-                                    tooltipClassName="translate-y-1/2 bg-surface1 py-1 px-1 border-overlay-0 border-2 mb-4 -translate-x-1/4"
+                                    tooltipClassName="translate-y-1/2 bg-surface-alt py-1 px-1 border-overlay border-2 mb-4 -translate-x-1/4"
                                 >
                                     {/* The track row has no motif page to link to. */}
                                     {m.motifSlug === "" ? (
@@ -91,7 +91,7 @@ export const TrackTimeline = () => {
                                         </span>
                                     ) : (
                                         <Link
-                                            className="pl-3 font-sans uppercase tracking-[0.2em] text-subtext-0 text-[10px] leading-snug wrap-break-word hover:text-accent transition-colors"
+                                            className="pl-3 font-sans uppercase tracking-[0.2em] text-subtext text-[10px] leading-snug wrap-break-word hover:text-info transition-colors"
                                             to="/motifs/$motifSlug"
                                             params={{ motifSlug: m.motifSlug }}
                                         >
@@ -99,8 +99,8 @@ export const TrackTimeline = () => {
                                         </Link>
                                     )}
                                 </Tooltip>
-                                <div className="relative flex items-center border-l border-overlay-0 h-full">
-                                    <span className="h-px w-full bg-overlay-0" />
+                                <div className="relative flex items-center border-l border-overlay h-full">
+                                    <span className="h-px w-full bg-overlay" />
                                     {m.at.map((t) => (
                                         <TrackNodeDiamond
                                             key={`${t.start}-${t.end ?? ""}`}
@@ -118,7 +118,7 @@ export const TrackTimeline = () => {
                     {minutes.map((t, i) => (
                         <span
                             key={t}
-                            className="absolute top-2 font-mono text-[10px] tabular-nums text-subtext-0"
+                            className="absolute top-2 font-mono text-[10px] tabular-nums text-subtext"
                             style={{
                                 left: `${(t / duration) * 100}%`,
                                 transform:
@@ -134,7 +134,7 @@ export const TrackTimeline = () => {
                     ))}
                 </div>
 
-                <div className="pt-4 text-end text-xs text-subtext-0 tracking-wider">
+                <div className="pt-4 text-end text-xs text-subtext tracking-wider">
                     hover over the nodes for timestamps
                 </div>
             </div>
@@ -161,20 +161,20 @@ const TrackNodeDiamond = ({
         >
             <Tooltip
                 tooltip={
-                    <span className="whitespace-nowrap font-mono text-xs text-subtext-1">
+                    <span className="whitespace-nowrap font-mono text-xs text-subtext">
                         {numToDuration(start) +
                             (end ? ` – ${numToDuration(end)}` : "")}
                     </span>
                 }
                 showCaret={false}
-                tooltipClassName="translate-y-1/2 bg-surface1 py-1 px-1 border-overlay-0 border-2 mb-4"
+                tooltipClassName="translate-y-1/2 bg-surface-alt py-1 px-1 border-overlay border-2 mb-4"
             >
                 {end !== undefined && (
-                    <span className="absolute inset-x-1 top-1/2 h-px -translate-y-1/2 bg-accent/60" />
+                    <span className="absolute inset-x-1 top-1/2 h-px -translate-y-1/2 bg-info/60" />
                 )}
-                <span className="absolute left-0 top-1/2 size-[9px] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-accent" />
+                <span className="absolute left-0 top-1/2 size-[9px] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-info" />
                 {end !== undefined && (
-                    <span className="absolute right-0 top-1/2 size-[6px] translate-x-1/2 -translate-y-1/2 rotate-45 border border-accent/70" />
+                    <span className="absolute right-0 top-1/2 size-[6px] translate-x-1/2 -translate-y-1/2 rotate-45 border border-info/70" />
                 )}
             </Tooltip>
         </div>

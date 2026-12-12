@@ -57,16 +57,16 @@ const PlaysInCard = ({
             <Link
                 to="/activities/$activitySlug"
                 params={{ activitySlug }}
-                className="hover:text-accent transition-colors text-lg"
+                className="hover:text-info transition-colors text-lg"
             >
                 {activity.name}
             </Link>
-            <span className="font-mono uppercase tracking-widest text-xs text-subtext-0">
+            <span className="font-mono uppercase tracking-widest text-xs text-subtext">
                 {activity.type} · {activityRelease.name} —{" "}
                 {activityRelease.year}
             </span>
             {note && (
-                <span className="text-subtext-1 italic text-sm tracking-wide">
+                <span className="text-subtext italic text-sm tracking-wide">
                     {note}
                 </span>
             )}
@@ -74,7 +74,7 @@ const PlaysInCard = ({
     );
 
     return (
-        <div className="border border-overlay-0 bg-surface0 px-4 py-4 flex flex-col gap-1">
+        <div className="border border-overlay bg-surface-alt px-4 py-4 flex flex-col gap-1">
             {ancestors.length > 0 ? (
                 <>
                     <nav
@@ -89,14 +89,14 @@ const PlaysInCard = ({
                                 <Link
                                     to="/activities/$activitySlug"
                                     params={{ activitySlug: parent.slug }}
-                                    className="hover:text-accent transition-colors"
+                                    className="hover:text-info transition-colors"
                                 >
                                     {parent.name}
                                 </Link>
                             </Fragment>
                         ))}
                     </nav>
-                    <div className="ml-1 mt-1 pl-3 border-l border-overlay-0 flex flex-col gap-1">
+                    <div className="ml-1 mt-1 pl-3 border-l border-overlay flex flex-col gap-1">
                         {details}
                     </div>
                 </>
@@ -104,7 +104,7 @@ const PlaysInCard = ({
                 details
             )}
             <Link
-                className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext-0 pb-1 pt-3 hover:text-accent flex gap-1 items-center"
+                className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext pb-1 pt-3 hover:text-info flex gap-1 items-center"
                 to="/releases/$releaseSlug"
                 params={{ releaseSlug: activityRelease.slug }}
             >
@@ -126,7 +126,7 @@ const Albums = () => {
                     return (
                         <div
                             key={`${a.albumSlug}-${a.track}`}
-                            className="border border-overlay-0 bg-surface0 p-3 flex gap-4 items-center"
+                            className="border border-overlay bg-surface-alt p-3 flex gap-4 items-center"
                         >
                             <Link
                                 to="/albums/$albumSlug"
@@ -136,8 +136,8 @@ const Albums = () => {
                                 className={
                                     "shrink-0 size-16 border overflow-hidden flex items-center justify-center transition-colors " +
                                     (cover
-                                        ? "border-text/13 bg-canvas hover:border-accent/40"
-                                        : "border-dashed border-overlay-0 bg-surface0/30")
+                                        ? "border-text/13 bg-canvas hover:border-info/40"
+                                        : "border-dashed border-overlay bg-surface-alt/30")
                                 }
                             >
                                 {cover ? (
@@ -158,16 +158,16 @@ const Albums = () => {
                                 <Link
                                     to="/albums/$albumSlug"
                                     params={{ albumSlug: a.albumSlug }}
-                                    className="hover:text-accent transition-colors text-lg leading-tight"
+                                    className="hover:text-info transition-colors text-lg leading-tight"
                                 >
                                     {name}
                                 </Link>
-                                <span className="font-mono uppercase tracking-widest text-xs text-subtext-0">
+                                <span className="font-mono uppercase tracking-widest text-xs text-subtext">
                                     Track {String(a.track).padStart(2, "0")} ·{" "}
                                     {albumYear(a.album)}
                                 </span>
                                 {a.note && (
-                                    <span className="text-subtext-1 italic text-sm tracking-wide">
+                                    <span className="text-subtext italic text-sm tracking-wide">
                                         {a.note}
                                     </span>
                                 )}
@@ -195,7 +195,7 @@ const Sources = () => {
                             <Diamond filled={true} size={4} />
                             <a
                                 href={l.url}
-                                className="hover:text-accent transition-colors text-lg flex gap-1 items-center"
+                                className="hover:text-info transition-colors text-lg flex gap-1 items-center"
                                 target="_blank"
                             >
                                 {humaniseSourceType(l.source)}

@@ -60,16 +60,16 @@ export const ByRelease = ({
             </ReleaseSectionHeader>
 
             <CollapsibleBody id={bodyId} expanded={expanded}>
-                <ul className="divide-y divide-overlay-0">
+                <ul className="divide-y divide-overlay">
                     {tracksSorted.map((t) => (
                         <TrackRow track={t} key={t.slug} />
                     ))}
                 </ul>
                 {jingles.length > 0 && (
-                    <div className="border-t border-overlay-0">
+                    <div className="border-t border-overlay">
                         <button
                             type="button"
-                            className="group flex w-full items-center gap-2 appearance-none bg-transparent border-0 text-left pl-3 py-2 cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.24em] text-subtext-0 hover:text-accent transition-colors"
+                            className="group flex w-full items-center gap-2 appearance-none bg-transparent border-0 text-left pl-3 py-2 cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.24em] text-subtext hover:text-info transition-colors"
                             aria-expanded={jinglesExpanded}
                             aria-controls={jinglesId}
                             onClick={() => setJinglesExpanded((e) => !e)}
@@ -87,7 +87,7 @@ export const ByRelease = ({
                             id={jinglesId}
                             expanded={jinglesExpanded}
                         >
-                            <ul className="divide-y divide-overlay-0">
+                            <ul className="divide-y divide-overlay">
                                 {jingles.map((t) => (
                                     <TrackRow track={t} key={t.slug} />
                                 ))}

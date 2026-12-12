@@ -54,20 +54,20 @@ function RouteComponent() {
     return (
         <PageWrapper variant="half">
             <section className="pt-8 max-w-[1080px]">
-                <p className="font-light font-sans text-accent uppercase tracking-[0.42em] text-[11px] m-0">
+                <p className="font-light font-sans text-info uppercase tracking-[0.42em] text-[11px] m-0">
                     Sorted by
                 </p>
                 <h1 className="font-medium text-[42px] tracking-wide">
                     Tracks
                 </h1>
-                <p className="text-[18px] text-subtext-1  max-w-xl">
+                <p className="text-[18px] text-subtext  max-w-xl">
                     There are{" "}
                     <CountUp
                         to={
                             tracksParsed.filter((t) => t.kind !== "jingle")
                                 .length
                         }
-                        className="text-accent-alt underline"
+                        className="text-info underline"
                         duration={1}
                         startOnView={false}
                     />{" "}
@@ -97,7 +97,7 @@ function RouteComponent() {
                 )}
                 <div>
                     <div
-                        className="text-[10px] tracking-[0.28em] uppercase pt-0 pr-[10px] pb-[12px] pl-1 border-b border-text/13 font-mono text-subtext-0 grid grid-cols-[86px_1.5fr_1.25fr_1.05fr_108px_26px] gap-4 items-baseline mb-6"
+                        className="text-[10px] tracking-[0.28em] uppercase pt-0 pr-[10px] pb-[12px] pl-1 border-b border-text/13 font-mono text-subtext grid grid-cols-[86px_1.5fr_1.25fr_1.05fr_108px_26px] gap-4 items-baseline mb-6"
                         aria-hidden="true"
                     >
                         <span>No.</span>
