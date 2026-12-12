@@ -32,10 +32,10 @@
   name: Heavensward
   year: 2015
   shorthand: HW
-# - slug: 3.10_as-goes-light-so-goes-darkness
-#   name: As Goes Light, So Goes Darkness
-#   year: 2015
-#   shorthand: HW1
+- slug: 3.10_as-goes-light-so-goes-darkness
+  name: As Goes Light, So Goes Darkness
+  year: 2015
+  shorthand: HW1
 # - slug: 3.20_the-gears-of-change
 #   name: The Gears of Change
 #   year: 2016
