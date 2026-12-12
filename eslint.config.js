@@ -49,7 +49,8 @@ export default defineConfig({
                 ".output/",
                 ".wrangler/",
                 ".import/",
-                ".direnv/"
+                ".direnv/",
+                ".nitro/"
             ]
         }
     ]
