@@ -120,7 +120,7 @@ function RouteComponent() {
                     <p>
                         This site was built with love, care, and dedication by{" "}
                         <TextLink href={LINKS.twitter}>Serenity</TextLink>. For
-                        technical details, see the{" "}
+                        extended technical details, see the{" "}
                         <TextLink href={LINKS.repo}>GitHub repository</TextLink>
                         .
                     </p>
@@ -133,6 +133,12 @@ function RouteComponent() {
                         application running on{" "}
                         <TextLink href={LINKS.cloudflare}>Cloudflare</TextLink>{" "}
                         <TextLink href={LINKS.workers}>Workers</TextLink>.
+                    </p>
+                    <p>
+                        Orchestrios has no database, and all information
+                        regarding tracks, activity, motif, release, and album
+                        are manually curated, and are version tracked as part of
+                        the GitHub repository.
                     </p>
                 </Prose>
             </section>
