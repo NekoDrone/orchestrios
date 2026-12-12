@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_layout/search")({
     validateSearch: (search: Record<string, unknown>): SearchParams => ({
         q:
             (typeof search.q === "string" || typeof search.q === "number") &&
-                String(search.q) !== ""
+            String(search.q) !== ""
                 ? String(search.q)
                 : undefined,
         type: isSearchKind(search.type) ? search.type : undefined
@@ -78,8 +78,8 @@ function RouteComponent() {
                     Search
                 </h1>
                 <p className="text-[18px] text-subtext-1 max-w-xl">
-                    Search is fuzzy, and works across
-                    multiple categories at the same time.
+                    Search is fuzzy, and works across multiple categories at the
+                    same time.
                 </p>
 
                 <label className="flex items-center gap-3 mt-8 border border-text/13 bg-surface0/50 px-4 py-3.5 transition-colors duration-200 ease-[ease] focus-within:border-accent/40">

@@ -26,20 +26,20 @@ const BROWSE_BY_NAV_ITEMS: Array<NavItemLink> = [
     { label: "Motif", href: "/motifs", type: "link" },
     { label: "Activity", href: "/activities", type: "link" },
     { label: "Release", href: "/releases", type: "link" },
-    { label: "Album", href: "/albums", type: "link" },
+    { label: "Album", href: "/albums", type: "link" }
 ];
 
 const NAV_ITEMS: Array<NavItem> = [
     {
         label: "Browse By",
         type: "dropdown",
-        dropdownItems: BROWSE_BY_NAV_ITEMS,
+        dropdownItems: BROWSE_BY_NAV_ITEMS
     },
     {
         label: "About",
         href: "/about",
-        type: "link",
-    },
+        type: "link"
+    }
 ];
 
 export const Header = () => {
@@ -93,7 +93,7 @@ export const Header = () => {
                                 </Link>
                             ))}
                         </DropdownModal>
-                    ),
+                    )
                 )}
             </nav>
 

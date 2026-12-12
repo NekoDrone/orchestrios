@@ -10,5 +10,5 @@ arrangers: [Tsutomu Narita]
 order: 39
 duration: "1:45"
 albums:
-  - albumSlug: before-meteor
-    track: 39
+    - albumSlug: before-meteor
+      track: 39

@@ -16,13 +16,13 @@ performers: [Music Creation]
 order: 103
 duration: "5:50"
 albums:
-  - albumSlug: before-meteor
-    track: 103
-  - albumSlug: before-the-fall
-    track: 18
+    - albumSlug: before-meteor
+      track: 103
+    - albumSlug: before-the-fall
+      track: 18
 motifs:
-  - motifSlug: white-raven
-    origin: true
-    at: ["1:38-2:00"]
-  - motifSlug: prelude
-    at: ["0:00-0:20"]
+    - motifSlug: white-raven
+      origin: true
+      at: ["1:38-2:00"]
+    - motifSlug: prelude
+      at: ["0:00-0:20"]

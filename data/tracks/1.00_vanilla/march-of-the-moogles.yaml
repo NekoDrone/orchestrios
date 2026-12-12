@@ -10,5 +10,5 @@ arrangers: [Masayoshi Soken]
 order: 14
 duration: "0:43"
 albums:
-  - albumSlug: before-meteor
-    track: 14
+    - albumSlug: before-meteor
+      track: 14

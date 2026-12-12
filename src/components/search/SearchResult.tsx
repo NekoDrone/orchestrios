@@ -5,7 +5,7 @@ import {
     hitContext,
     hitLinkOptions,
     rangesFor,
-    type HitContext,
+    type HitContext
 } from "#/lib/search/hit";
 import type { SongbookHit } from "#/lib/search/songbook";
 import { Link } from "@tanstack/react-router";
@@ -16,14 +16,14 @@ const SHOWN_COMPACT = new Set(["title", "catalogue"]);
 const SHOWN_FULL = {
     track: new Set(["title", "catalogue", "composer", "release"]),
     motif: new Set(["title", "aka", "origin"]),
-    activity: new Set(["title", "type", "release", "flavor"]),
+    activity: new Set(["title", "type", "release", "flavor"])
 } as const;
 
 export const SearchResult = ({
     hit,
     variant,
     tabIndex,
-    onClick,
+    onClick
 }: {
     hit: SongbookHit;
     variant: "compact" | "full";
@@ -148,7 +148,7 @@ const Subtitle = ({ hit }: { hit: SongbookHit }) => {
                     key="composers"
                     items={doc.meta.composers.map((c) => ({
                         text: c,
-                        ranges: rangesFor(hit, "composer", c),
+                        ranges: rangesFor(hit, "composer", c)
                     }))}
                     separator=", "
                 />,
@@ -156,7 +156,7 @@ const Subtitle = ({ hit }: { hit: SongbookHit }) => {
                     key="release"
                     text={doc.meta.release.name}
                     ranges={rangesFor(hit, "release", doc.meta.release.name)}
-                />,
+                />
             );
             break;
         case "motif":
@@ -167,11 +167,11 @@ const Subtitle = ({ hit }: { hit: SongbookHit }) => {
                         <Joined
                             items={doc.meta.aka.map((a) => ({
                                 text: a,
-                                ranges: rangesFor(hit, "aka", a),
+                                ranges: rangesFor(hit, "aka", a)
                             }))}
                             separator=", "
                         />
-                    </span>,
+                    </span>
                 );
             if (doc.meta.originTrack)
                 parts.push(
@@ -182,10 +182,10 @@ const Subtitle = ({ hit }: { hit: SongbookHit }) => {
                             ranges={rangesFor(
                                 hit,
                                 "origin",
-                                doc.meta.originTrack,
+                                doc.meta.originTrack
                             )}
                         />
-                    </span>,
+                    </span>
                 );
             break;
         case "activity": {
@@ -194,7 +194,7 @@ const Subtitle = ({ hit }: { hit: SongbookHit }) => {
                     key="release"
                     text={doc.meta.release.name}
                     ranges={rangesFor(hit, "release", doc.meta.release.name)}
-                />,
+                />
             );
             const flavor = doc.fields.find((f) => f.key === "flavor")?.text;
             if (flavor)
@@ -209,7 +209,7 @@ const Subtitle = ({ hit }: { hit: SongbookHit }) => {
                             ranges={rangesFor(hit, "flavor", flavor)}
                         />
                         ”
-                    </span>,
+                    </span>
                 );
             break;
         }
@@ -220,7 +220,7 @@ const Subtitle = ({ hit }: { hit: SongbookHit }) => {
 
 const Joined = ({
     items,
-    separator,
+    separator
 }: {
     items: Array<{ text: string; ranges: Array<Range> } | { node: ReactNode }>;
     separator: string;

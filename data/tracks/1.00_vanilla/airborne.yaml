@@ -5,9 +5,9 @@ arrangers: [Masayoshi Soken]
 order: 81
 duration: "0:28"
 albums:
-  - albumSlug: before-meteor
-    track: 81
+    - albumSlug: before-meteor
+      track: 81
 motifs:
-  - motifSlug: airborne
-    origin: true
-    at: ["0:07-0:17"]
+    - motifSlug: airborne
+      origin: true
+      at: ["0:07-0:17"]

@@ -10,12 +10,12 @@ arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 70
 duration: "3:36"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 80
+    - albumSlug: a-realm-reborn
+      track: 80
 motifs:
-  - motifSlug: prelude
-    at: ["0:17-0:25"]
-  - motifSlug: airborne
-    at: ["1:08-1:14", "1:20-1:27", "2:19-2:25", "2:31-2:38"]
-  - motifSlug: a-realm-reborn
-    at: ["0:27-0:40", "2:05-2:18"]
+    - motifSlug: prelude
+      at: ["0:17-0:25"]
+    - motifSlug: airborne
+      at: ["1:08-1:14", "1:20-1:27", "2:19-2:25", "2:31-2:38"]
+    - motifSlug: a-realm-reborn
+      at: ["0:27-0:40", "2:05-2:18"]

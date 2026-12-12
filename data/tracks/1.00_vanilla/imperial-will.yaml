@@ -12,9 +12,9 @@ arrangers: [Tsutomu Narita]
 order: 98
 duration: "5:08"
 albums:
-  - albumSlug: before-meteor
-    track: 98
+    - albumSlug: before-meteor
+      track: 98
 motifs:
-  - motifSlug: garlean-empire
-    origin: true
-    at: ["0:00"]
+    - motifSlug: garlean-empire
+      origin: true
+      at: ["0:00"]

@@ -11,13 +11,13 @@ arrangers: [Tsutomu Narita]
 order: 65
 duration: "3:50"
 albums:
-  - albumSlug: before-meteor
-    track: 65
-  - albumSlug: before-the-fall
-    track: 5
+    - albumSlug: before-meteor
+      track: 65
+    - albumSlug: before-the-fall
+      track: 5
 motifs:
-  - motifSlug: wrath-of-the-eikons
-    origin: true
-    at: ["0:34-0:50"]
-  - motifSlug: garlean-empire
-    at: ["1:06-1:30", "2:54-3:17"]
+    - motifSlug: wrath-of-the-eikons
+      origin: true
+      at: ["0:34-0:50"]
+    - motifSlug: garlean-empire
+      at: ["1:06-1:30", "2:54-3:17"]

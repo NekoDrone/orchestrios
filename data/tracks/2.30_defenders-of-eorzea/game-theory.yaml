@@ -10,8 +10,8 @@ arrangers: [Masayoshi Soken]
 order: 10
 duration: "2:38"
 albums:
-  - albumSlug: before-the-fall
-    track: 30
+    - albumSlug: before-the-fall
+      track: 30
 motifs:
-  - motifSlug: prelude
-    at: ["0:00"]
+    - motifSlug: prelude
+      at: ["0:00"]

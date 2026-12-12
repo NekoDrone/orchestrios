@@ -10,11 +10,11 @@ arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 10
 duration: "7:05"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 11
+    - albumSlug: a-realm-reborn
+      track: 11
 motifs:
-  - motifSlug: return-of-the-hero
-    at: ["4:00-4:23"]
+    - motifSlug: return-of-the-hero
+      at: ["4:00-4:23"]
 playsIn:
-  - activitySlug: uldah
-    note: Night
+    - activitySlug: uldah
+      note: Night

@@ -1,6 +1,6 @@
 export const RuleMark = ({
     width = "full",
-    className = "",
+    className = ""
 }: {
     width?: number | "full";
     className?: string;

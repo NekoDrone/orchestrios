@@ -12,8 +12,8 @@ arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 16
 duration: "13:58"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 17
+    - albumSlug: a-realm-reborn
+      track: 17
 playsIn:
-  - activitySlug: limsa-lominsa
-    note: Day
+    - activitySlug: limsa-lominsa
+      note: Day

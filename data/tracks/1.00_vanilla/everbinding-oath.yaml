@@ -5,7 +5,7 @@ arrangers: [Tsutomu Narita]
 order: 50
 duration: "2:37"
 albums:
-  - albumSlug: before-meteor
-    track: 50
-  - albumSlug: before-the-fall
-    track: 44
+    - albumSlug: before-meteor
+      track: 50
+    - albumSlug: before-the-fall
+      track: 44

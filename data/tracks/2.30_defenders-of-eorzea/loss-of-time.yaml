@@ -11,9 +11,9 @@ arrangers: [Yoshitaka Suzuki]
 order: 14
 duration: "1:40"
 albums:
-  - albumSlug: before-the-fall
-    track: 34
+    - albumSlug: before-the-fall
+      track: 34
 motifs:
-  - motifSlug: return-of-the-hero
-    at: ["0:29-0:57", "1:26-1:40"]
-    note: plays as the ost track fades out. otherwise continues to repeat.
+    - motifSlug: return-of-the-hero
+      at: ["0:29-0:57", "1:26-1:40"]
+      note: plays as the ost track fades out. otherwise continues to repeat.

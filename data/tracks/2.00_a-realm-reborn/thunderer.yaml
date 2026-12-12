@@ -13,8 +13,8 @@ performers: [Fukiko Sekine]
 order: 67
 duration: "5:04"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 76
+    - albumSlug: a-realm-reborn
+      track: 76
 motifs:
-  - motifSlug: prelude
-    at: ["0:35-0:45"]
+    - motifSlug: prelude
+      at: ["0:35-0:45"]

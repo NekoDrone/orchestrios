@@ -5,5 +5,5 @@ arrangers: [Masayoshi Soken]
 order: 93
 duration: "1:57"
 albums:
-  - albumSlug: before-meteor
-    track: 93
+    - albumSlug: before-meteor
+      track: 93

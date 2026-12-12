@@ -5,8 +5,8 @@ composers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 order: 0
 duration: "8:38"
 links:
-  - source: youtube 
-    url: https://www.youtube.com/watch?v=h542YbZuwkQ
+    - source: youtube
+      url: https://www.youtube.com/watch?v=h542YbZuwkQ
 playsIn:
     - activitySlug: trailer
       note: ARR Reveal Trailer

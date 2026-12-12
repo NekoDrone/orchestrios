@@ -10,7 +10,7 @@ arrangers: [Tsutomu Narita]
 order: 52
 duration: "3:22"
 albums:
-  - albumSlug: before-meteor
-    track: 52
-  - albumSlug: before-the-fall
-    track: 24
+    - albumSlug: before-meteor
+      track: 52
+    - albumSlug: before-the-fall
+      track: 24

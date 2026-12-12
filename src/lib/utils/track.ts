@@ -13,7 +13,7 @@ export const trackReleaseFromPath = (path: string): Result<Release, string> => {
     const res = releasesParsed.find((v) => v.slug === releaseString);
     if (!res)
         return err(
-            `could not find given track's release slug, received ${path}`,
+            `could not find given track's release slug, received ${path}`
         );
     return ok(res);
 };

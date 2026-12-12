@@ -10,7 +10,7 @@ arrangers: [Tsutomu Narita]
 order: 21
 duration: "6:00"
 albums:
-  - albumSlug: before-meteor
-    track: 21
-  - albumSlug: before-the-fall
-    track: 40
+    - albumSlug: before-meteor
+      track: 21
+    - albumSlug: before-the-fall
+      track: 40

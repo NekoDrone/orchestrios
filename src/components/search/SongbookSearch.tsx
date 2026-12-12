@@ -4,7 +4,7 @@ import { hitLinkOptions } from "#/lib/search/hit";
 import {
     SEARCH_KIND_LABEL,
     groupHits,
-    searchSongbook,
+    searchSongbook
 } from "#/lib/search/songbook";
 import { ArrowRightIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -16,7 +16,7 @@ import {
     useId,
     useMemo,
     useRef,
-    useState,
+    useState
 } from "react";
 import type { KeyboardEvent } from "react";
 
@@ -27,14 +27,14 @@ const VARIANTS = {
     header: {
         field: "px-3 py-2",
         input: "w-[168px] text-xs",
-        listbox: "right-0 w-[480px]",
+        listbox: "right-0 w-[480px]"
     },
     /** Full-width field for use within a page, e.g. the landing callout. */
     inline: {
         field: "px-4 py-3 bg-surface/50 backdrop-blur-[2px]",
         input: "min-w-0 flex-1 text-sm",
-        listbox: "inset-x-0",
-    },
+        listbox: "inset-x-0"
+    }
 } as const;
 
 /**
@@ -47,7 +47,7 @@ const VARIANTS = {
 export const SongbookSearch = ({
     variant = "header",
     shortcuts = false,
-    className = "",
+    className = ""
 }: {
     variant?: keyof typeof VARIANTS;
     shortcuts?: boolean;
@@ -90,7 +90,7 @@ export const SongbookSearch = ({
         setShowModal: (show) => {
             if (!show) setFocused(false);
         },
-        modalRef: containerRef,
+        modalRef: containerRef
     });
 
     // Platform-appropriate shortcut hint
@@ -109,7 +109,7 @@ export const SongbookSearch = ({
         enabled: shortcuts,
         preventDefault: true,
         enableOnFormTags: true,
-        enableOnContentEditable: true,
+        enableOnContentEditable: true
     });
 
     // "/" only when not typing. Matched by produced key, regardless of the
@@ -118,7 +118,7 @@ export const SongbookSearch = ({
         enabled: shortcuts,
         preventDefault: true,
         useKey: true,
-        ignoreModifiers: true,
+        ignoreModifiers: true
     });
 
     useEffect(() => {

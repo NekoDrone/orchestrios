@@ -10,5 +10,5 @@ arrangers: [Naoshi Mizuta]
 order: 72
 duration: "5:49"
 albums:
-  - albumSlug: before-meteor
-    track: 72
+    - albumSlug: before-meteor
+      track: 72

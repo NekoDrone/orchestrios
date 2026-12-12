@@ -31,7 +31,7 @@ export const toRomanNumeral = (num: number): string => {
         [9, "IX"],
         [5, "V"],
         [4, "IV"],
-        [1, "I"],
+        [1, "I"]
     ];
 
     let result = "";
@@ -50,6 +50,6 @@ export const numToDuration = (s: number) =>
     `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 export const durationToNum = (d: string) => {
-      const [m, s] = d.split(":").map(Number);
-      return m * 60 + s;
+    const [m, s] = d.split(":").map(Number);
+    return m * 60 + s;
 };

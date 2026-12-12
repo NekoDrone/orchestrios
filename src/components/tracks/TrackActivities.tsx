@@ -29,7 +29,7 @@ const PlaysIn = () => {
             {track.playsIn.length > 0 ? (
                 track.playsIn.map((a) => {
                     const activityRelease = unwrap(
-                        getReleaseBySlug(a.activity.releaseSlug),
+                        getReleaseBySlug(a.activity.releaseSlug)
                     );
                     return (
                         <div
@@ -84,7 +84,6 @@ const Albums = () => {
                             key={`${a.albumSlug}-${a.track}`}
                             className="border border-overlay-0 bg-surface0 p-3 flex gap-4 items-center"
                         >
-                            {/* The name beside it is the link; the cover repeats it for the pointer. */}
                             <Link
                                 to="/albums/$albumSlug"
                                 params={{ albumSlug: a.albumSlug }}

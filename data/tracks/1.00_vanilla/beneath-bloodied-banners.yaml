@@ -8,12 +8,12 @@ arrangers: [Tsutomu Narita]
 order: 29
 duration: "5:49"
 albums:
-  - albumSlug: before-meteor
-    track: 29
-  - albumSlug: before-the-fall
-    track: 11
+    - albumSlug: before-meteor
+      track: 29
+    - albumSlug: before-the-fall
+      track: 11
 playsIn:
-  - activitySlug: sastasha-hard
-    note: Final boss
-  - activitySlug: hullbreaker-isle
-    note: Final boss
+    - activitySlug: sastasha-hard
+      note: Final boss
+    - activitySlug: hullbreaker-isle
+      note: Final boss

@@ -10,11 +10,11 @@ arrangers: [Nobuko Toda, Yoshitaka Suzuki]
 order: 48
 duration: "4:21"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 56
+    - albumSlug: a-realm-reborn
+      track: 56
 motifs:
-  - motifSlug: return-of-the-hero
-    at: ["2:23-2:35"]
+    - motifSlug: return-of-the-hero
+      at: ["2:23-2:35"]
 playsIn:
-  - activitySlug: sastasha-hard
-    note: Mid-boss
+    - activitySlug: sastasha-hard
+      note: Mid-boss

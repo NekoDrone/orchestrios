@@ -38,16 +38,54 @@ const FRONT: Point = [408, 132];
 const SILHOUETTE = pts(TOP, RIGHT, FOOT, LEFT);
 
 const FACETS: Array<{ id: string; points: string; stops: Array<Stop> }> = [
-    { id: "lit", points: pts(TOP, LEFT, FRONT), stops: [[0, "info", 0.22], [1, "info", 0.06]] },
-    { id: "shade", points: pts(TOP, FRONT, RIGHT), stops: [[0, "info", 0.08], [1, "canvas", 0.35]] },
-    { id: "mid", points: pts(LEFT, FOOT, FRONT), stops: [[0, "info", 0.1], [1, "info", 0.02]] },
-    { id: "deep", points: pts(FRONT, FOOT, RIGHT), stops: [[0, "canvas", 0.55], [1, "canvas", 0.2]] }
+    {
+        id: "lit",
+        points: pts(TOP, LEFT, FRONT),
+        stops: [
+            [0, "info", 0.22],
+            [1, "info", 0.06]
+        ]
+    },
+    {
+        id: "shade",
+        points: pts(TOP, FRONT, RIGHT),
+        stops: [
+            [0, "info", 0.08],
+            [1, "canvas", 0.35]
+        ]
+    },
+    {
+        id: "mid",
+        points: pts(LEFT, FOOT, FRONT),
+        stops: [
+            [0, "info", 0.1],
+            [1, "info", 0.02]
+        ]
+    },
+    {
+        id: "deep",
+        points: pts(FRONT, FOOT, RIGHT),
+        stops: [
+            [0, "canvas", 0.55],
+            [1, "canvas", 0.2]
+        ]
+    }
 ];
 
 /* Staff lines seen through each half of the crystal, bent by the glass. */
 const REFRACTIONS = [
-    { id: "left", points: pts(TOP, FRONT, FOOT, LEFT), dy: 3, className: "stroke-info/45" },
-    { id: "right", points: pts(TOP, RIGHT, FOOT, FRONT), dy: -2, className: "stroke-overlay-alt/70" }
+    {
+        id: "left",
+        points: pts(TOP, FRONT, FOOT, LEFT),
+        dy: 3,
+        className: "stroke-info/45"
+    },
+    {
+        id: "right",
+        points: pts(TOP, RIGHT, FOOT, FRONT),
+        dy: -2,
+        className: "stroke-overlay-alt/70"
+    }
 ];
 
 /** Crystal shards resting on the staff: [x, y, opacity]. */
@@ -61,8 +99,22 @@ const SHARDS: Array<[number, number, number]> = [
 ];
 
 const GLOWS: Array<{ id: string; stops: Array<Stop> }> = [
-    { id: "halo", stops: [[0, "info", 0.16], [0.5, "info", 0.05], [1, "info", 0]] },
-    { id: "core", stops: [[0, "info", 0.45], [0.6, "info", 0.1], [1, "info", 0]] }
+    {
+        id: "halo",
+        stops: [
+            [0, "info", 0.16],
+            [0.5, "info", 0.05],
+            [1, "info", 0]
+        ]
+    },
+    {
+        id: "core",
+        stops: [
+            [0, "info", 0.45],
+            [0.6, "info", 0.1],
+            [1, "info", 0]
+        ]
+    }
 ];
 
 const LINES: Array<{
@@ -70,11 +122,26 @@ const LINES: Array<{
     stops: Array<Stop>;
     span?: SVGProps<SVGLinearGradientElement>;
 }> = [
-    { id: "needle", stops: [[0, "info", 0], [0.5, "info", 0.55], [1, "info", 0]] },
+    {
+        id: "needle",
+        stops: [
+            [0, "info", 0],
+            [0.5, "info", 0.55],
+            [1, "info", 0]
+        ]
+    },
     {
         id: "arc",
-        stops: [[0, "info", 0.05], [0.5, "info", 0.5], [1, "info", 0.05]],
-        span: { gradientUnits: "userSpaceOnUse", x1: ARC_START[0], x2: ARC_END[0] }
+        stops: [
+            [0, "info", 0.05],
+            [0.5, "info", 0.5],
+            [1, "info", 0.05]
+        ],
+        span: {
+            gradientUnits: "userSpaceOnUse",
+            x1: ARC_START[0],
+            x2: ARC_END[0]
+        }
     }
 ];
 
@@ -149,7 +216,10 @@ export const ArcEmblem = () => {
                 />
 
                 <g mask={url("edges")}>
-                    <g mask={url("outside")} className="stroke-overlay stroke-1">
+                    <g
+                        mask={url("outside")}
+                        className="stroke-overlay stroke-1"
+                    >
                         {STAFF.map((y) => (
                             <line key={y} x2={W} y1={y} y2={y} />
                         ))}

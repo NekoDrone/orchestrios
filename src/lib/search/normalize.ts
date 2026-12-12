@@ -71,7 +71,7 @@ export const tokenize = (normalized: string): Array<Token> => {
 export const toOriginalRange = (
     normalized: NormalizedText,
     start: number,
-    end: number,
+    end: number
 ): [number, number] => [normalized.starts[start], normalized.ends[end - 1]];
 
 export const STOPWORDS: ReadonlySet<string> = new Set([
@@ -91,5 +91,5 @@ export const STOPWORDS: ReadonlySet<string> = new Set([
     "or",
     "the",
     "to",
-    "with",
+    "with"
 ]);

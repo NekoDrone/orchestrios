@@ -26,13 +26,13 @@ export const TrackTimeline = () => {
                     motifs.length === 0
                         ? "This track does not feature any motifs, if you were hoping to find any"
                         : "The track in full; its motifs follow below",
-                related: [],
+                related: []
             },
             origin: false,
             at: [],
-            motifSlug: "",
+            motifSlug: ""
         },
-        ...motifs,
+        ...motifs
     ];
 
     return (
@@ -125,8 +125,8 @@ export const TrackTimeline = () => {
                                     i === 0
                                         ? "none"
                                         : i === minutes.length - 1
-                                            ? "translateX(-100%)"
-                                            : "translateX(-50%)",
+                                          ? "translateX(-100%)"
+                                          : "translateX(-50%)"
                             }}
                         >
                             {fmt(t)}
@@ -144,7 +144,7 @@ export const TrackTimeline = () => {
 
 const TrackNodeDiamond = ({
     timestamp: { start, end },
-    duration,
+    duration
 }: {
     timestamp: { start: number; end?: number };
     duration: number;
@@ -156,7 +156,7 @@ const TrackNodeDiamond = ({
             className="absolute inset-y-0"
             style={{
                 left: pct(start),
-                width: end === undefined ? 0 : pct(end - start),
+                width: end === undefined ? 0 : pct(end - start)
             }}
         >
             <Tooltip

@@ -33,7 +33,7 @@ export const TrackMotifs = () => {
 const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
     const backlinkCount = unwrapOr(
         getTrackCountByMotifSlug(motif.motifSlug),
-        0,
+        0
     );
 
     return (
@@ -47,7 +47,7 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                 className="absolute left-0 top-0 h-full w-0.5 bg-accent"
                 variants={{
                     rest: { opacity: 0 },
-                    hover: { opacity: 1 },
+                    hover: { opacity: 1 }
                 }}
                 transition={{ type: "tween", duration: 0.15 }}
             />

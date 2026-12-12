@@ -10,7 +10,7 @@ export const DropdownModal = ({
     className,
     ref,
     showDropdownState,
-    setShowDropdownState,
+    setShowDropdownState
 }: {
     buttonComponent: ReactNode;
     children: ReactNode;
@@ -29,14 +29,12 @@ export const DropdownModal = ({
     useModalEscapeEffect({ setShowModal: setShowDropdown });
     useModalMousedownEffect({
         setShowModal: setShowDropdown,
-        modalRef: dropdownRef,
+        modalRef: dropdownRef
     });
 
     return (
         <div ref={dropdownRef} className="relative inline-block">
-            <button
-                onClick={() => setShowDropdown((prev) => !prev)}
-            >
+            <button onClick={() => setShowDropdown((prev) => !prev)}>
                 {buttonComponent}
             </button>
             <AnimatePresence>

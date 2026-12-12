@@ -11,13 +11,13 @@ arrangers: [Masayoshi Soken]
 order: 90
 duration: "4:36"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 108
+    - albumSlug: a-realm-reborn
+      track: 108
 playsIn:
-  - activitySlug: the-praetorium
-    note: Final boss
+    - activitySlug: the-praetorium
+      note: Final boss
 motifs:
-  - motifSlug: white-raven
-    at: ["1:56-2:15"]
-  - motifSlug: prelude
-    at: ["0:00-0:19"]
+    - motifSlug: white-raven
+      at: ["1:56-2:15"]
+    - motifSlug: prelude
+      at: ["0:00-0:19"]

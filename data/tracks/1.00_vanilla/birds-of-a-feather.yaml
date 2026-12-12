@@ -9,7 +9,7 @@ arrangers: [Masayoshi Soken]
 order: 82
 duration: "1:24"
 albums:
-  - albumSlug: before-meteor
-    track: 82
-  - albumSlug: before-the-fall
-    track: 10
+    - albumSlug: before-meteor
+      track: 82
+    - albumSlug: before-the-fall
+      track: 10

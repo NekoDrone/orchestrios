@@ -3,7 +3,7 @@ import {
     normalize,
     normalizeText,
     toOriginalRange,
-    tokenize,
+    tokenize
 } from "#/lib/search/normalize";
 import type { NormalizedText, Token } from "#/lib/search/normalize";
 
@@ -98,7 +98,7 @@ export const MATCH_QUALITY = {
     prefix: 0.8,
     substring: 0.45,
     fuzzy: 0.35,
-    fuzzyPrefix: 0.3,
+    fuzzyPrefix: 0.3
 } as const;
 
 export const LOOSE_MATCH_MIN_WEIGHT = 3;
@@ -111,14 +111,14 @@ const COVERAGE_BONUS = 0.3;
 const PHRASE_BONUS = {
     whole: 1,
     start: 0.6,
-    within: 0.4,
+    within: 0.4
 } as const;
 
 export const maxEditsFor = (length: number): number =>
     length >= 8 ? 2 : length >= 4 ? 1 : 0;
 
 export const buildIndex = <TDoc extends SearchDocument>(
-    docs: ReadonlyArray<TDoc>,
+    docs: ReadonlyArray<TDoc>
 ): SearchIndex<TDoc> => ({
     entries: docs.map((doc) => ({
         doc,
@@ -129,20 +129,20 @@ export const buildIndex = <TDoc extends SearchDocument>(
                 return {
                     ...field,
                     normalized,
-                    tokens: tokenize(normalized.text),
+                    tokens: tokenize(normalized.text)
                 };
-            }),
-    })),
+            })
+    }))
 });
 
 export const queryTerms = (query: string): Array<string> => [
-    ...new Set(tokenize(normalizeText(query)).map((t) => t.value)),
+    ...new Set(tokenize(normalizeText(query)).map((t) => t.value))
 ];
 
 export const search = <TDoc extends SearchDocument>(
     index: SearchIndex<TDoc>,
     query: string,
-    { filter, limit }: SearchOptions<TDoc> = {},
+    { filter, limit }: SearchOptions<TDoc> = {}
 ): Array<SearchHit<TDoc>> => {
     const terms = queryTerms(query);
     if (terms.length === 0) return [];
@@ -161,11 +161,10 @@ export const search = <TDoc extends SearchDocument>(
                 !entries.some((entry) =>
                     entry.fields.some(
                         (field) =>
-                            matchTerm(term, field, { fuzzy: false }).quality >
-                            0,
-                    ),
-                ),
-        ),
+                            matchTerm(term, field, { fuzzy: false }).quality > 0
+                    )
+                )
+        )
     );
 
     const hits: Array<SearchHit<TDoc>> = [];
@@ -174,13 +173,13 @@ export const search = <TDoc extends SearchDocument>(
             terms,
             phrase,
             isRequired,
-            fuzzyTerms,
+            fuzzyTerms
         });
         if (hit) hits.push(hit);
     }
 
     hits.sort(
-        (a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title),
+        (a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title)
     );
 
     return limit === undefined ? hits : hits.slice(0, limit);
@@ -195,7 +194,7 @@ type ScoringContext = {
 
 const scoreEntry = <TDoc extends SearchDocument>(
     entry: IndexedDocument<TDoc>,
-    { terms, phrase, isRequired, fuzzyTerms }: ScoringContext,
+    { terms, phrase, isRequired, fuzzyTerms }: ScoringContext
 ): SearchHit<TDoc> | null => {
     const fieldScores = new Array<number>(entry.fields.length).fill(0);
     const fieldRanges: Array<Array<Range>> = entry.fields.map(() => []);
@@ -206,7 +205,7 @@ const scoreEntry = <TDoc extends SearchDocument>(
 
         entry.fields.forEach((field, i) => {
             const match = matchTerm(term, field, {
-                fuzzy: fuzzyTerms.has(term),
+                fuzzy: fuzzyTerms.has(term)
             });
             if (match.quality === 0) return;
 
@@ -227,7 +226,7 @@ const scoreEntry = <TDoc extends SearchDocument>(
         if (fieldRanges[i].length === 0) return;
         const covered = mergeRanges(fieldRanges[i]).reduce(
             (sum, [start, end]) => sum + end - start,
-            0,
+            0
         );
         const coverage = covered / field.normalized.text.length;
         const fieldBonus = COVERAGE_BONUS * coverage * field.weight;
@@ -260,9 +259,9 @@ const scoreEntry = <TDoc extends SearchDocument>(
             score: fieldScores[i],
             ranges: mergeRanges(
                 fieldRanges[i].map(([start, end]) =>
-                    toOriginalRange(field.normalized, start, end),
-                ),
-            ),
+                    toOriginalRange(field.normalized, start, end)
+                )
+            )
         });
     });
     matches.sort((a, b) => b.score - a.score);
@@ -270,7 +269,7 @@ const scoreEntry = <TDoc extends SearchDocument>(
     return {
         doc: entry.doc,
         score: (total + coverageBonus + phraseBonus) * (entry.doc.boost ?? 1),
-        matches,
+        matches
     };
 };
 
@@ -281,7 +280,7 @@ const NO_MATCH: TermMatch = { quality: 0, ranges: [] };
 export const matchTerm = (
     term: string,
     field: Pick<IndexedField, "normalized" | "tokens" | "weight">,
-    { fuzzy = true }: { fuzzy?: boolean } = {},
+    { fuzzy = true }: { fuzzy?: boolean } = {}
 ): TermMatch => {
     let quality = 0;
     const ranges: Array<Range> = [];
@@ -335,7 +334,7 @@ export const matchTerm = (
 const fuzzyMatchToken = (
     term: string,
     token: string,
-    maxEdits: number,
+    maxEdits: number
 ): { quality: number; length: number } | null => {
     const quality = (base: number, edits: number) =>
         base * (1 - EXTRA_EDIT_PENALTY * (edits - 1));
@@ -345,7 +344,7 @@ const fuzzyMatchToken = (
         if (edits <= maxEdits)
             return {
                 quality: quality(MATCH_QUALITY.fuzzy, edits),
-                length: token.length,
+                length: token.length
             };
     }
 
@@ -378,7 +377,7 @@ export const editDistance = (a: string, b: string, max = Infinity): number => {
             let value = Math.min(
                 prev[j] + 1,
                 current[j - 1] + 1,
-                prev[j - 1] + cost,
+                prev[j - 1] + cost
             );
             if (
                 i > 1 &&
@@ -417,7 +416,7 @@ export type HighlightSegment = { text: string; highlighted: boolean };
 
 export const segmentHighlights = (
     text: string,
-    ranges: ReadonlyArray<Range>,
+    ranges: ReadonlyArray<Range>
 ): Array<HighlightSegment> => {
     const segments: Array<HighlightSegment> = [];
     let cursor = 0;
@@ -428,7 +427,7 @@ export const segmentHighlights = (
         if (from > cursor)
             segments.push({
                 text: text.slice(cursor, from),
-                highlighted: false,
+                highlighted: false
             });
         segments.push({ text: text.slice(from, to), highlighted: true });
         cursor = to;
@@ -441,7 +440,7 @@ export const segmentHighlights = (
 export const excerpt = (
     text: string,
     ranges: ReadonlyArray<Range>,
-    radius = 60,
+    radius = 60
 ): { text: string; ranges: Array<Range> } => {
     if (text.length <= radius * 2 || ranges.length === 0)
         return { text, ranges: [...ranges] };
@@ -469,6 +468,6 @@ export const excerpt = (
         text: prefix + text.slice(start, end) + suffix,
         ranges: ranges
             .filter(([s, e]) => s >= start && e <= end)
-            .map(([s, e]) => [s + shift, e + shift]),
+            .map(([s, e]) => [s + shift, e + shift])
     };
 };

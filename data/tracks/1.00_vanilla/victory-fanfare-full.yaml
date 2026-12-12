@@ -10,9 +10,9 @@ arrangers: [Tsutomu Narita]
 order: 71
 duration: "0:40"
 albums:
-  - albumSlug: before-meteor
-    track: 71
+    - albumSlug: before-meteor
+      track: 71
 motifs:
-  - motifSlug: victory
-    origin: true
-    at: ["0:00-0:03"]
+    - motifSlug: victory
+      origin: true
+      at: ["0:00-0:03"]

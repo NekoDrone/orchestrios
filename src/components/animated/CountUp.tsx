@@ -5,7 +5,7 @@ import {
     useInView,
     useMotionValue,
     useReducedMotion,
-    useTransform,
+    useTransform
 } from "motion/react";
 import type { Easing } from "motion/react";
 
@@ -44,7 +44,7 @@ export const CountUp = ({
     locale,
     prefix = "",
     suffix = "",
-    className,
+    className
 }: CountUpProps) => {
     const ref = useRef<HTMLSpanElement>(null);
     const inView = useInView(ref, { once, amount: 0.4 });
@@ -59,14 +59,14 @@ export const CountUp = ({
         () =>
             new Intl.NumberFormat(locale, {
                 maximumFractionDigits: 0,
-                ...format,
+                ...format
             }),
-        [locale, formatKey],
+        [locale, formatKey]
     );
 
     const text = useTransform(
         count,
-        (value) => `${prefix}${formatter.format(value)}${suffix}`,
+        (value) => `${prefix}${formatter.format(value)}${suffix}`
     );
 
     useEffect(() => {
@@ -95,7 +95,7 @@ export const CountUp = ({
         startOnView,
         once,
         prefersReducedMotion,
-        count,
+        count
     ]);
 
     const finalText = `${prefix}${formatter.format(to)}${suffix}`;

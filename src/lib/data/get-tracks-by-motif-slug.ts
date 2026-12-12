@@ -5,13 +5,13 @@ import type { Result } from "#/lib/result";
 import type { TrackResolved } from "#/lib/types/data/track";
 
 export const getTracksByMotifSlug = (
-    slug: string,
+    slug: string
 ): Result<Array<TrackResolved>, string> => {
     if (!motifsMap.has(slug))
         return err(`Could not find motif from given slug: ${slug}`);
 
     const matches = tracksParsed.filter((track) =>
-        track.motifs.some((m) => m.motifSlug === slug),
+        track.motifs.some((m) => m.motifSlug === slug)
     );
 
     const resolved: Array<TrackResolved> = [];

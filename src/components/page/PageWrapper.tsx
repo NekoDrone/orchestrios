@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export const PageWrapper = ({
     children,
-    variant = "full",
+    variant = "full"
 }: {
     children: ReactNode;
     variant?: "full" | "half";

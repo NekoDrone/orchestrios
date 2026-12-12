@@ -9,8 +9,8 @@ arrangers: [Masayoshi Soken]
 order: 12
 duration: "1:25"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 13
+    - albumSlug: a-realm-reborn
+      track: 13
 motifs:
-  - motifSlug: return-of-the-hero
-    at: ["1:16-1:25"]
+    - motifSlug: return-of-the-hero
+      at: ["1:16-1:25"]

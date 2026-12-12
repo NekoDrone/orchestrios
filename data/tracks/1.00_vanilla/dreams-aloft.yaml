@@ -5,5 +5,5 @@ arrangers: [Ryo Yamazaki]
 order: 80
 duration: "1:19"
 albums:
-  - albumSlug: before-meteor
-    track: 80
+    - albumSlug: before-meteor
+      track: 80

@@ -12,9 +12,9 @@ arrangers: [Tsutomu Narita]
 order: 63
 duration: "3:08"
 albums:
-  - albumSlug: before-meteor
-    track: 63
+    - albumSlug: before-meteor
+      track: 63
 motifs:
-  - motifSlug: ascian
-    origin: true
-    at: ["0:00"]
+    - motifSlug: ascian
+      origin: true
+      at: ["0:00"]

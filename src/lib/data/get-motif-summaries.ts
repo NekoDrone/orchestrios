@@ -26,7 +26,7 @@ const releaseIndex = new Map(
 
 const byCatalogue = (a: MotifAppearance, b: MotifAppearance) =>
     (releaseIndex.get(a.track.release.slug) ?? Infinity) -
-    (releaseIndex.get(b.track.release.slug) ?? Infinity) ||
+        (releaseIndex.get(b.track.release.slug) ?? Infinity) ||
     compareTrackOrder(a.track, b.track);
 
 export const motifSummaries: ReadonlyArray<MotifSummary> = motifsParsed.map(

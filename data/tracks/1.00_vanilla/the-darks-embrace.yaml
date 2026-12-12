@@ -11,7 +11,7 @@ arrangers: [Tsutomu Narita]
 order: 68
 duration: "3:32"
 albums:
-  - albumSlug: before-meteor
-    track: 68
-  - albumSlug: a-realm-reborn
-    track: 96
+    - albumSlug: before-meteor
+      track: 68
+    - albumSlug: a-realm-reborn
+      track: 96

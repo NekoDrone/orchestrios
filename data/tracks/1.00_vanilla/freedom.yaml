@@ -10,7 +10,7 @@ arrangers: [Tsutomu Narita]
 order: 4
 duration: "5:29"
 albums:
-  - albumSlug: before-meteor
-    track: 4
+    - albumSlug: before-meteor
+      track: 4
 playsIn:
-  - activitySlug: the-parrock
+    - activitySlug: the-parrock

@@ -21,25 +21,25 @@ export default defineConfig({
                 "@typescript-eslint/consistent-type-imports": "error",
                 "@typescript-eslint/array-type": [
                     "error",
-                    { default: "generic" },
+                    { default: "generic" }
                 ],
                 "no-unused-vars": [
                     "warn",
                     {
                         args: "all",
                         argsIgnorePattern: "^_",
-                        varsIgnorePattern: "^_",
-                    },
+                        varsIgnorePattern: "^_"
+                    }
                 ],
                 "@typescript-eslint/no-unused-vars": [
                     "warn",
                     {
                         args: "all",
                         argsIgnorePattern: "^_",
-                        varsIgnorePattern: "^_",
-                    },
-                ],
-            },
+                        varsIgnorePattern: "^_"
+                    }
+                ]
+            }
         },
         {
             ignores: [
@@ -49,8 +49,8 @@ export default defineConfig({
                 ".output/",
                 ".wrangler/",
                 ".import/",
-                ".direnv/",
-            ],
-        },
-    ],
+                ".direnv/"
+            ]
+        }
+    ]
 });

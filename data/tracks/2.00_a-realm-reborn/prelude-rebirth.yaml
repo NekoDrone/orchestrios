@@ -10,11 +10,11 @@ arrangers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 order: 1
 duration: "1:16"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 1
+    - albumSlug: a-realm-reborn
+      track: 1
 motifs:
-  - motifSlug: prelude
-    at: ["0:00"]
+    - motifSlug: prelude
+      at: ["0:00"]
 playsIn:
-  - activitySlug: main-menu-a-realm-reborn
-  - activitySlug: main-menu-online
+    - activitySlug: main-menu-a-realm-reborn
+    - activitySlug: main-menu-online

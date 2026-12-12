@@ -3,7 +3,7 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 
 export const useModalMousedownEffect = ({
     setShowModal,
-    modalRef,
+    modalRef
 }: {
     setShowModal: Dispatch<SetStateAction<boolean>>;
     modalRef: RefObject<HTMLDivElement | null>;

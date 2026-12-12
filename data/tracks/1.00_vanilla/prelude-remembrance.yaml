@@ -10,9 +10,9 @@ arrangers: [Tsutomu Narita]
 order: 1
 duration: "5:50"
 albums:
-  - albumSlug: before-meteor
-    track: 1
+    - albumSlug: before-meteor
+      track: 1
 motifs:
-  - motifSlug: prelude
-    origin: true
-    at: ["0:00"]
+    - motifSlug: prelude
+      origin: true
+      at: ["0:00"]

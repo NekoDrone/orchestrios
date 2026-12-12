@@ -14,7 +14,7 @@ const SOURCE_TYPE_HUMANISE: Record<string, string> = {
     spotify: "Spotify",
     soundcloud: "SoundCloud",
     archive: "Internet Archive",
-    "square-enix-store": "Square Enix Store",
+    "square-enix-store": "Square Enix Store"
 };
 
 export const humaniseSourceType = (sourceType: string) =>

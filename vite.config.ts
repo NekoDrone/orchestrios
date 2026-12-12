@@ -18,29 +18,29 @@ import { SITE_URL } from "./src/lib/seo";
 // Enumerate every track from the data directory instead — build-time only.
 // Mirrors the globs in `src/lib/load.ts`, including stray (release-less) tracks.
 const trackPages = globSync(["data/tracks/*/*.yaml", "data/tracks/*.yaml"]).map(
-    (path) => ({ path: `/tracks/${slugFromPath(path)}` }),
+    (path) => ({ path: `/tracks/${slugFromPath(path)}` })
 );
 
 // Same for motifs: one page per file in the data directory.
 const motifPages = globSync("data/motifs/*.yaml").map((path) => ({
-    path: `/motifs/${slugFromPath(path)}`,
+    path: `/motifs/${slugFromPath(path)}`
 }));
 
 // And activities, filed by type: `data/activities/<type>/<slug>.yaml`.
 const activityPages = globSync([
     "data/activities/*/*.yaml",
-    "data/activities/*.yaml",
+    "data/activities/*.yaml"
 ]).map((path) => ({ path: `/activities/${slugFromPath(path)}` }));
 
 // And releases, which all live in one file. Commented-out entries start with `#`, so
 // anchoring on a bare `- slug:` skips them.
 const releasePages = [
-    ...readFileSync("data/releases.yaml", "utf8").matchAll(/^- slug: (\S+)$/gm),
+    ...readFileSync("data/releases.yaml", "utf8").matchAll(/^- slug: (\S+)$/gm)
 ].map(([, slug]) => ({ path: `/releases/${slug}` }));
 
 // And albums: one page per file in the data directory.
 const albumPages = globSync("data/albums/*.yaml").map((path) => ({
-    path: `/albums/${slugFromPath(path)}`,
+    path: `/albums/${slugFromPath(path)}`
 }));
 
 // Folder index routes (`_layout/tracks/index.tsx`) are discovered with a
@@ -55,10 +55,10 @@ const folderIndexPages = globSync("src/routes/_layout/*/index.tsx").flatMap(
             {
                 path: `${path}/`,
                 prerender: { enabled: false },
-                sitemap: { exclude: true },
-            },
+                sitemap: { exclude: true }
+            }
         ];
-    },
+    }
 );
 
 const config = defineConfig({
@@ -73,7 +73,7 @@ const config = defineConfig({
             // ("module is not defined"). Dev renders under Node instead; the
             // prerender step of `vite build` still runs against real workerd.
             devServer: { runner: "self" },
-            rollupConfig: { external: [/^@sentry\//] },
+            rollupConfig: { external: [/^@sentry\//] }
         }),
         tailwindcss(),
         tanstackStart({
@@ -87,7 +87,7 @@ const config = defineConfig({
                 // `load.ts` throws on malformed YAML or an unresolvable slug —
                 // let that break the build rather than ship a broken page.
                 failOnError: true,
-                autoStaticPathsDiscovery: true,
+                autoStaticPathsDiscovery: true
             },
             pages: [
                 // Still prerendered, but it's `noindex` and thin until a query runs.
@@ -97,14 +97,14 @@ const config = defineConfig({
                 ...motifPages,
                 ...activityPages,
                 ...releasePages,
-                ...albumPages,
+                ...albumPages
             ],
-            sitemap: { host: SITE_URL },
+            sitemap: { host: SITE_URL }
         }),
         viteReact(),
         babel({ presets: [reactCompilerPreset()] }),
-        yaml(),
-    ],
+        yaml()
+    ]
 });
 
 export default config;

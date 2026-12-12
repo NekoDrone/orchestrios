@@ -11,5 +11,5 @@ arrangers: [Masayoshi Soken]
 order: 97
 duration: "6:31"
 albums:
-  - albumSlug: before-meteor
-    track: 97
+    - albumSlug: before-meteor
+      track: 97

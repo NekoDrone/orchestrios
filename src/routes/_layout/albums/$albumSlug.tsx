@@ -67,7 +67,7 @@ function RouteComponent() {
     );
     useAtmosphereColor(
         (main && RELEASE_ATMOSPHERE_COLOR[main.release.slug]) ??
-        DEFAULT_ATMOSPHERE_COLOR
+            DEFAULT_ATMOSPHERE_COLOR
     );
 
     const { name, subtitle } = albumTitleParts(album);

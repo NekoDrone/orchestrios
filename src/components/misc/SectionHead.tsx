@@ -3,7 +3,7 @@ import { toRomanNumeral } from "#/lib/utils";
 export const SectionHead = ({
     label,
     num,
-    className = "mb-8 w-full",
+    className = "mb-8 w-full"
 }: {
     label: string;
     num: number;

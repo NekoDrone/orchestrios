@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 export const Diamond = ({
     filled = true,
     size = 7,
-    className,
+    className
 }: {
     filled?: boolean;
     size?: number;
@@ -27,7 +27,7 @@ export const Diamond = ({
                     stiffness: 260,
                     damping: 20,
                     mass: 0.5,
-                    duration: 0.1,
+                    duration: 0.1
                 }}
             />
         </span>

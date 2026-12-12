@@ -13,11 +13,11 @@ export const Route = createRootRoute({
     head: ({ matches }) => ({
         meta: [
             {
-                charSet: "utf-8",
+                charSet: "utf-8"
             },
             {
                 name: "viewport",
-                content: "width=device-width, initial-scale=1",
+                content: "width=device-width, initial-scale=1"
             },
             // Site-wide; every route adds its own page tags through `seo()`, and the
             // deepest match wins wherever a `name`/`property` repeats.
@@ -27,20 +27,20 @@ export const Route = createRootRoute({
             ...(matches.some(isNotFound)
                 ? [
                       { title: `Not found · ${SITE_NAME}` },
-                      { name: "robots", content: "noindex" },
+                      { name: "robots", content: "noindex" }
                   ]
-                : [{ title: SITE_NAME }]),
+                : [{ title: SITE_NAME }])
         ],
         links: [
             {
                 rel: "stylesheet",
-                href: appCss,
+                href: appCss
             },
-            { rel: "icon", href: "/favicon.ico", sizes: "any" },
-        ],
+            { rel: "icon", href: "/favicon.ico", sizes: "any" }
+        ]
     }),
     shellComponent: RootDocument,
-    notFoundComponent: RootNotFound,
+    notFoundComponent: RootNotFound
 });
 
 /**
@@ -76,13 +76,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 <Providers>{children}</Providers>
                 <TanStackDevtools
                     config={{
-                        position: "bottom-right",
+                        position: "bottom-right"
                     }}
                     plugins={[
                         {
                             name: "Tanstack Router",
-                            render: <TanStackRouterDevtoolsPanel />,
-                        },
+                            render: <TanStackRouterDevtoolsPanel />
+                        }
                     ]}
                 />
                 <Scripts />

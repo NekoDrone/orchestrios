@@ -10,8 +10,8 @@ arrangers: [Masayoshi Soken]
 order: 1
 duration: "6:58"
 albums:
-  - albumSlug: before-the-fall
-    track: 37
+    - albumSlug: before-the-fall
+      track: 37
 playsIn:
-  - activitySlug: sastasha-hard
-    note: Tween
+    - activitySlug: sastasha-hard
+      note: Tween

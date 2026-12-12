@@ -3,7 +3,7 @@ import type { Range } from "#/lib/search/engine";
 
 export const Highlight = ({
     text,
-    ranges = [],
+    ranges = []
 }: {
     text: string;
     ranges?: ReadonlyArray<Range>;
@@ -19,7 +19,7 @@ export const Highlight = ({
                 </mark>
             ) : (
                 segment.text
-            ),
+            )
         )}
     </>
 );

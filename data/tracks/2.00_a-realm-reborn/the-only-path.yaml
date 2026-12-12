@@ -10,8 +10,8 @@ arrangers: [Masayoshi Soken]
 order: 88
 duration: "0:59"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 106
+    - albumSlug: a-realm-reborn
+      track: 106
 motifs:
-  - motifSlug: prelude
-    at: ["0:20-0:34"]
+    - motifSlug: prelude
+      at: ["0:20-0:34"]

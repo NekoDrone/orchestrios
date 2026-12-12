@@ -10,12 +10,12 @@ arrangers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 order: 97
 duration: "2:40"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 115
+    - albumSlug: a-realm-reborn
+      track: 115
 motifs:
-  - motifSlug: return-of-the-hero
-    at: ["2:03-2:15"]
-  - motifSlug: prelude
-    at: ["2:17-2:23"]
-  - motifSlug: victory
-    at: ["2:25-2:32"]
+    - motifSlug: return-of-the-hero
+      at: ["2:03-2:15"]
+    - motifSlug: prelude
+      at: ["2:17-2:23"]
+    - motifSlug: victory
+      at: ["2:25-2:32"]

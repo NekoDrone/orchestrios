@@ -9,8 +9,8 @@ arrangers: [Masayoshi Soken]
 order: 30
 duration: "1:34"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 33
+    - albumSlug: a-realm-reborn
+      track: 33
 playsIn:
-  - activitySlug: sastasha
-    note: Tween
+    - activitySlug: sastasha
+      note: Tween

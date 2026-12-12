@@ -10,13 +10,13 @@ arrangers: [Masayoshi Soken]
 order: 32
 duration: "3:11"
 albums:
-  - albumSlug: a-realm-reborn
-    track: 36
+    - albumSlug: a-realm-reborn
+      track: 36
 playsIn:
-  - activitySlug: sastasha
-    note: Mid-boss
-  - activitySlug: the-praetorium
-    note: Boss 1
+    - activitySlug: sastasha
+      note: Mid-boss
+    - activitySlug: the-praetorium
+      note: Boss 1
 motifs:
-  - motifSlug: prelude
-    at: ["0:40-0:54"]
+    - motifSlug: prelude
+      at: ["0:40-0:54"]

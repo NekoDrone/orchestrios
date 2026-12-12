@@ -29,35 +29,35 @@ Timestamps come from the sheet notes in each track's import header and haven't b
 ### Launchpad tracks
 
 - [ ] **Torn from the Heavens**
-  - [ ] _Torn from the Heavens_ (0:33). Origin.
+    - [ ] _Torn from the Heavens_ (0:33). Origin.
 - [ ] **A New Hope**
-  - [ ] _Ul'dah_ (0:00). Origin.
+    - [ ] _Ul'dah_ (0:00). Origin.
 - [ ] **To the Sun**
-  - [ ] _To the Sun_. The sheet doesn't mark it, but _Where the Hearth Is_ quotes it, so this is probably the origin.
+    - [ ] _To the Sun_. The sheet doesn't mark it, but _Where the Hearth Is_ quotes it, so this is probably the origin.
 - [ ] **On Westerly Winds**
-  - [ ] _On Westerly Winds_. The sheet doesn't mark it, but _Where the Hearth Is_ quotes it, so this is probably the origin.
-  - [ ] _Limsa Lominsa_ (1:25)
+    - [ ] _On Westerly Winds_. The sheet doesn't mark it, but _Where the Hearth Is_ quotes it, so this is probably the origin.
+    - [ ] _Limsa Lominsa_ (1:25)
 - [ ] **Where the Hearth Is**: stacks three motifs at once at 3:20.
-  - [ ] _Ul'dah_ (0:16)
-  - [ ] _Limsa Lominsa_ (0:40, 1:44, 3:20)
-  - [ ] _Gridania_ (0:49)
-  - [ ] _On Westerly Winds_ (1:55, 3:20)
-  - [ ] _Serenity_ (2:20, 3:20)
-  - [ ] _To the Sun_ (3:08)
+    - [ ] _Ul'dah_ (0:16)
+    - [ ] _Limsa Lominsa_ (0:40, 1:44, 3:20)
+    - [ ] _Gridania_ (0:49)
+    - [ ] _On Westerly Winds_ (1:55, 3:20)
+    - [ ] _Serenity_ (2:20, 3:20)
+    - [ ] _To the Sun_ (3:08)
 - [ ] **Penitus**
-  - [ ] _Answers_ (0:24). Motif exists, just untagged.
-  - [ ] _Torn from the Heavens_ (2:14, 6:24)
-  - [ ] _The Maker's Ruin_ (2:41)
-  - [ ] _Hard to Miss_ (3:09)
-  - [ ] _Haukke Manor_ (4:44)
-  - [ ] _Halatali_ (5:43)
-  - [ ] _The Wanderer's Palace_ (6:11)
-  - [ ] _Prelude_ (5:40, 6:52). Motif exists, just untagged.
+    - [ ] _Answers_ (0:24). Motif exists, just untagged.
+    - [ ] _Torn from the Heavens_ (2:14, 6:24)
+    - [ ] _The Maker's Ruin_ (2:41)
+    - [ ] _Hard to Miss_ (3:09)
+    - [ ] _Haukke Manor_ (4:44)
+    - [ ] _Halatali_ (5:43)
+    - [ ] _The Wanderer's Palace_ (6:11)
+    - [ ] _Prelude_ (5:40, 6:52). Motif exists, just untagged.
 - [ ] **And You! A Realm Reborn Medley**
-  - [ ] _The Maker's Ruin_ (0:00)
-  - [ ] _Flight_ (0:54)
-  - [ ] _A Realm Reborn_ (1:31). Motif exists, just untagged.
-  - [ ] _Answers_ (1:45). Motif exists, just untagged.
+    - [ ] _The Maker's Ruin_ (0:00)
+    - [ ] _Flight_ (0:54)
+    - [ ] _A Realm Reborn_ (1:31). Motif exists, just untagged.
+    - [ ] _Answers_ (1:45). Motif exists, just untagged.
 
 ### Motifs to create
 

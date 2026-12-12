@@ -5,7 +5,7 @@ import { Outlet, createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_layout")({
     component: RouteComponent,
-    notFoundComponent: NotFound,
+    notFoundComponent: NotFound
 });
 
 function RouteComponent() {
