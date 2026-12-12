@@ -22,4 +22,13 @@ notes: |
     Second paragraph.
 ```
 
+If the activity sits inside another one (e.g. a sanctuary within a wider zone), set the optional `parentActivitySlug` to the parent's slug: its file name without `.yaml`. The two may be of different types; a sanctuary is a `city` whose parent is a `zone`. The activity's page links up to its parent, and the parent's page lists it among the activities it includes. Nesting can go as deep as needed, but every parent must exist and a chain of parents must never loop back on itself; validation fails otherwise.
+
+```yaml
+name: Some Sanctuary
+type: city
+releaseSlug: 6.0_endwalker
+parentActivitySlug: some-wider-zone
+```
+
 Once done, you may launch the dev server (`pnpm dev`), which will attempt to load the newly created file into the site. If there are any fields missing or incorrect in the YAML file, it will appear in the output of the dev server.
