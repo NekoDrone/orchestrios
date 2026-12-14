@@ -2,6 +2,13 @@
 
 This is just a simple todo list for tracks and motifs that I know I need to add, but I can't be bothered to go listen to the tracks at the moment.
 
+## Soundtrack Progress
+
+How far through each release's tracks (by `order`) I've listened.
+
+- [ ] **Before Meteor (1.0)** 2/104
+- [ ] **A Realm Reborn (2.0)** 5/97
+
 ## 1.0 Motifs
 
 Mostly weird and rarely reused in the rest of XIV, so low priority.
