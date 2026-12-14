@@ -1,6 +1,7 @@
 import { CollapsibleBody } from "#/components/page/CollapsibleBody";
 import { ReleaseSectionHeader } from "#/components/page/ReleaseSectionHeader";
 import { ReleaseRow } from "#/components/releases/ReleaseRow";
+import { majorOf } from "#/lib/data/get-release-summaries";
 import type { ExpansionSection } from "#/lib/data/get-release-summaries";
 import { motion } from "motion/react";
 import { useState } from "react";
@@ -11,9 +12,10 @@ export const ByExpansion = ({
 }: {
     section: ExpansionSection;
 }) => {
-    const [expanded, setExpanded] = useState(true);
+    const [expanded, setExpanded] = useState(false);
     const bodyId = `expansion-${expansion.slug}-body`;
     const trackCount = releases.reduce((n, r) => n + r.tracks.length, 0);
+    const major = majorOf(expansion);
 
     return (
         <motion.section
@@ -25,6 +27,7 @@ export const ByExpansion = ({
             viewport={{ once: true, amount: 0.1 }}
         >
             <ReleaseSectionHeader
+                label={major !== undefined ? `${major}.x` : undefined}
                 name={expansion.name}
                 expanded={expanded}
                 onToggle={() => setExpanded((e) => !e)}

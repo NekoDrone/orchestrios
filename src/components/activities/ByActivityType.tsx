@@ -13,7 +13,7 @@ export const ByActivityType = ({
 }: {
     section: ActivitySection;
 }) => {
-    const [expanded, setExpanded] = useState(true);
+    const [expanded, setExpanded] = useState(false);
     const bodyId = `${activityTypeSectionId(type)}-body`;
     const trackCount = new Set(
         activities.flatMap(({ tracks }) =>

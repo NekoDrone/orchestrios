@@ -16,7 +16,7 @@ export const ByRelease = ({
     release: Release;
     tracks: Array<(typeof tracksParsed)[number]>;
 }) => {
-    const [expanded, setExpanded] = useState(true);
+    const [expanded, setExpanded] = useState(false);
     const [jinglesExpanded, setJinglesExpanded] = useState(false);
     const bodyId = `${releaseSectionId(release.slug)}-body`;
     const jinglesId = `${releaseSectionId(release.slug)}-jingles`;

@@ -18,7 +18,7 @@ export const ByOriginRelease = ({
     release?: Release;
     motifs: Array<MotifSummary>;
 }) => {
-    const [expanded, setExpanded] = useState(true);
+    const [expanded, setExpanded] = useState(false);
     const bodyId = `motifs-${release?.slug ?? "unheard"}-body`;
 
     return (

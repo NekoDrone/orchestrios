@@ -56,7 +56,7 @@ export const releaseSummaries: ReadonlyArray<ReleaseSummary> = releasesParsed
     })
     .sort(byPatch);
 
-const majorOf = (release: Release) => /^(\d+)\./.exec(release.slug)?.[1];
+export const majorOf = (release: Release) => /^(\d+)\./.exec(release.slug)?.[1];
 
 export const getReleaseSummaryBySlug = (
     slug: string
