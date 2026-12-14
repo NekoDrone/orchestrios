@@ -1,6 +1,7 @@
 import { Diamond } from "#/components/misc/Diamond";
 import { SectionHead } from "#/components/misc/SectionHead";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
+import { Tooltip } from "#/components/misc/Tooltip";
 import { getTrackCountByMotifSlug } from "#/lib/data/get-track-count-by-motif-slug";
 import { unwrapOr } from "#/lib/result";
 import type { TrackMotifResolved } from "#/lib/types/data/track";
@@ -83,19 +84,7 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                         </span>
                     </div>
                 )}
-                <div className="divide-x divide-subtext flex py-1">
-                    {motif.at.map(({ start, end }) => {
-                        return (
-                            <span
-                                key={`${start}-${end ?? ""}`}
-                                className="whitespace-nowrap font-mono text-xs text-subtext px-2 first:pl-0 last:pr-0"
-                            >
-                                {numToDuration(start) +
-                                    (end ? ` – ${numToDuration(end)}` : "")}
-                            </span>
-                        );
-                    })}
-                </div>
+                <MotifTimestamps at={motif.at} />
                 <div>
                     <span>{motif.motif.description}</span>
                 </div>
@@ -112,5 +101,56 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                 </Link>
             </div>
         </motion.div>
+    );
+};
+
+const MAX_TIMESTAMPS = 5;
+
+const formatRange = ({ start, end }: TrackMotifResolved["at"][number]) =>
+    numToDuration(start) + (end ? ` – ${numToDuration(end)}` : "");
+
+const MotifTimestamps = ({ at }: { at: TrackMotifResolved["at"] }) => {
+    const shown = at.slice(0, MAX_TIMESTAMPS);
+    const overflow = at.slice(MAX_TIMESTAMPS);
+    const itemClassName =
+        "whitespace-nowrap font-mono text-xs text-subtext px-2 first:pl-0 last:pr-0";
+
+    return (
+        <div className="divide-x divide-subtext flex py-1">
+            {shown.map((range) => (
+                <span
+                    key={`${range.start}-${range.end ?? ""}`}
+                    className={itemClassName}
+                >
+                    {formatRange(range)}
+                </span>
+            ))}
+            {overflow.length > 0 && (
+                <Tooltip
+                    tooltip={
+                        <ul className="flex flex-col gap-0.5">
+                            {overflow.map((range) => (
+                                <li
+                                    key={`${range.start}-${range.end ?? ""}`}
+                                    className="whitespace-nowrap font-mono text-xs text-subtext"
+                                >
+                                    {formatRange(range)}
+                                </li>
+                            ))}
+                        </ul>
+                    }
+                    showCaret={false}
+                    className={`relative flex items-center ${itemClassName}`}
+                    tooltipClassName="left-1/2 z-10 mb-1 bg-surface border-overlay border-2 px-2 py-1"
+                >
+                    <span
+                        className="cursor-pointer hover:text-info transition-colors"
+                        aria-label={`${overflow.length} more: ${overflow.map(formatRange).join(", ")}`}
+                    >
+                        +{overflow.length}
+                    </span>
+                </Tooltip>
+            )}
+        </div>
     );
 };
