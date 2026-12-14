@@ -13,6 +13,11 @@ composers: [Masayoshi Soken]
 arrangers: [Masayoshi Soken, Nobuko Toda, Yoshitaka Suzuki]
 order: 4
 duration: "11:24"
+description: "For the Sultana!"
+notes: |
+    Oh boy, this one was a doozy. A New Hope (thank you for making me add "xiv" to the end of every search query I needed to make for this track by naming this A New Hope) is the day theme for Ul'dah. It's what you'll be most familiar with if you've got Ul'dah as your starting city and you're making your way through ARR.
+
+    A New Hope is (at the time of writing this while I'm doing the ARR tracks) perhaps the song with the most number of motif occurrences in the game. This is primarily because unlike both the Songbook and Compendium, I've decided to split the Ul'dah motif into two, since each part is used in distinct moments in the track. Splitting motifs like this is going to be a recurrence for Orchestrios, because I think it's cooler this way.
 albums:
     - albumSlug: a-realm-reborn
       track: 4

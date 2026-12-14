@@ -1,6 +1,8 @@
 name: Ul'dah I
-# FIXME: placeholder description
-description: The Ul'dah I motif.
+aka: [Ul'dah]
+description: Grand opening notes, the beginning of new adventure.
+notes: |
+    In Orchestrios, Ul'dah I and II are separate motifs for extra granularity when tagging tracks.
 related:
     - motifSlug: uldah-ii
       relation: Same city

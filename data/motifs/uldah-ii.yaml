@@ -1,6 +1,8 @@
 name: Ul'dah II
-# FIXME: placeholder description
-description: The Ul'dah II motif.
+description: Royalty.
+aka: [Ul'dah]
+notes: |
+    In Orchestrios, Ul'dah I and II are separate motifs for extra granularity when tagging tracks.
 related:
     - motifSlug: uldah-i
       relation: Same city
