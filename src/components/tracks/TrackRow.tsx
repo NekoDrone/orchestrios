@@ -5,9 +5,15 @@ import { getMotifBySlug } from "#/lib/data/get-motif-by-slug";
 import type { tracksParsed } from "#/lib/load";
 import { secondsToMinSecondsString } from "#/lib/utils/datetime";
 import { trackCode } from "#/lib/utils/track-code";
-import { ArrowUpRightIcon, PlusIcon } from "@phosphor-icons/react";
+import {
+    ArrowRightIcon,
+    ArrowUpRightIcon,
+    PlusIcon
+} from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { Fragment, useState } from "react";
+
+const MAX_PREVIEW_TIMESTAMPS = 3;
 
 export const TrackRow = ({
     track
@@ -154,27 +160,40 @@ export const TrackRow = ({
                                                     </span>
                                                 </div>
                                                 <span className="flex items-center">
-                                                    {m.at.map((ts) => (
-                                                        <Fragment
-                                                            key={ts.start}
-                                                        >
-                                                            <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext">
-                                                                {secondsToMinSecondsString(
-                                                                    ts.start
+                                                    {m.at
+                                                        .slice(
+                                                            0,
+                                                            MAX_PREVIEW_TIMESTAMPS
+                                                        )
+                                                        .map((ts) => (
+                                                            <Fragment
+                                                                key={ts.start}
+                                                            >
+                                                                <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext">
+                                                                    {secondsToMinSecondsString(
+                                                                        ts.start
+                                                                    )}
+                                                                </span>
+                                                                {ts.end && (
+                                                                    <>
+                                                                        <span className="flex-1 h-0.5 bg-overlay w-2" />
+                                                                        <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext">
+                                                                            {secondsToMinSecondsString(
+                                                                                ts.end
+                                                                            )}
+                                                                        </span>
+                                                                    </>
                                                                 )}
-                                                            </span>
-                                                            {ts.end && (
-                                                                <>
-                                                                    <span className="flex-1 h-0.5 bg-overlay w-2" />
-                                                                    <span className="text-[10.5px] border border-solid border-text/13 py-0.5 px-1 font-mono text-subtext">
-                                                                        {secondsToMinSecondsString(
-                                                                            ts.end
-                                                                        )}
-                                                                    </span>
-                                                                </>
-                                                            )}
-                                                        </Fragment>
-                                                    ))}
+                                                            </Fragment>
+                                                        ))}
+                                                    {m.at.length >
+                                                        MAX_PREVIEW_TIMESTAMPS && (
+                                                        <span className="text-[10.5px] py-0.5 pl-1.5 font-mono text-subtext">
+                                                            +
+                                                            {m.at.length -
+                                                                MAX_PREVIEW_TIMESTAMPS}
+                                                        </span>
+                                                    )}
                                                 </span>
                                             </div>
                                             {m.note && (
@@ -223,6 +242,15 @@ export const TrackRow = ({
                                 ))}
                             </p>
                         )}
+
+                        <Link
+                            to="/tracks/$trackSlug"
+                            params={{ trackSlug: track.slug }}
+                            className="mt-4 w-fit uppercase font-sans tracking-[0.2em] text-[9px] text-subtext hover:text-info transition-colors flex gap-1 items-center"
+                        >
+                            <span>See details</span>
+                            <ArrowRightIcon size={12} />
+                        </Link>
                     </div>
                 </div>
             </div>
