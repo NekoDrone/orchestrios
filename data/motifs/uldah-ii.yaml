@@ -1,0 +1,6 @@
+name: Ul'dah II
+# FIXME: placeholder description
+description: The Ul'dah II motif.
+related:
+    - motifSlug: uldah-i
+      relation: Same city

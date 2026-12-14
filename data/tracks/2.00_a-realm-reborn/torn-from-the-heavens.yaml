@@ -21,3 +21,6 @@ motifs:
       at: ["0:00-0:13"]
     - motifSlug: a-realm-reborn
       at: ["0:14-0:20", "2:12-2:18", "4:10-4:16"]
+    - motifSlug: torn-from-the-heavens
+      origin: true
+      at: ["0:33-0:58", "2:32-2:57", "4:31-4:56"]
