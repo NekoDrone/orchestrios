@@ -6,17 +6,13 @@ This is just a simple todo list for tracks and motifs that I know I need to add,
 
 How far through each release's tracks (by `order`) I've listened.
 
-- [ ] **Before Meteor (1.0)** 22/104. Next up: _Tears for Mor Dhona_ (23).
+- [ ] **Before Meteor (1.0)** 83/104. Next up: _Quick as Silver, Hard as Stone_ (84).
 - [ ] **A Realm Reborn (2.0)** 5/97
 
 ## 1.0 Motifs
 
 Mostly weird and rarely reused in the rest of XIV, so low priority. These motifs all exist already; they just need their origin stamped.
 
-- [ ] **Sahagin** — origin: _Battle Drums_
-- [ ] **Ifrit** — origin: _Primal Judgement_
-- [ ] **Thousand Maws of Toto-Rak** — origin: _The Dark's Embrace_
-- [ ] **Dzemael Darkhold** — origin: _The Dark's Embrace_
 - [ ] **Kobolds** — origin: _Quick as Silver, Hard as Stone_
 - [ ] **Ixal** — origin: _Flightless Wings_
 - [ ] **Relics** — origin: _Relics_

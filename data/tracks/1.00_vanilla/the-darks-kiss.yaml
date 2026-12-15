@@ -15,3 +15,6 @@ albums:
       track: 69
     - albumSlug: a-realm-reborn
       track: 97
+motifs:
+    - motifSlug: thousand-maws-of-toto-rak
+      at: ["0:16-1:03", "1:52-2:39"]
