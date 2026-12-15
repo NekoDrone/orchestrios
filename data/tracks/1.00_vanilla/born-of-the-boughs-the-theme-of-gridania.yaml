@@ -11,3 +11,6 @@ duration: "5:02"
 albums:
     - albumSlug: before-meteor
       track: 9
+playsIn:
+    - activitySlug: gridania
+      note: "1.0"

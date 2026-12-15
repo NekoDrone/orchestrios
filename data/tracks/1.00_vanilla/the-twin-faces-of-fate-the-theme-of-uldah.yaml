@@ -11,3 +11,6 @@ duration: "5:31"
 albums:
     - albumSlug: before-meteor
       track: 15
+playsIn:
+    - activitySlug: uldah
+      note: "1.0"

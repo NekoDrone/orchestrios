@@ -11,3 +11,6 @@ duration: "3:56"
 albums:
     - albumSlug: before-meteor
       track: 3
+playsIn:
+    - activitySlug: limsa-lominsa
+      note: "1.0"
