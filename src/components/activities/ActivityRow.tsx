@@ -1,27 +1,44 @@
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
-import type { ActivitySummary } from "#/lib/data/get-activity-sections";
+import {
+    getChildSummaries,
+    type ActivitySummary
+} from "#/lib/data/get-activity-sections";
 import { trackCode } from "#/lib/utils/track-code";
 import { releasePatchLabel } from "#/lib/utils/release";
-import { ArrowRightIcon, PlusIcon } from "@phosphor-icons/react";
+import {
+    ArrowElbowDownRightIcon,
+    ArrowRightIcon,
+    PlusIcon
+} from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
-/** Shared by the rows and the column header above them, so the two line up. */
 export const ACTIVITY_ROW_GRID =
     "grid grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_64px_44px_12px] gap-5 items-center pl-3 pr-[10px]";
 
-/** How many tracks the expanded row lists before handing off to the activity page. */
 const TRACKS_SHOWN = 6;
 
-export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
+const INDENT = 22;
+
+export const ActivityRow = ({
+    summary,
+    nested = false,
+    depth = 0
+}: {
+    summary: ActivitySummary;
+    nested?: boolean;
+    depth?: number;
+}) => {
     const [open, setOpen] = useState(false);
-    const { activity, parent, tracks } = summary;
+    const { activity, parent, children, tracks, allTracks } = summary;
     const panelId = `activity-${activity.slug}-details`;
     const toggle = () => setOpen((o) => !o);
 
     const shown = tracks.slice(0, TRACKS_SHOWN);
     const hidden = tracks.length - shown.length;
     const blurb = activity.description ?? activity.flavorText;
+    const showParent = parent && depth === 0;
+    const childRows = nested ? getChildSummaries(summary) : [];
 
     return (
         <li className={"group/row" + (open ? " bg-text/3" : "")}>
@@ -32,7 +49,21 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                 }
                 onClick={toggle}
             >
-                <div className="flex items-center gap-3 min-w-0">
+                <div
+                    className="flex items-center gap-3 min-w-0"
+                    style={
+                        depth > 0
+                            ? { paddingLeft: (depth - 1) * INDENT }
+                            : undefined
+                    }
+                >
+                    {depth > 0 && (
+                        <ArrowElbowDownRightIcon
+                            size={12}
+                            className="shrink-0 -mr-1 text-subtext"
+                            aria-hidden="true"
+                        />
+                    )}
                     <Link
                         to="/activities/$activitySlug"
                         params={{ activitySlug: activity.slug }}
@@ -41,15 +72,15 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                     >
                         {activity.name}
                     </Link>
-                    {parent && (
+                    {showParent && (
                         <span className="font-serif italic text-[15px] text-subtext overflow-hidden text-ellipsis whitespace-nowrap">
                             {parent.name}
                         </span>
                     )}
                 </div>
                 <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext">
-                    {tracks.length > 0
-                        ? tracks.map(({ track }) => track.title).join(" · ")
+                    {allTracks.length > 0
+                        ? allTracks.map((track) => track.title).join(" · ")
                         : "—"}
                 </span>
                 <span
@@ -59,7 +90,7 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                     {releasePatchLabel(activity.release)}
                 </span>
                 <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
-                    {tracks.length}
+                    {allTracks.length}
                 </span>
                 <button
                     type="button"
@@ -93,14 +124,21 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                 inert={!open}
             >
                 <div className="overflow-hidden">
-                    <div className="pt-0.5 pl-3 pb-6 pr-12 flex flex-col gap-4">
+                    <div
+                        className="pt-0.5 pl-3 pb-6 pr-12 flex flex-col gap-4"
+                        style={
+                            depth > 0
+                                ? { paddingLeft: 12 + depth * INDENT }
+                                : undefined
+                        }
+                    >
                         {blurb && (
                             <p className="text-[16px] text-subtext m-0 max-w-[60ch] font-medium">
                                 {blurb}
                             </p>
                         )}
 
-                        {parent && (
+                        {showParent && (
                             <p className="text-[11px] tracking-widest m-0 font-mono">
                                 <span className="text-subtext">Part of — </span>
                                 <Link
@@ -110,6 +148,31 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                                 >
                                     {parent.name}
                                 </Link>
+                            </p>
+                        )}
+                        {!nested && children.length > 0 && (
+                            <p className="text-[11px] tracking-widest m-0 font-mono">
+                                <span className="text-subtext">
+                                    Includes —{" "}
+                                </span>
+                                {children.map(({ activity: child }, i) => (
+                                    <Fragment key={child.slug}>
+                                        {i > 0 && (
+                                            <span className="text-subtext">
+                                                {" · "}
+                                            </span>
+                                        )}
+                                        <Link
+                                            to="/activities/$activitySlug"
+                                            params={{
+                                                activitySlug: child.slug
+                                            }}
+                                            className="hover:text-info transition-colors"
+                                        >
+                                            {child.name}
+                                        </Link>
+                                    </Fragment>
+                                ))}
                             </p>
                         )}
                         {tracks.length > 0 ? (
@@ -140,9 +203,12 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                                 </ol>
                             </div>
                         ) : (
-                            <SubmitChangeCallout className="italic text-[15px] text-text/50 m-0">
-                                No track has been tagged as playing here yet.
-                            </SubmitChangeCallout>
+                            children.length === 0 && (
+                                <SubmitChangeCallout className="italic text-[15px] text-text/50 m-0">
+                                    No track has been tagged as playing here
+                                    yet.
+                                </SubmitChangeCallout>
+                            )
                         )}
 
                         <Link
@@ -158,6 +224,19 @@ export const ActivityRow = ({ summary }: { summary: ActivitySummary }) => {
                             <ArrowRightIcon size={12} />
                         </Link>
                     </div>
+
+                    {childRows.length > 0 && (
+                        <ul className="list-none m-0 p-0 border-t border-overlay divide-y divide-overlay">
+                            {childRows.map((child) => (
+                                <ActivityRow
+                                    key={child.activity.slug}
+                                    summary={child}
+                                    nested
+                                    depth={depth + 1}
+                                />
+                            ))}
+                        </ul>
+                    )}
                 </div>
             </div>
         </li>

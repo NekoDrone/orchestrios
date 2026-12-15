@@ -32,7 +32,7 @@ export const Route = createFileRoute("/_layout/activities/$activitySlug")({
                 "Activity",
                 `/activities/${params.activitySlug}`
             );
-        const { activity, tracks } = loaderData;
+        const { activity, allTracks } = loaderData;
         // Labels keep their capitals ("PvP", "Gold Saucer"); "Other" reads as no type at all.
         const type =
             activity.type === "other"
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/_layout/activities/$activitySlug")({
             title: activity.name,
             kind: type ? `FFXIV ${type} music` : "FFXIV music",
             description: [
-                `The music of ${activity.name}, a Final Fantasy XIV ${type ?? "activity"} from ${activity.release.name}: ${plural(tracks.length, "track")} heard there.`,
+                `The music of ${activity.name}, a Final Fantasy XIV ${type ?? "activity"} from ${activity.release.name}: ${plural(allTracks.length, "track")} heard there.`,
                 activity.description
             ]
                 .filter(Boolean)
@@ -55,7 +55,7 @@ export const Route = createFileRoute("/_layout/activities/$activitySlug")({
 });
 
 function RouteComponent() {
-    const { activity, parent, tracks } = Route.useLoaderData();
+    const { activity, parent, allTracks } = Route.useLoaderData();
     const { release } = activity;
     useAtmosphereColor(
         RELEASE_ATMOSPHERE_COLOR[release.slug] ?? DEFAULT_ATMOSPHERE_COLOR
@@ -134,14 +134,17 @@ function RouteComponent() {
                     <div className="h-full flex flex-col gap-10">
                         <dl className="m-0 border-l border-text/13 pl-6 flex flex-col gap-6">
                             <HeroStat label="Music">
+                                {/* Includes what's nested in it, same as its row. */}
                                 <CountUp
-                                    to={tracks.length}
+                                    to={allTracks.length}
                                     duration={1}
                                     startOnView={false}
                                     locale="en"
                                 />
                                 <HeroStatUnit>
-                                    {tracks.length === 1 ? "track" : "tracks"}
+                                    {allTracks.length === 1
+                                        ? "track"
+                                        : "tracks"}
                                 </HeroStatUnit>
                             </HeroStat>
                             <HeroStat label="Introduced">
@@ -172,7 +175,6 @@ function RouteComponent() {
     );
 }
 
-/** The small line above the title: "Activity ◆ Dungeon · 2.0". */
 const EYEBROW =
     "self-start inline-flex flex-wrap gap-x-4 gap-y-1 items-center font-sans font-light text-[11px] uppercase tracking-[0.42em]";
 

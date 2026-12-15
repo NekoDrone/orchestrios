@@ -49,7 +49,6 @@ function RouteComponent() {
         () => getActivitySections({ query: deferredQuery }),
         [deferredQuery]
     );
-    // The flat sorts; the grouped one reads from `sections` instead.
     const flat = useMemo(() => {
         const summaries = getActivitySummaries({ query: deferredQuery });
         switch (sortStrategy) {
@@ -61,8 +60,14 @@ function RouteComponent() {
                 return [];
         }
     }, [deferredQuery, sortStrategy]);
+    const searching = deferredQuery.trim() !== "";
     const activitiesCount = sections.reduce(
-        (acc, { activities }) => acc + activities.length,
+        (acc, { activities }) =>
+            acc +
+            activities.reduce(
+                (n, { nestedCount }) => n + 1 + (searching ? 0 : nestedCount),
+                0
+            ),
         0
     );
 
@@ -130,6 +135,7 @@ function RouteComponent() {
                                 <ByActivityType
                                     key={section.type}
                                     section={section}
+                                    nested={!searching}
                                 />
                             ))}
                         </AnimatePresence>
@@ -145,6 +151,7 @@ function RouteComponent() {
                                 <ActivityRow
                                     key={s.activity.slug}
                                     summary={s}
+                                    nested={!searching}
                                 />
                             ))}
                         </motion.ul>

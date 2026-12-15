@@ -7,18 +7,21 @@ import { CollapsibleBody } from "#/components/page/CollapsibleBody";
 import { motion } from "motion/react";
 import { useState } from "react";
 
-/** One activity type's group on the activities page. Rows arrive already sorted. */
 export const ByActivityType = ({
-    section: { type, activities }
+    section: { type, activities },
+    nested
 }: {
     section: ActivitySection;
+    nested: boolean;
 }) => {
     const [expanded, setExpanded] = useState(false);
     const bodyId = `${activityTypeSectionId(type)}-body`;
+    const activityCount = activities.reduce(
+        (acc, { nestedCount }) => acc + 1 + (nested ? nestedCount : 0),
+        0
+    );
     const trackCount = new Set(
-        activities.flatMap(({ tracks }) =>
-            tracks.map(({ track }) => track.slug)
-        )
+        activities.flatMap(({ allTracks }) => allTracks.map((t) => t.slug))
     ).size;
 
     return (
@@ -37,15 +40,19 @@ export const ByActivityType = ({
                 onToggle={() => setExpanded((e) => !e)}
                 controls={bodyId}
             >
-                {activities.length}{" "}
-                {activities.length === 1 ? "activity" : "activities"} ·{" "}
-                {trackCount} {trackCount === 1 ? "track" : "tracks"}
+                {activityCount}{" "}
+                {activityCount === 1 ? "activity" : "activities"} · {trackCount}{" "}
+                {trackCount === 1 ? "track" : "tracks"}
             </ReleaseSectionHeader>
 
             <CollapsibleBody id={bodyId} expanded={expanded}>
                 <ul className="divide-y divide-overlay list-none m-0 p-0">
                     {activities.map((s) => (
-                        <ActivityRow key={s.activity.slug} summary={s} />
+                        <ActivityRow
+                            key={s.activity.slug}
+                            summary={s}
+                            nested={nested}
+                        />
                     ))}
                 </ul>
             </CollapsibleBody>
