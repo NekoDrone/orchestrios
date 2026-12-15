@@ -14,3 +14,8 @@ albums:
       track: 21
     - albumSlug: before-the-fall
       track: 40
+playsIn:
+    - activitySlug: coerthas
+      note: Battle (1.0)
+    # TODO(A Realm Reborn): also tag to A-rank hunts.
+    # TODO(A Realm Reborn): also tag to Snowcloak (final boss).

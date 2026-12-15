@@ -7,8 +7,18 @@
 title: Starlight and Sellswords
 composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
+description: Jandelaine the Aesthetician
+notes: |
+    Before the release of A Realm Reborn, this track would play during Guildleves in Coerthas.
+
+    Since then, this track still appears in XIV, but in cutscenes relating to Jandelaine the Aesthetician.
 order: 22
 duration: "3:49"
 albums:
     - albumSlug: before-meteor
       track: 22
+playsIn:
+    - activitySlug: underscores-evergreen
+      note: Aesthetician
+    - activitySlug: coerthas
+      note: Guildleves (1.0)

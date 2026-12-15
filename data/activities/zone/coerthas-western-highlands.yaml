@@ -1,0 +1,9 @@
+name: Coerthas Western Highlands
+type: zone
+releaseSlug: 1.00_vanilla
+parentActivitySlug: coerthas
+description: A region of Coerthas.
+notes: |
+    This zone is the only zone in the game to have appeared in 1.0 and Heavensward, but not in A Realm Reborn, meaning that for a period of about a year and nine months, there was a region in the game which remained inaccessible even though you could have before. A similar story exists for the Eastern Highlands, though that region still remains inaccessible to this day.
+
+    For consistency within Orchestrios, we have tagged this zone to 1.0 and not Heavensward because *technically* it released in 1.0.
