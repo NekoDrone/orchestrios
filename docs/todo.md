@@ -13,7 +13,6 @@ How far through each release's tracks (by `order`) I've listened.
 
 Mostly weird and rarely reused in the rest of XIV, so low priority. These motifs all exist already; they just need their origin stamped.
 
-- [ ] **Amal'jaa** — origin: _Smoulder_ (a 2.0 track)
 - [ ] **Sahagin** — origin: _Battle Drums_
 - [ ] **Ifrit** — origin: _Primal Judgement_
 - [ ] **Thousand Maws of Toto-Rak** — origin: _The Dark's Embrace_
@@ -86,7 +85,6 @@ Already created, but not stamped on any track yet: **A Fell Air**, **Amdapor Kee
 
 ## FF Staple Motifs
 
-Series-wide motifs. Already added: **Main Theme**, **Prelude**, **Victory**.
+Series-wide motifs. Already added: **Chocobo**, **Main Theme**, **Prelude**, **Victory**.
 
-- [ ] **Chocobo** — for XIV, origin set to _Eorzea de Chocobo_
 - [ ] **Moogles** — for XIV, origin set to _Seven Jesters_

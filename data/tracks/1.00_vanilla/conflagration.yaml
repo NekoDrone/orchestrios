@@ -12,3 +12,6 @@ duration: "5:01"
 albums:
     - albumSlug: before-meteor
       track: 55
+motifs:
+    - motifSlug: amaljaa
+      at: ["0:00-0:28", "2:17-2:45", "4:34-5:01"]

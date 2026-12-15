@@ -14,3 +14,14 @@ albums:
       track: 59
     - albumSlug: a-realm-reborn
       track: 10
+motifs:
+    - motifSlug: chocobo
+      at:
+          [
+              "0:12-0:36",
+              "0:38-1:03",
+              "1:15-1:39",
+              "1:41-2:06",
+              "2:18-2:42",
+              "2:44-2:53"
+          ]
