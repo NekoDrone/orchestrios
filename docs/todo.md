@@ -13,7 +13,6 @@ How far through each release's tracks (by `order`) I've listened.
 
 Mostly weird and rarely reused in the rest of XIV, so low priority. These motifs all exist already; they just need their origin stamped.
 
-- [ ] **Gathering** — origin: _Nature's Bounty_
 - [ ] **Amal'jaa** — origin: _Smoulder_ (a 2.0 track)
 - [ ] **Sahagin** — origin: _Battle Drums_
 - [ ] **Ifrit** — origin: _Primal Judgement_

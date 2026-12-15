@@ -5,8 +5,16 @@
 title: Nature's Bounty
 composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
+description: Very classic cutscene underscore
+notes: |
+    Basically the entire track is a repetition of the motif of the same name.
 order: 32
 duration: "2:21"
 albums:
     - albumSlug: before-meteor
       track: 32
+motifs:
+    - motifSlug: natures-bounty
+      origin: true
+      at: ["0:00-1:29"]
+      note: Whole track
