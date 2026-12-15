@@ -1,6 +1,7 @@
 import { Diamond } from "#/components/misc/Diamond";
 import { SectionHead } from "#/components/misc/SectionHead";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
+import { CollapsibleBody } from "#/components/page/CollapsibleBody";
 import { getReleaseBySlug } from "#/lib/data/get-release-by-slug";
 import { unwrap } from "#/lib/result";
 import type { TrackActivityResolved } from "#/lib/types/data/track";
@@ -10,10 +11,14 @@ import { Route } from "#/routes/_layout/tracks/$trackSlug";
 import {
     ArrowRightIcon,
     ArrowUpRightIcon,
+    CaretDownIcon,
     CaretRightIcon
 } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
-import { Fragment } from "react";
+import { Fragment, useId, useState } from "react";
+
+/** How many "Plays in" cards show before the rest fold away behind a toggle. */
+const PLAYS_IN_VISIBLE = 3;
 
 export const TrackActivities = () => {
     return (
@@ -30,16 +35,56 @@ export const TrackActivities = () => {
 
 const PlaysIn = () => {
     const track = Route.useLoaderData();
-    return (
-        <div className="pb-12 flex flex-col gap-2">
-            {track.playsIn.length > 0 ? (
-                track.playsIn.map((entry) => (
-                    <PlaysInCard key={entry.activitySlug} entry={entry} />
-                ))
-            ) : (
+    const [expanded, setExpanded] = useState(false);
+    const hiddenId = useId();
+
+    if (track.playsIn.length === 0) {
+        return (
+            <div className="pb-12 flex flex-col gap-2">
                 <SubmitChangeCallout>
                     ...nowhere! This track does not play in an activity.
                 </SubmitChangeCallout>
+            </div>
+        );
+    }
+
+    const visible = track.playsIn.slice(0, PLAYS_IN_VISIBLE);
+    const hidden = track.playsIn.slice(PLAYS_IN_VISIBLE);
+
+    return (
+        <div className="pb-12 flex flex-col gap-2">
+            {visible.map((entry) => (
+                <PlaysInCard key={entry.activitySlug} entry={entry} />
+            ))}
+            {hidden.length > 0 && (
+                <>
+                    <CollapsibleBody id={hiddenId} expanded={expanded}>
+                        <div className="flex flex-col gap-2">
+                            {hidden.map((entry) => (
+                                <PlaysInCard
+                                    key={entry.activitySlug}
+                                    entry={entry}
+                                />
+                            ))}
+                        </div>
+                    </CollapsibleBody>
+                    <button
+                        type="button"
+                        className="self-start flex items-center gap-2 appearance-none bg-transparent border-0 py-1 cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.24em] text-subtext hover:text-info transition-colors"
+                        aria-expanded={expanded}
+                        aria-controls={hiddenId}
+                        onClick={() => setExpanded((e) => !e)}
+                    >
+                        {expanded ? "Show fewer" : `and ${hidden.length} more`}
+                        <CaretDownIcon
+                            size={10}
+                            className={
+                                "transition-transform" +
+                                (expanded ? " rotate-180" : "")
+                            }
+                        />
+                    </button>
+                </>
             )}
         </div>
     );
@@ -105,8 +150,8 @@ const PlaysInCard = ({
             )}
             <Link
                 className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext pb-1 pt-3 hover:text-info flex gap-1 items-center"
-                to="/releases/$releaseSlug"
-                params={{ releaseSlug: activityRelease.slug }}
+                to="/activities/$activitySlug"
+                params={{ activitySlug }}
             >
                 <span>See more</span>
                 <ArrowRightIcon size={12} />
