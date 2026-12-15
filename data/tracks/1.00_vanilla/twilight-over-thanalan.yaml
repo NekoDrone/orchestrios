@@ -13,3 +13,7 @@ duration: "4:11"
 albums:
     - albumSlug: before-meteor
       track: 16
+motifs:
+    - motifSlug: twilight-over-thanalan
+      origin: true
+      at: ["0:00-0:14"]

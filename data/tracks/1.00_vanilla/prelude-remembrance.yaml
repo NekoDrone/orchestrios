@@ -7,6 +7,11 @@
 title: Prelude - Remembrance
 composers: [Nobuo Uematsu]
 arrangers: [Tsutomu Narita]
+description: Original 1.0 Title Screen
+notes: |
+    This track played in the now-inaccessible 1.0 version of the title screen.
+
+    The original 1.0 title screen was very blinding! If you search up images of the title screen, you'll see that it's much simpler than what we have today starting from ARR on till Dawntrail. Basic black text on a blinding white background, with the 1.0 logo at the top.
 order: 1
 duration: "5:50"
 albums:
@@ -16,3 +21,5 @@ motifs:
     - motifSlug: prelude
       origin: true
       at: ["0:00"]
+playsIn:
+    - activitySlug: title-screen-1-0

@@ -16,5 +16,4 @@ motifs:
     - motifSlug: prelude
       at: ["0:00"]
 playsIn:
-    - activitySlug: main-menu-a-realm-reborn
-    - activitySlug: main-menu-online
+    - activitySlug: title-screen-a-realm-reborn
