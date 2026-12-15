@@ -12,3 +12,18 @@ duration: "3:04"
 albums:
     - albumSlug: a-realm-reborn
       track: 19
+playsIn:
+    - activitySlug: la-noscea
+      note: Battle
+    - activitySlug: lower-la-noscea
+      note: Battle
+    - activitySlug: middle-la-noscea
+      note: Battle
+    - activitySlug: eastern-la-noscea
+      note: Battle
+    - activitySlug: western-la-noscea
+      note: Battle
+    - activitySlug: outer-la-noscea
+      note: Battle
+    - activitySlug: upper-la-noscea
+      note: Battle

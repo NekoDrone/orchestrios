@@ -12,3 +12,5 @@ duration: "5:17"
 albums:
     - albumSlug: before-meteor
       track: 5
+playsIn:
+    - activitySlug: limsa-lominsa-introduction
