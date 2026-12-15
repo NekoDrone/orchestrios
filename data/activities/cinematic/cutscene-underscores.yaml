@@ -1,3 +1,10 @@
 name: Cutscene Underscores
 type: cinematic
 releaseSlug: 1.00_vanilla
+description: Tracks that are often reused
+notes: |
+    An "Underscore" (score underneath) is the cinematographic term for any piece of music that's played "in the backgrund" of a given cutscene. XIV has plenty of these, and a good number of them originate from 1.0. The best example of an underscore track is Canticle.
+
+    This "activity" is just a holding container to help filter between the various expansions, and to categorise tracks that are evergreen and used across the whole of XIV. Again, see Canticle.
+
+    Headliner cutscenes, such as the Answers trailer (actually called A New Beginning!) are NOT filed here. This is purely for the underscores.

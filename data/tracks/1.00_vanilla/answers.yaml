@@ -16,6 +16,8 @@ duration: "7:08"
 albums:
     - albumSlug: before-meteor
       track: 104
+playsIn:
+    - activitySlug: opening-cinematic-arr
 motifs:
     - motifSlug: answers
       origin: true
