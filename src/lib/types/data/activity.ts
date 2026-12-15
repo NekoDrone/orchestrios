@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const Activity = z.object({
     name: z.string(),
+    // The order here is the order of the sections on the activities page.
     type: z.enum([
         "city", // city-states and sanctuaries (e.g. Gridania, Idyllshire)
         "zone", // field areas, housing
@@ -16,9 +17,9 @@ export const Activity = z.object({
         "solo-duty", // instanced MSQ/quest battles
         "pvp",
         "gold-saucer",
+        "cinematic",
         "menu",
         "system", // UI and gameplay cues: quest accept/complete, level up, duty complete
-        "cinematic",
         "other"
     ]),
     /** The game's own text for the activity, quoted as-is. */
