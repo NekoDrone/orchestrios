@@ -18,6 +18,6 @@ albums:
 motifs:
     - motifSlug: wrath-of-the-eikons
       origin: true
-      at: ["0:34-0:50"]
+      at: ["0:34-0:50", "2:22-2:38"]
     - motifSlug: garlean-empire
-      at: ["1:06-1:30", "2:54-3:17"]
+      at: ["1:06-1:30", "2:54-3:18"]

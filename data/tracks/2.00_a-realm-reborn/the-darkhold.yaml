@@ -12,3 +12,7 @@ duration: "1:12"
 albums:
     - albumSlug: a-realm-reborn
       track: 74
+motifs:
+    - motifSlug: dzemael-darkhold
+      origin: true
+      at: ["0:14-0:46"]

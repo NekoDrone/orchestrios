@@ -15,3 +15,7 @@ albums:
       track: 66
     - albumSlug: a-realm-reborn
       track: 44
+motifs:
+    - motifSlug: ifrit
+      origin: true
+      at: ["1:55-2:20", "3:37-4:02"]
