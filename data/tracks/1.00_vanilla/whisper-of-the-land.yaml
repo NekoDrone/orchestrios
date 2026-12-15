@@ -12,3 +12,8 @@ duration: "5:27"
 albums:
     - albumSlug: before-meteor
       track: 10
+playsIn:
+    - activitySlug: gridania-introduction
+    - activitySlug: the-black-shroud
+      note: "1.0 (1.18+)"
+    # TODO: (Shadowbringers) also tag to the settlements in the Rak'tika Greatwoods.

@@ -17,3 +17,6 @@ motifs:
     - motifSlug: twilight-over-thanalan
       origin: true
       at: ["0:00-0:14"]
+playsIn:
+    - activitySlug: thanalan
+      note: "1.0 (pre-1.18)"

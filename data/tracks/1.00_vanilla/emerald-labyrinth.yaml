@@ -12,3 +12,7 @@ duration: "3:32"
 albums:
     - albumSlug: before-meteor
       track: 11
+playsIn:
+    - activitySlug: palace-of-the-dead
+    - activitySlug: the-black-shroud
+      note: "1.0 (pre-1.18)"

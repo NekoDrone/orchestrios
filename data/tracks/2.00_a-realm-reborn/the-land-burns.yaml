@@ -12,3 +12,16 @@ duration: "3:04"
 albums:
     - albumSlug: a-realm-reborn
       track: 6
+playsIn:
+    - activitySlug: thanalan
+      note: Battle
+    - activitySlug: central-thanalan
+      note: Battle
+    - activitySlug: western-thanalan
+      note: Battle
+    - activitySlug: eastern-thanalan
+      note: Battle
+    - activitySlug: southern-thanalan
+      note: Battle
+    - activitySlug: northern-thanalan
+      note: Battle

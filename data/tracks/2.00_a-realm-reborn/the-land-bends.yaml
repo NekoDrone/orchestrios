@@ -12,3 +12,14 @@ duration: "2:49"
 albums:
     - albumSlug: a-realm-reborn
       track: 28
+playsIn:
+    - activitySlug: the-black-shroud
+      note: Battle
+    - activitySlug: central-shroud
+      note: Battle
+    - activitySlug: north-shroud
+      note: Battle
+    - activitySlug: east-shroud
+      note: Battle
+    - activitySlug: south-shroud
+      note: Battle

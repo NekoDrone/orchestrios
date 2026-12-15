@@ -14,3 +14,5 @@ albums:
       track: 5
 playsIn:
     - activitySlug: limsa-lominsa-introduction
+    - activitySlug: la-noscea
+      note: "1.0 (pre-1.18)"

@@ -12,3 +12,6 @@ duration: "3:27"
 albums:
     - albumSlug: before-meteor
       track: 13
+playsIn:
+    - activitySlug: the-black-shroud
+      note: Guildleves (1.0)

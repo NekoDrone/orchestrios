@@ -12,3 +12,6 @@ duration: "3:03"
 albums:
     - albumSlug: before-meteor
       track: 12
+playsIn:
+    - activitySlug: the-black-shroud
+      note: Battle (1.0)

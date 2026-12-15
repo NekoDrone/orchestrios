@@ -12,3 +12,6 @@ duration: "3:19"
 albums:
     - albumSlug: before-meteor
       track: 19
+playsIn:
+    - activitySlug: thanalan
+      note: Guildleves (1.0)

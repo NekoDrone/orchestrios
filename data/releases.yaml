@@ -40,10 +40,10 @@
 #   name: The Gears of Change
 #   year: 2016
 #   shorthand: HW2
-# - slug: 3.30_revenge-of-the-horde
-#   name: Revenge of the Horde
-#   year: 2016
-#   shorthand: HW3
+- slug: 3.30_revenge-of-the-horde
+  name: Revenge of the Horde
+  year: 2016
+  shorthand: HW3
 # - slug: 3.40_soul-surrender
 #   name: Soul Surrender
 #   year: 2016
