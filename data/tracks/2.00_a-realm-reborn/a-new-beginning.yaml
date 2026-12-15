@@ -9,11 +9,11 @@ links:
 playsIn:
     - activitySlug: opening-cinematic-arr
 motifs:
+    - motifSlug: answers
+      at: ["0:00-0:20"]
     - motifSlug: a-realm-reborn
       origin: true
       at: ["5:42-5:50"]
-    - motifSlug: answers
-      at: ["0:00-0:20"]
     - motifSlug: prelude
       at: ["6:24-6:42"]
     - motifSlug: return-of-the-hero
