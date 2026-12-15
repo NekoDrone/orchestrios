@@ -25,7 +25,7 @@ export const TrackTimeline = () => {
                 description:
                     motifs.length === 0
                         ? "This track does not feature any motifs, if you were hoping to find any"
-                        : "The track in full; its motifs follow below",
+                        : "Track timeline; see motif timestamps below",
                 related: []
             },
             origin: false,
