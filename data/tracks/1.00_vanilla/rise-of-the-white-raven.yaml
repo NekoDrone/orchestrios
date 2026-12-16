@@ -24,10 +24,10 @@ albums:
     - albumSlug: before-the-fall
       track: 18
 motifs:
+    - motifSlug: prelude
+      at: ["0:00-0:20"]
+      clip: clips/rise-of-the-white-raven/prelude.webm
     - motifSlug: white-raven
       origin: true
       at: ["1:38-2:00"]
       clip: clips/rise-of-the-white-raven/white-raven.webm
-    - motifSlug: prelude
-      at: ["0:00-0:20"]
-      clip: clips/rise-of-the-white-raven/prelude.webm
