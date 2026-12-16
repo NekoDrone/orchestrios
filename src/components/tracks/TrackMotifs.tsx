@@ -13,7 +13,6 @@ import { ClipButton } from "#/components/clips/ClipButton";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { useRef } from "react";
 
 export const TrackMotifs = () => {
     const track = Route.useLoaderData();
@@ -37,7 +36,6 @@ export const TrackMotifs = () => {
 
 const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
     const { activeSrc } = useClip();
-    const progressRef = useRef<HTMLDivElement>(null);
     const clipSrc = motif.clip && clipUrl(motif.clip);
     const backlinkCount = unwrapOr(
         getTrackCountByMotifSlug(motif.motifSlug),
@@ -99,7 +97,6 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                     <ClipButton
                         src={clipSrc}
                         label={`${motif.motif.name} snippet`}
-                        progressRef={progressRef}
                         className="mt-3 self-start"
                     />
                 )}
@@ -115,13 +112,6 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                     <ArrowRightIcon size={12} />
                 </Link>
             </div>
-            {clipSrc && (
-                <div
-                    ref={progressRef}
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-info"
-                />
-            )}
         </motion.div>
     );
 };
