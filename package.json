@@ -12,6 +12,7 @@
         "data:tracks:amend": "tsx scripts/amend-track.ts",
         "data:motifs:add": "tsx scripts/add-motif.ts",
         "data:motifs:stamp": "tsx scripts/stamp-motif.ts",
+        "data:clips:cut": "tsx scripts/cut-clips.ts",
         "generate-routes": "tsr generate",
         "build": "vite build",
         "preview": "vite preview",
