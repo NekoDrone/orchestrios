@@ -7,9 +7,13 @@ import { unwrapOr } from "#/lib/result";
 import type { TrackMotifResolved } from "#/lib/types/data/track";
 import { Route } from "#/routes/_layout/tracks/$trackSlug";
 import { numToDuration } from "#/lib/utils";
+import { clipUrl } from "#/lib/utils/clip";
+import { useClip } from "#/lib/hooks/useClipPlayback";
+import { ClipButton } from "#/components/clips/ClipButton";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { useRef } from "react";
 
 export const TrackMotifs = () => {
     const track = Route.useLoaderData();
@@ -32,6 +36,9 @@ export const TrackMotifs = () => {
 };
 
 const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
+    const { activeSrc } = useClip();
+    const progressRef = useRef<HTMLDivElement>(null);
+    const clipSrc = motif.clip && clipUrl(motif.clip);
     const backlinkCount = unwrapOr(
         getTrackCountByMotifSlug(motif.motifSlug),
         0
@@ -42,7 +49,7 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
             className="relative pl-4 py-4 hover:bg-surface-alt transition-colors w-[98%] grid grid-cols-[22px_1fr]"
             initial="rest"
             whileHover="hover"
-            animate="rest"
+            animate={clipSrc && activeSrc === clipSrc ? "hover" : "rest"}
         >
             <motion.div
                 className="absolute left-0 top-0 h-full w-0.5 bg-info"
@@ -88,6 +95,14 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                 <div>
                     <span>{motif.motif.description}</span>
                 </div>
+                {clipSrc && (
+                    <ClipButton
+                        src={clipSrc}
+                        label={`${motif.motif.name} snippet`}
+                        progressRef={progressRef}
+                        className="mt-3 self-start"
+                    />
+                )}
                 <Link
                     className="uppercase font-sans tracking-[0.2em] text-[9px] text-subtext pb-1 pt-3 hover:text-info flex gap-1 items-center"
                     to="/motifs/$motifSlug"
@@ -100,6 +115,13 @@ const Motif = ({ motif }: { motif: TrackMotifResolved }) => {
                     <ArrowRightIcon size={12} />
                 </Link>
             </div>
+            {clipSrc && (
+                <div
+                    ref={progressRef}
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-info"
+                />
+            )}
         </motion.div>
     );
 };
