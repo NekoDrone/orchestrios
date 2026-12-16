@@ -1,17 +1,24 @@
 {
-    "$schema": "node_modules/wrangler/config-schema.json",
-    "name": "orchestrios",
-    "compatibility_date": "2026-07-25",
-    "assets": {
-        "html_handling": "drop-trailing-slash"
-    },
-    "routes": [
-        {
-            "pattern": "orchestrios.elpis.garden",
-            "custom_domain": true
-        }
-    ],
-    "observability": {
-        "enabled": true
-    }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "orchestrios",
+	"compatibility_date": "2026-07-25",
+	"assets": {
+		"html_handling": "drop-trailing-slash"
+	},
+	"routes": [
+		{
+			"pattern": "orchestrios.elpis.garden",
+			"custom_domain": true
+		}
+	],
+	"observability": {
+		"enabled": true
+	},
+	"r2_buckets": [
+		{
+			"bucket_name": "orchestrios-snippets",
+			"binding": "orchestrios_snippets",
+			"remote": true
+		}
+	]
 }
