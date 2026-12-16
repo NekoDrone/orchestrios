@@ -6,6 +6,7 @@ import { MotifAppearances } from "#/components/motifs/MotifAppearances";
 import { MotifRelated } from "#/components/motifs/MotifRelated";
 import { MotifSource } from "#/components/motifs/MotifSource";
 import { HeroStat, HeroStatUnit } from "#/components/page/HeroStat";
+import { Notes } from "#/components/page/Notes";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { getMotifSummaryBySlug } from "#/lib/data/get-motif-summaries";
 import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
@@ -52,11 +53,6 @@ function RouteComponent() {
     useAtmosphereColor(atmosphereColor);
 
     const logo = origin && releaseLogo(origin.track.release);
-    // A blank line in the YAML starts a new paragraph.
-    const notesParagraphs = (motif.notes ?? "")
-        .split(/\n\s*\n/)
-        .map((p) => p.trim())
-        .filter((p) => p !== "");
 
     return (
         <PageWrapper variant="half">
@@ -100,14 +96,7 @@ function RouteComponent() {
                         <p className="m-0 text-[20px] leading-relaxed text-subtext">
                             {motif.description}
                         </p>
-                        {notesParagraphs.map((paragraph, i) => (
-                            <p
-                                key={i}
-                                className="m-0 text-[17px] leading-relaxed text-subtext/85"
-                            >
-                                {paragraph}
-                            </p>
-                        ))}
+                        {motif.notes && <Notes source={motif.notes} />}
                     </div>
                     <div className="h-full flex flex-col gap-10">
                         <dl className="m-0 border-l border-text/13 pl-6">

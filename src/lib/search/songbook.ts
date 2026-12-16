@@ -7,6 +7,7 @@ import {
     motifsParsed,
     tracksParsed
 } from "#/lib/load";
+import { notesToPlainText } from "#/lib/markdown";
 import { buildIndex, search } from "#/lib/search/engine";
 import type {
     SearchDocument,
@@ -201,7 +202,12 @@ const trackDocuments = (): Array<TrackDocument> =>
                     track.description,
                     WEIGHT.prose
                 ),
-                ...field("notes", "Notes", track.notes, WEIGHT.note)
+                ...field(
+                    "notes",
+                    "Notes",
+                    track.notes && notesToPlainText(track.notes),
+                    WEIGHT.note
+                )
             ],
             meta: {
                 code,
@@ -254,7 +260,12 @@ const motifDocuments = (): Array<MotifDocument> =>
                     motif.description,
                     WEIGHT.prose
                 ),
-                ...field("notes", "Notes", motif.notes, WEIGHT.note)
+                ...field(
+                    "notes",
+                    "Notes",
+                    motif.notes && notesToPlainText(motif.notes),
+                    WEIGHT.note
+                )
             ],
             meta: {
                 aka: motif.aka,
@@ -298,7 +309,12 @@ const activityDocuments = (): Array<ActivityDocument> =>
                     activity.description,
                     WEIGHT.prose
                 ),
-                ...field("notes", "Notes", activity.notes, WEIGHT.note)
+                ...field(
+                    "notes",
+                    "Notes",
+                    activity.notes && notesToPlainText(activity.notes),
+                    WEIGHT.note
+                )
             ],
             meta: {
                 type: activity.type,

@@ -6,6 +6,7 @@ import { Diamond } from "#/components/misc/Diamond";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { TextLink } from "#/components/misc/TextLink";
 import { HeroStat, HeroStatUnit } from "#/components/page/HeroStat";
+import { Notes } from "#/components/page/Notes";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { getActivitySummaryBySlug } from "#/lib/data/get-activity-sections";
 import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
@@ -62,11 +63,6 @@ function RouteComponent() {
     );
 
     const logo = releaseLogo(release);
-    // A blank line in the YAML starts a new paragraph.
-    const notesParagraphs = (activity.notes ?? "")
-        .split(/\n\s*\n/)
-        .map((p) => p.trim())
-        .filter((p) => p !== "");
 
     return (
         <PageWrapper variant="half">
@@ -112,24 +108,16 @@ function RouteComponent() {
                                 {activity.description}
                             </p>
                         )}
-                        {notesParagraphs.map((paragraph, i) => (
-                            <p
-                                key={i}
-                                className="m-0 text-[17px] leading-relaxed text-subtext/85"
+                        {activity.notes && <Notes source={activity.notes} />}
+                        {!activity.description && !activity.notes?.trim() && (
+                            <SubmitChangeCallout
+                                prompt="Know it well?"
+                                className="m-0 italic text-[17px] text-subtext"
                             >
-                                {paragraph}
-                            </p>
-                        ))}
-                        {!activity.description &&
-                            notesParagraphs.length === 0 && (
-                                <SubmitChangeCallout
-                                    prompt="Know it well?"
-                                    className="m-0 italic text-[17px] text-subtext"
-                                >
-                                    Nothing has been written about{" "}
-                                    {activity.name} yet.
-                                </SubmitChangeCallout>
-                            )}
+                                Nothing has been written about {activity.name}{" "}
+                                yet.
+                            </SubmitChangeCallout>
+                        )}
                     </div>
                     <div className="h-full flex flex-col gap-10">
                         <dl className="m-0 border-l border-text/13 pl-6 flex flex-col gap-6">

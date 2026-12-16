@@ -3,6 +3,7 @@ import { Diamond } from "#/components/misc/Diamond";
 import { SubmitChangeCallout } from "#/components/misc/SubmitChangeCallout";
 import { ArcRule } from "#/components/misc/ArcRule";
 import { HeroStat, HeroStatUnit } from "#/components/page/HeroStat";
+import { Notes } from "#/components/page/Notes";
 import { PageWrapper } from "#/components/page/PageWrapper";
 import { TrackCredits } from "#/components/tracks/TrackCredits";
 import { TrackMotifActivitiesWrapper } from "#/components/tracks/TrackMotifsActivitiesWrapper";
@@ -106,11 +107,6 @@ function RouteComponent() {
 
     const logo = releaseLogo(release);
     const sourceOf = track.motifs.find((m) => m.origin);
-    // A blank line in the YAML starts a new paragraph.
-    const notesParagraphs = (track.notes ?? "")
-        .split(/\n\s*\n/)
-        .map((p) => p.trim())
-        .filter((p) => p !== "");
 
     return (
         <PageWrapper variant="half">
@@ -151,15 +147,8 @@ function RouteComponent() {
                                 {track.description}
                             </p>
                         )}
-                        {notesParagraphs.map((paragraph, i) => (
-                            <p
-                                key={i}
-                                className="m-0 text-[17px] leading-relaxed text-subtext/85"
-                            >
-                                {paragraph}
-                            </p>
-                        ))}
-                        {!track.description && notesParagraphs.length === 0 && (
+                        {track.notes && <Notes source={track.notes} />}
+                        {!track.description && !track.notes?.trim() && (
                             <SubmitChangeCallout
                                 prompt="Know it well?"
                                 className="m-0 italic text-[17px] text-subtext"

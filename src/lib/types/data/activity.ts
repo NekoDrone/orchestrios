@@ -27,8 +27,8 @@ export const Activity = z.object({
     /** One or two lines, shown wherever the activity is listed. */
     description: z.string().optional(),
     /**
-     * Longer prose about the activity, shown only on its own page. Paragraphs are
-     * separated by a blank line, so write it as a YAML block scalar (`notes: |`).
+     * Longer prose about the activity, in Markdown, shown only on its own page. Write it
+     * as a YAML block scalar (`notes: |`) and separate paragraphs with a blank line.
      */
     notes: z.string().optional(),
     releaseSlug: z.string(),
