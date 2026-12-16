@@ -7,11 +7,14 @@
   eslint_d,
   prettierd,
   nodejs_24,
-  pnpm,
+  pnpm_11,
   typescript,
   typescript-language-server,
   prettier,
   imagemagick,
+  yt-dlp,
+  ffmpeg-headless,
+  deno,
 
   glibc,
   patchelf,
@@ -44,11 +47,15 @@ mkShellNoCC {
     eslint_d
     prettierd
     nodejs_24
-    pnpm
+    pnpm_11
     typescript
     typescript-language-server
     prettier
     imagemagick
+    # for cutting motif clips (scripts/cut-clips.ts); yt-dlp needs deno to solve YouTube's JS challenges
+    yt-dlp
+    ffmpeg-headless
+    deno
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux patchelf;
 
