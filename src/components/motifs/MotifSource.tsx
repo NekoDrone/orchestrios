@@ -87,7 +87,7 @@ const SourcePlate = ({ track, entry }: MotifAppearance) => {
 
                 <div className="mt-4">
                     <p className="m-0 mb-2 font-mono text-[10px] uppercase tracking-[0.28em] text-subtext">
-                        Stated at{" "}
+                        From{" "}
                         <span className="text-subtext tracking-[0.12em]">
                             {passages}
                         </span>
