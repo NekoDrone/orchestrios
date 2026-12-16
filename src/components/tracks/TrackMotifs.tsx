@@ -125,10 +125,10 @@ const MotifTimestamps = ({ at }: { at: TrackMotifResolved["at"] }) => {
     const shown = at.slice(0, MAX_TIMESTAMPS);
     const overflow = at.slice(MAX_TIMESTAMPS);
     const itemClassName =
-        "whitespace-nowrap font-mono text-xs text-subtext px-2 first:pl-0 last:pr-0";
+        "whitespace-nowrap font-mono text-xs text-subtext md:px-2 md:first:pl-0 md:last:pr-0";
 
     return (
-        <div className="divide-x divide-subtext flex py-1">
+        <div className="flex flex-col gap-0.5 md:flex-row md:gap-0 md:divide-x md:divide-subtext py-1">
             {shown.map((range) => (
                 <span
                     key={`${range.start}-${range.end ?? ""}`}
@@ -152,7 +152,7 @@ const MotifTimestamps = ({ at }: { at: TrackMotifResolved["at"] }) => {
                         </ul>
                     }
                     showCaret={false}
-                    className={`relative flex items-center ${itemClassName}`}
+                    className={`relative self-start flex items-center ${itemClassName}`}
                     tooltipClassName="left-1/2 z-10 mb-1 bg-surface border-overlay border-2 px-2 py-1"
                 >
                     <span

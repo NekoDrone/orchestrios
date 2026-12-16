@@ -135,7 +135,7 @@ function RouteComponent() {
                         </>
                     )}
                 </div>
-                <h1 className="mt-5 mb-0 font-serif font-normal text-[64px] leading-[1.02] tracking-wide text-balance">
+                <h1 className="mt-5 mb-0 font-serif font-normal text-[44px] md:text-[64px] leading-[1.02] tracking-wide text-balance">
                     {track.title}
                 </h1>
                 <TrackCredits />

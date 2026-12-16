@@ -3,15 +3,31 @@ import { Tooltip } from "#/components/misc/Tooltip";
 import { durationToNum, numToDuration } from "#/lib/utils";
 import { Route } from "#/routes/_layout/tracks/$trackSlug";
 import { Link } from "@tanstack/react-router";
-import type { CSSProperties } from "react";
 
 const fmt = numToDuration;
+
+const MOBILE_MAX_LABELS = 4;
+
+const minuteLabelClass = (
+    t: number,
+    i: number,
+    minutes: Array<number>,
+    duration: number
+) => {
+    if (i === 0 || i === minutes.length - 1) return "";
+    const toEnd = duration - t;
+    if (toEnd < duration * 0.06) return "hidden";
+    const step = Math.ceil(duration / 60 / MOBILE_MAX_LABELS);
+    return (t / 60) % step !== 0 || toEnd < duration * 0.2
+        ? "hidden md:inline"
+        : "";
+};
 
 export const TrackTimeline = () => {
     const track = Route.useLoaderData();
     const { motifs, duration: durationStr } = track;
     const duration = durationToNum(durationStr);
-    const minutes = [];
+    const minutes: Array<number> = [];
     for (let t = 0; t < duration; t += 60) minutes.push(t);
     minutes.push(duration);
 
@@ -36,14 +52,9 @@ export const TrackTimeline = () => {
     ];
 
     return (
-        <section className="px-0 pt-[56px] pb-[8px] flex flex-col gap-2 items-center justify-center">
+        <section className="max-md:overflow-x-clip px-0 pt-[56px] pb-[8px] flex flex-col gap-2 items-center justify-center">
             <SectionHead label="Timeline" num={1} />
-            <div
-                className="w-[90%] mx-auto"
-                style={
-                    { "--label-w": "9rem", "--gap": "1.5rem" } as CSSProperties
-                }
-            >
+            <div className="w-full md:w-[90%] mx-auto [--label-w:7rem] [--gap:1rem] md:[--label-w:9rem] md:[--gap:1.5rem]">
                 <div className="relative">
                     <div
                         aria-hidden
@@ -118,7 +129,10 @@ export const TrackTimeline = () => {
                     {minutes.map((t, i) => (
                         <span
                             key={t}
-                            className="absolute top-2 font-mono text-[10px] tabular-nums text-subtext"
+                            className={
+                                "absolute top-2 font-mono text-[10px] tabular-nums text-subtext " +
+                                minuteLabelClass(t, i, minutes, duration)
+                            }
                             style={{
                                 left: `${(t / duration) * 100}%`,
                                 transform:
