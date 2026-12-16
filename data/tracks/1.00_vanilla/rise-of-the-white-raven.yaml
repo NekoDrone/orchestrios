@@ -15,6 +15,9 @@ lyricists: [Michael-Christopher Koji Fox, Eva Kappeller]
 performers: [Music Creation]
 order: 103
 duration: "5:50"
+links:
+    - source: youtube
+      url: https://www.youtube.com/watch?v=MgHcg_UOPCw
 albums:
     - albumSlug: before-meteor
       track: 103
@@ -24,5 +27,7 @@ motifs:
     - motifSlug: white-raven
       origin: true
       at: ["1:38-2:00"]
+      clip: clips/rise-of-the-white-raven/white-raven.webm
     - motifSlug: prelude
       at: ["0:00-0:20"]
+      clip: clips/rise-of-the-white-raven/prelude.webm
