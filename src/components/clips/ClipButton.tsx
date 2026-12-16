@@ -50,18 +50,19 @@ export const ClipButton = ({
             <audio {...audioProps} />
             <div
                 className={
-                    "flex items-center gap-2 h-8 pl-2.5 pr-3 border text-subtext transition-colors " +
+                    "relative flex items-center gap-2 h-8 pl-2.5 pr-3 border text-subtext transition-colors " +
                     (active
                         ? "border-info bg-info/10"
                         : "border-overlay-alt hover:border-info")
                 }
             >
+                {/* ::before stretches the hit area over the whole box (plus slop on touch); the timeline sits above it */}
                 <button
                     type="button"
                     onClick={toggle}
                     aria-label={`${playing ? "Pause" : "Play"} ${label}`}
                     className={
-                        "grid place-items-center cursor-pointer hover:text-info focus-visible:text-info transition-colors " +
+                        "grid place-items-center cursor-pointer before:absolute before:inset-0 pointer-coarse:before:-inset-2 hover:text-info focus-visible:text-info transition-colors " +
                         (active ? "text-info" : "") +
                         (status === "loading" ? " animate-pulse" : "")
                     }
@@ -75,7 +76,11 @@ export const ClipButton = ({
                 <div className="w-28">
                     <AnimatePresence mode="wait" initial={false}>
                         {active ? (
-                            <motion.div key="timeline" {...FADE}>
+                            <motion.div
+                                key="timeline"
+                                {...FADE}
+                                className="relative"
+                            >
                                 <ClipTimeline
                                     label={label}
                                     elapsed={elapsed}
@@ -90,8 +95,7 @@ export const ClipButton = ({
                                 key="label"
                                 {...FADE}
                                 aria-hidden
-                                onClick={toggle}
-                                className="block cursor-pointer whitespace-nowrap font-sans uppercase tracking-[0.2em] text-[10px]"
+                                className="block whitespace-nowrap font-sans uppercase tracking-[0.2em] text-[10px]"
                             >
                                 Play snippet
                             </motion.span>
