@@ -30,7 +30,7 @@ You may optionally copy the template YAML file located at `/docs/templates/motif
 
 Fill in the required fields. The template YAML file is upkept at best-effort. For the true source of truth for the schema of a Track's YAML file, please see `/src/lib/types/data/motif.ts`.
 
-`description` is a line or two, shown wherever the motif is listed. For anything longer (history, where it turns up, how it changes), use the optional `notes` field, which is shown only on the motif's own page. Separate paragraphs with a blank line:
+`description` is a line or two, shown wherever the motif is listed. For anything longer (history, where it turns up, how it changes), use the optional `notes` field, which is shown only on the motif's own page. It's Markdown, so `*emphasis*`, `[links](https://…)` and lists work, and bare URLs become links. Separate paragraphs with a blank line:
 
 ```yaml
 description: 11 notes. First heard in Return of the Hero.

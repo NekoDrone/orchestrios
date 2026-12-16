@@ -46,7 +46,7 @@ Once done, you may launch the dev server (`pnpm dev`), which will attempt to loa
 
 ## Descriptions, notes and track 0
 
-`description` is a line or two, shown wherever the track is listed. For anything longer, use the optional `notes` field, which is shown only on the track's own page. Separate paragraphs with a blank line (`notes: |`), as for motifs and activities.
+`description` is a line or two, shown wherever the track is listed. For anything longer, use the optional `notes` field, which is shown only on the track's own page. It's Markdown, written as for motifs and activities: a `notes: |` block with paragraphs separated by a blank line.
 
 `order` normally starts at 1. Use `order: 0` for a piece that belongs to a release but came before it, such as music only heard in that release's reveal trailer (e.g. "A New Beginning" is `ARR-000`).
 
