@@ -49,9 +49,9 @@ export const Toolbar = <S extends string>({
     return (
         <div className="flex items-center flex-wrap mt-8 gap-4 justify-between">
             <div className="flex items-center flex-wrap gap-4">
-                <label className="flex items-center border border-text/13 bg-surface-alt/50 px-[14px] py-[11px] transition-colors duration-200 ease-[ease] focus-within:border-info/40">
+                <label className="flex items-center w-full md:w-auto border border-text/13 bg-surface-alt/50 px-[14px] py-[11px] transition-colors duration-200 ease-[ease] focus-within:border-info/40">
                     <input
-                        className="bg-transparent border-0 outline-0 text-text font-mono font-light text-[12.5px] w-[330px] max-w-[60vw] placeholder:text-text/50"
+                        className="bg-transparent border-0 outline-0 text-text font-mono font-light text-[12.5px] w-full min-w-0 md:w-[330px] md:max-w-[60vw] placeholder:text-text/50"
                         type="search"
                         placeholder={placeholder}
                         aria-label={searchLabel}

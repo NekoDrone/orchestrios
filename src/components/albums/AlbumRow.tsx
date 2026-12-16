@@ -13,7 +13,7 @@ import { Link } from "@tanstack/react-router";
 import { Fragment, useState } from "react";
 
 export const ALBUM_ROW_GRID =
-    "grid grid-cols-[80px_minmax(0,1fr)_104px_52px_12px] gap-5 items-center pl-3 pr-[10px]";
+    "grid grid-cols-[56px_minmax(0,1fr)_auto_12px] md:grid-cols-[80px_minmax(0,1fr)_104px_52px_12px] gap-3 md:gap-5 items-center pl-3 pr-[10px]";
 
 const TRACKS_SHOWN = 8;
 
@@ -44,7 +44,7 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
             >
                 <div
                     className={
-                        "size-20 border border-solid overflow-hidden flex items-center justify-center transition-colors duration-180 " +
+                        "size-14 md:size-20 border border-solid overflow-hidden flex items-center justify-center transition-colors duration-180 " +
                         (cover
                             ? "border-text/13 bg-canvas group-hover/row:border-info/40"
                             : "border-dashed border-overlay bg-surface-alt/30")
@@ -68,7 +68,7 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                     <Link
                         to="/albums/$albumSlug"
                         params={{ albumSlug: album.slug }}
-                        className="self-start max-w-full font-serif text-[22px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis hover:text-info transition-colors"
+                        className="self-start max-w-full font-serif text-[19px] md:text-[22px] leading-tight whitespace-nowrap overflow-hidden text-ellipsis hover:text-info transition-colors"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {name}
@@ -79,7 +79,7 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                         </span>
                     )}
                 </div>
-                <span className="font-mono text-[12px] tabular-nums text-subtext">
+                <span className="hidden md:block font-mono text-[12px] tabular-nums text-subtext">
                     {albumReleaseDate(album)}
                 </span>
                 <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
@@ -117,7 +117,7 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                 inert={!open}
             >
                 <div className="overflow-hidden">
-                    <div className="pt-0.5 pl-[112px] pb-6 pr-12 flex flex-col gap-4">
+                    <div className="pt-0.5 pl-3 pr-3 md:pl-[112px] md:pr-12 pb-6 flex flex-col gap-4">
                         <p className="text-[16px] text-subtext m-0 font-medium">
                             {album.title}, released {albumReleaseDate(album)}.
                         </p>
@@ -182,7 +182,7 @@ export const AlbumRow = ({ summary }: { summary: AlbumSummary }) => {
                         )}
 
                         {links.length > 0 && (
-                            <p className="text-[11px] tracking-widest m-0 font-mono flex gap-2">
+                            <p className="text-[11px] tracking-widest m-0 font-mono flex flex-wrap gap-2">
                                 <span className="text-subtext">Listen —</span>
                                 {links.map((l, i) => (
                                     <Fragment key={l.url}>

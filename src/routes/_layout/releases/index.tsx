@@ -114,10 +114,14 @@ function RouteComponent() {
                     >
                         <span>Patch</span>
                         <span>Release</span>
-                        <span>Year</span>
+                        <span className="hidden md:block">Year</span>
                         <span className="text-right">Tracks</span>
-                        <span className="text-right">Motifs</span>
-                        <span className="text-right">Places</span>
+                        <span className="hidden md:block text-right">
+                            Motifs
+                        </span>
+                        <span className="hidden md:block text-right">
+                            Places
+                        </span>
                         <span />
                     </div>
                     {releasesCount === 0 ? (

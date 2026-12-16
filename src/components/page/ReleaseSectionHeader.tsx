@@ -34,21 +34,31 @@ export const ReleaseSectionHeader = ({
     return (
         <header
             className={
-                "group flex align-baseline items-center gap-4 mb-2" +
+                "group flex align-baseline items-baseline md:items-center gap-4 mb-2" +
                 (onToggle ? " cursor-pointer select-none" : "")
             }
             onClick={onToggle}
         >
             {label !== undefined && (
-                <span className="text-info font-mono w-16 shrink-0 text-[13px]">
+                <span className="text-info font-mono w-12 md:w-16 shrink-0 text-[13px]">
                     {label}
                 </span>
             )}
-            {/* TODO: Resolve full release object, then change this h2 to a link component that brings you to the release page. */}
-            <h2 className="font-medium text-2xl m-0">{name}</h2>
-            {year !== undefined && <span className="text-subtext">{year}</span>}
-            <span className="flex-1 h-px bg-overlay" />
-            <span className="text-subtext">{children}</span>
+            <div className="flex-1 min-w-0 flex flex-col gap-0.5 md:flex-row md:items-center md:gap-4">
+                <div className="flex items-baseline md:items-center gap-3 md:gap-4 min-w-0">
+                    {/* TODO: Resolve full release object, then change this h2 to a link component that brings you to the release page. */}
+                    <h2 className="font-medium text-xl md:text-2xl m-0">
+                        {name}
+                    </h2>
+                    {year !== undefined && (
+                        <span className="text-subtext">{year}</span>
+                    )}
+                </div>
+                <span className="hidden md:block flex-1 h-px bg-overlay" />
+                <span className="text-subtext text-sm md:text-base">
+                    {children}
+                </span>
+            </div>
             {onToggle && (
                 <button
                     type="button"

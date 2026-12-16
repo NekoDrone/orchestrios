@@ -106,7 +106,7 @@ function RouteComponent() {
                         aria-hidden="true"
                     >
                         <span className="col-span-2">Album</span>
-                        <span>Released</span>
+                        <span className="hidden md:block">Released</span>
                         <span className="text-right">Tracks</span>
                         <span />
                     </div>

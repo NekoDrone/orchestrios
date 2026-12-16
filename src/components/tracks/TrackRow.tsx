@@ -38,16 +38,16 @@ export const TrackRow = ({
             }
         >
             <button
-                className="flex w-full justify-between items-center appearance-none bg-transparent border-0 text-left text-text pl-3 pr-[10px] py-[13px] transition-colors duration-180 ease-[ease] hover:bg-text/3 "
+                className="flex w-full justify-between items-center gap-3 appearance-none bg-transparent border-0 text-left text-text pl-3 pr-[10px] py-[13px] transition-colors duration-180 ease-[ease] hover:bg-text/3 "
                 onClick={() => {
                     setOpen(!open);
                 }}
             >
-                <div className="flex gap-2 items-center">
-                    <span className="font-mono text-xs tracking-wide text-subtext w-22">
+                <div className="grid grid-cols-[auto_minmax(0,max-content)_minmax(0,1fr)] gap-x-2 gap-y-1 min-w-0 md:flex md:gap-2 md:items-center">
+                    <span className="row-start-2 font-mono text-xs tracking-wide text-subtext md:w-22">
                         {trackCode(track)}
                     </span>
-                    <span className="font-serif text-[20px] leading-tight transition-colors w-64">
+                    <span className="col-span-3 row-start-1 font-serif text-[20px] leading-tight transition-colors md:w-64">
                         <Link
                             to="/tracks/$trackSlug"
                             params={{ trackSlug: track.slug }}
@@ -56,21 +56,21 @@ export const TrackRow = ({
                             {track.title}
                         </Link>
                     </span>
-                    <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext w-52">
+                    <span className="row-start-2 text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext md:w-52">
                         {track.composers
                             .map((c) => c.split(" ")[c.split(" ").length - 1])
                             .join(" · ")}
                     </span>
-                    <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext max-w-60">
+                    <span className="row-start-2 text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext md:max-w-60">
                         -{" "}
                         {trackMainActivityResult && trackMainActivityResult.ok
                             ? `${trackMainActivityResult.value.name}`
                             : ""}
                     </span>
                 </div>
-                <div className="flex gap-6 items-center">
+                <div className="flex gap-3 md:gap-6 items-center shrink-0">
                     <span
-                        className="flex gap-1.5 justify-end items-center"
+                        className="flex flex-wrap max-md:max-w-[50px] gap-1.5 justify-end items-center"
                         title={
                             track.motifs.length
                                 ? `${track.motifs.length} motif${track.motifs.length > 1 ? "s" : ""} tagged`
@@ -106,7 +106,7 @@ export const TrackRow = ({
                 aria-label={`Details for ${track.title}`}
             >
                 <div className="overflow-hidden">
-                    <div className="pt-0.5 pl-24 pb-6 pr-12">
+                    <div className="pt-0.5 pl-3 pr-3 pb-6 md:pl-24 md:pr-12">
                         {track.description && (
                             <p className="text-[16px] text-subtext my-1 max-w-[60ch] font-medium">
                                 {track.description}
@@ -125,7 +125,7 @@ export const TrackRow = ({
                                             key={i}
                                             className="flex flex-col gap-2 py-3"
                                         >
-                                            <div className="flex justify-between items-center">
+                                            <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1">
                                                 <div className="flex items-end gap-2">
                                                     <div className="flex items-center gap-2">
                                                         <span className="justify-self-center">
@@ -212,7 +212,7 @@ export const TrackRow = ({
                         )}
 
                         {track.links && (
-                            <p className="text-[11px] tracking-widest mt-4 font-mono flex gap-2">
+                            <p className="text-[11px] tracking-widest mt-4 font-mono flex flex-wrap gap-2">
                                 <span className="text-subtext">Listen —</span>
                                 {track.links.map((l, i) => (
                                     <Fragment key={i}>

@@ -21,6 +21,9 @@ interface NavItemDropdown extends NavItemBase {
 
 type NavItem = NavItemLink | NavItemDropdown;
 
+const TOP_LEVEL_ITEM =
+    "font-sans whitespace-nowrap text-[10px] tracking-[0.2em] md:text-[11px] md:tracking-[0.28em] font-light uppercase text-subtext transition-colors duration-200 hover:text-info";
+
 const BROWSE_BY_NAV_ITEMS: Array<NavItemLink> = [
     { label: "Track", href: "/tracks", type: "link" },
     { label: "Motif", href: "/motifs", type: "link" },
@@ -46,7 +49,7 @@ export const Header = () => {
     const [showDropdown, setShowDropdown] = useState(false);
 
     return (
-        <header className="flex max-w-full items-center gap-9 border-b border-overlay px-7 py-5">
+        <header className="flex max-w-full items-center gap-5 md:gap-9 border-b border-overlay px-7 py-5">
             <Link
                 to="/"
                 className="font-sans text-[13px] uppercase tracking-[0.34em] text-info"
@@ -56,7 +59,7 @@ export const Header = () => {
 
             <nav
                 aria-label="Primary"
-                className="ml-auto gap-6 md:flex flex items-center"
+                className="ml-auto gap-4 md:gap-6 flex items-center"
             >
                 {NAV_ITEMS.map((item) =>
                     item.type === "link" ? (
@@ -65,7 +68,7 @@ export const Header = () => {
                                 to={item.href}
                                 preload="intent"
                                 preloadIntentProximity={30}
-                                className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext transition-colors duration-200 hover:text-info"
+                                className={TOP_LEVEL_ITEM}
                             >
                                 {item.label}
                             </Link>
@@ -73,7 +76,7 @@ export const Header = () => {
                     ) : (
                         <DropdownModal
                             buttonComponent={
-                                <div className="font-sans text-[11px] font-light uppercase tracking-[0.28em] text-subtext transition-colors duration-200 hover:text-info">
+                                <div className={TOP_LEVEL_ITEM}>
                                     {item.label}
                                 </div>
                             }

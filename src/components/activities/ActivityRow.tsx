@@ -12,13 +12,16 @@ import {
 } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { Fragment, useState } from "react";
+import type { CSSProperties } from "react";
 
 export const ACTIVITY_ROW_GRID =
-    "grid grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_64px_44px_12px] gap-5 items-center pl-3 pr-[10px]";
+    "grid grid-cols-[minmax(0,1fr)_auto_12px] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_64px_44px_12px] gap-x-3 gap-y-1 md:gap-5 items-center pl-3 pr-[10px]";
 
 const TRACKS_SHOWN = 6;
 
 const INDENT = 22;
+/** The elbow icon's width */
+const ELBOW = 12 - 4 + 12;
 
 export const ActivityRow = ({
     summary,
@@ -67,29 +70,36 @@ export const ActivityRow = ({
                     <Link
                         to="/activities/$activitySlug"
                         params={{ activitySlug: activity.slug }}
-                        className="font-serif text-[20px] leading-tight whitespace-nowrap hover:text-info transition-colors"
+                        className="font-serif text-[20px] leading-tight md:whitespace-nowrap hover:text-info transition-colors"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {activity.name}
                     </Link>
                     {showParent && (
-                        <span className="font-serif italic text-[15px] text-subtext overflow-hidden text-ellipsis whitespace-nowrap">
+                        <span className="hidden md:inline font-serif italic text-[15px] text-subtext overflow-hidden text-ellipsis whitespace-nowrap">
                             {parent.name}
                         </span>
                     )}
                 </div>
-                <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext">
+                <span
+                    className="max-md:row-start-2 max-md:col-start-1 max-md:pl-(--music-indent) text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext"
+                    style={
+                        {
+                            "--music-indent": `${depth > 0 ? (depth - 1) * INDENT + ELBOW : 0}px`
+                        } as CSSProperties
+                    }
+                >
                     {allTracks.length > 0
                         ? allTracks.map((track) => track.title).join(" · ")
                         : "—"}
                 </span>
                 <span
-                    className="font-mono text-[12px] tabular-nums text-subtext"
+                    className="hidden md:block font-mono text-[12px] tabular-nums text-subtext"
                     title={activity.release.name}
                 >
                     {releasePatchLabel(activity.release)}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
+                <span className="max-md:row-start-1 max-md:col-start-2 font-mono text-[12px] tabular-nums text-subtext text-right">
                     {allTracks.length}
                 </span>
                 <button
@@ -101,7 +111,7 @@ export const ActivityRow = ({
                         e.stopPropagation();
                         toggle();
                     }}
-                    className="appearance-none bg-transparent border-0 p-0 flex justify-center cursor-pointer"
+                    className="max-md:row-start-1 max-md:col-start-3 appearance-none bg-transparent border-0 p-0 flex justify-center cursor-pointer"
                 >
                     <PlusIcon
                         size={12}
@@ -125,7 +135,7 @@ export const ActivityRow = ({
             >
                 <div className="overflow-hidden">
                     <div
-                        className="pt-0.5 pl-3 pb-6 pr-12 flex flex-col gap-4"
+                        className="pt-0.5 pl-3 pb-6 pr-3 md:pr-12 flex flex-col gap-4"
                         style={
                             depth > 0
                                 ? { paddingLeft: 12 + depth * INDENT }
@@ -181,7 +191,7 @@ export const ActivityRow = ({
                                     {shown.map(({ track, notes }) => (
                                         <li
                                             key={track.slug}
-                                            className="grid grid-cols-[86px_minmax(0,1fr)_auto] gap-x-4 items-center py-2.5"
+                                            className="grid grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[86px_minmax(0,1fr)_auto] gap-x-4 gap-y-0.5 items-center py-2.5"
                                         >
                                             <span className="font-mono text-xs tracking-wide text-subtext">
                                                 {trackCode(track)}
@@ -195,7 +205,7 @@ export const ActivityRow = ({
                                             >
                                                 {track.title}
                                             </Link>
-                                            <span className="italic text-[14.5px] text-subtext">
+                                            <span className="max-md:col-start-2 italic text-[14.5px] text-subtext">
                                                 {notes.join(" · ")}
                                             </span>
                                         </li>

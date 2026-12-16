@@ -6,7 +6,7 @@ import { useState } from "react";
 
 /** Shared by the rows and the column header above them, so the two line up. */
 export const RELEASE_ROW_GRID =
-    "grid grid-cols-[48px_minmax(0,1fr)_48px_52px_52px_64px_12px] gap-5 items-center pl-3 pr-[10px]";
+    "grid grid-cols-[48px_minmax(0,1fr)_auto_12px] md:grid-cols-[48px_minmax(0,1fr)_48px_52px_52px_64px_12px] gap-3 md:gap-5 items-center pl-3 pr-[10px]";
 
 export const ReleaseRow = ({ summary }: { summary: ReleaseSummary }) => {
     const [open, setOpen] = useState(false);
@@ -42,16 +42,16 @@ export const ReleaseRow = ({ summary }: { summary: ReleaseSummary }) => {
                         {release.shorthand}
                     </span>
                 </div>
-                <span className="font-mono text-[12px] tabular-nums text-subtext">
+                <span className="hidden md:block font-mono text-[12px] tabular-nums text-subtext">
                     {release.year}
                 </span>
                 <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
                     {tracks.length}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
+                <span className="hidden md:block font-mono text-[12px] tabular-nums text-subtext text-right">
                     {sources.length}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
+                <span className="hidden md:block font-mono text-[12px] tabular-nums text-subtext text-right">
                     {activities.length}
                 </span>
                 <button
@@ -86,7 +86,7 @@ export const ReleaseRow = ({ summary }: { summary: ReleaseSummary }) => {
                 inert={!open}
             >
                 <div className="overflow-hidden">
-                    <div className="pt-0.5 pl-[80px] pb-6 pr-12 flex flex-col gap-4">
+                    <div className="pt-0.5 pl-3 pr-3 md:pl-[80px] md:pr-12 pb-6 flex flex-col gap-4">
                         {empty ? (
                             <p className="italic text-[15px] text-text/50 m-0">
                                 No track from this release has been catalogued

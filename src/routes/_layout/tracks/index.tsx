@@ -89,23 +89,28 @@ function RouteComponent() {
                 />
             </section>
 
-            <div className="grid grid-cols-[54px_1fr] gap-8 pt-7">
-                {sortStrategy === SortStrategy.RELEASE ? (
-                    <SectionSpine entries={spineEntries} ariaLabel="Releases" />
-                ) : (
-                    <div />
-                )}
-                <div>
+            <div className="grid md:grid-cols-[54px_1fr] md:gap-8 pt-7">
+                <div className="hidden md:contents">
+                    {sortStrategy === SortStrategy.RELEASE ? (
+                        <SectionSpine
+                            entries={spineEntries}
+                            ariaLabel="Releases"
+                        />
+                    ) : (
+                        <div />
+                    )}
+                </div>
+                <div className="min-w-0">
                     <div
-                        className="text-[10px] tracking-[0.28em] uppercase pt-0 pr-[10px] pb-[12px] pl-1 border-b border-text/13 font-mono text-subtext grid grid-cols-[86px_1.5fr_1.25fr_1.05fr_108px_26px] gap-4 items-baseline mb-6"
+                        className="text-[10px] tracking-[0.28em] uppercase pt-0 pr-[10px] pb-[12px] pl-3 md:pl-1 border-b border-text/13 font-mono text-subtext grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[86px_1.5fr_1.25fr_1.05fr_108px_26px] gap-4 items-baseline mb-6"
                         aria-hidden="true"
                     >
-                        <span>No.</span>
+                        <span className="hidden md:block">No.</span>
                         <span> Title </span>
-                        <span> Composers </span>
-                        <span> Heard in </span>
-                        <span className="text-right"> Motifs </span>
-                        <span />
+                        <span className="hidden md:block"> Composers </span>
+                        <span className="hidden md:block"> Heard in </span>
+                        <span className="text-right max-md:mr-6"> Motifs </span>
+                        <span className="hidden md:block" />
                     </div>
                     <TracksSectionWrapper
                         sections={sections}

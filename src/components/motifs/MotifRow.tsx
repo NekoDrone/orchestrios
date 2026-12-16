@@ -12,7 +12,7 @@ import { Fragment, useState } from "react";
 
 /** Shared by the rows and the column header above them, so the two line up. */
 export const MOTIF_ROW_GRID =
-    "grid grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_64px_44px_12px] gap-5 items-center pl-3 pr-[10px]";
+    "grid grid-cols-[minmax(0,1fr)_auto_12px] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_64px_44px_12px] gap-x-3 gap-y-1 md:gap-5 items-center pl-3 pr-[10px]";
 
 /**
  * How many reflections the expanded row lists, after the source, before handing off to
@@ -49,26 +49,26 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
                     <Link
                         to="/motifs/$motifSlug"
                         params={{ motifSlug: motif.slug }}
-                        className="font-serif text-[20px] leading-tight whitespace-nowrap hover:text-info transition-colors"
+                        className="font-serif text-[20px] leading-tight md:whitespace-nowrap hover:text-info transition-colors"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {motif.name}
                     </Link>
                     {motif.aka.length > 0 && (
-                        <span className="font-serif italic text-[15px] text-subtext overflow-hidden text-ellipsis whitespace-nowrap">
+                        <span className="hidden md:inline font-serif italic text-[15px] text-subtext overflow-hidden text-ellipsis whitespace-nowrap">
                             {motif.aka.join(", ")}
                         </span>
                     )}
                 </div>
-                <span className="text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext">
+                <span className="max-md:row-start-2 max-md:col-start-1 max-md:pl-5 text-[11.5px] tracking-[0.08em] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-subtext">
                     {origin
                         ? `${trackCode(origin.track)} · ${origin.track.title}`
                         : "—"}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext">
+                <span className="hidden md:block font-mono text-[12px] tabular-nums text-subtext">
                     {origin ? releasePatchLabel(origin.track.release) : "—"}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-subtext text-right">
+                <span className="max-md:row-start-1 max-md:col-start-2 font-mono text-[12px] tabular-nums text-subtext text-right">
                     {appearances.length}
                 </span>
                 <button
@@ -80,7 +80,7 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
                         e.stopPropagation();
                         toggle();
                     }}
-                    className="appearance-none bg-transparent border-0 p-0 flex justify-center cursor-pointer"
+                    className="max-md:row-start-1 max-md:col-start-3 appearance-none bg-transparent border-0 p-0 flex justify-center cursor-pointer"
                 >
                     <PlusIcon
                         size={12}
@@ -103,7 +103,7 @@ export const MotifRow = ({ summary }: { summary: MotifSummary }) => {
                 inert={!open}
             >
                 <div className="overflow-hidden">
-                    <div className="pt-0.5 pl-[42px] pb-6 pr-12 flex flex-col gap-4">
+                    <div className="pt-0.5 pl-3 pr-3 md:pl-[42px] md:pr-12 pb-6 flex flex-col gap-4">
                         <p className="text-[16px] text-subtext m-0 max-w-[60ch] font-medium">
                             {motif.description}
                         </p>
@@ -200,7 +200,7 @@ const Appearance = ({
     return (
         <li
             className={
-                "grid grid-cols-[86px_minmax(0,1fr)_auto] gap-x-4 gap-y-1 items-center py-2.5 pl-2 -ml-2" +
+                "grid grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[86px_minmax(0,1fr)_auto] gap-x-4 gap-y-1 items-center py-2.5 pl-2 -ml-2" +
                 (origin
                     ? " bg-linear-to-r from-info/5.5 to-transparent to-55%"
                     : "")
@@ -223,7 +223,7 @@ const Appearance = ({
                     </span>
                 )}
             </div>
-            <span className="flex items-center gap-1.5">
+            <span className="max-md:col-start-2 flex flex-wrap items-center gap-1.5">
                 {at.map(({ start, end }) => (
                     <span key={start} className="flex items-center">
                         <Stamp seconds={start} />
@@ -237,7 +237,7 @@ const Appearance = ({
                 ))}
             </span>
             {note && (
-                <span className="col-start-2 col-span-2 italic text-[14.5px] text-subtext">
+                <span className="col-start-2 md:col-span-2 italic text-[14.5px] text-subtext">
                     {note}
                 </span>
             )}

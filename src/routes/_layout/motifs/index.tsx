@@ -132,8 +132,8 @@ function RouteComponent() {
                         aria-hidden="true"
                     >
                         <span className="pl-[20px]">Motif</span>
-                        <span>Source</span>
-                        <span>Version</span>
+                        <span className="hidden md:block">Source</span>
+                        <span className="hidden md:block">Version</span>
                         <span className="text-right">Tracks</span>
                         <span />
                     </div>

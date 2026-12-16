@@ -120,8 +120,8 @@ function RouteComponent() {
                         aria-hidden="true"
                     >
                         <span>Activity</span>
-                        <span>Music</span>
-                        <span>Version</span>
+                        <span className="hidden md:block">Music</span>
+                        <span className="hidden md:block">Version</span>
                         <span className="text-right">Tracks</span>
                         <span />
                     </div>
