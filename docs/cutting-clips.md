@@ -2,7 +2,7 @@
 
 Each motif on a track can have a short audio clip, played on the site. Clips are cut from the track's YouTube source and hosted on R2 (bucket `orchestrios-snippets`, served from `orchestrios-snippets.elpis.garden`). Only the motif's first occurrence on the track is clipped. Its other timestamps link out to the YouTube source instead.
 
-Stamp the track's motifs first (see [Stamping Motifs](./stamping_motifs.md)), then run
+Stamp the track's motifs first (see [Stamping Motifs](./stamping-motifs.md)), then run
 
 ```sh
 pnpm data:clips:cut <track-slug> <youtube-url>

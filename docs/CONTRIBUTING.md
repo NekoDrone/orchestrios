@@ -1,6 +1,6 @@
 # Contributing
 
-This document is generally for non-technical contributors. For technical contributors, please see the [Technical Contributions](./development/CONTRIBUTING.md) document.
+This document is generally for non-technical contributors. For technical contributors, please see the [Technical Contributions](./development/README.md) document.
 
 The vast majority of non-technical contributions to Orchestrios will be for song data. If you've listened to a track and can tell us what motifs are in it, or where that track plays, please contribute!
 
@@ -47,7 +47,7 @@ The fourth and final is the most complex. Data mining. For now, we accept Issues
 
 ### Wrong origin
 
-Please see the section [About motif origins/names](./adding_motifs.md#about-motif-originsnames). To keep it brief, motif origins are not strictly the first track that the motif appears in. There is plenty of ongoing discussion regarding the origins of any given motif, mostly because neither track order in an album, track order in the Orchestrion player in-game, nor track's placement in the game can tell us definitively where the origin of a motif is.
+Please see the section [Motif origin/naming](./adding-motifs.md#motif-originnaming). To keep it brief, motif origins are not strictly the first track that the motif appears in. There is plenty of ongoing discussion regarding the origins of any given motif, mostly because neither track order in an album, track order in the Orchestrion player in-game, nor track's placement in the game can tell us definitively where the origin of a motif is.
 
 If there isn't already an Issue for the disputed origin of a motif, please feel free to open one. Bare PRs that swap the origin of motifs from one track to another will likely be closed in short order if not discussed prior.
 

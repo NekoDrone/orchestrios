@@ -1,6 +1,6 @@
 # Stamping Motifs
 
-"Stamping" a motif means recording where it plays in a track. Motifs themselves live in `/data/motifs` (see [Adding Motifs](./adding_motifs.md)), but where they appear is recorded on each track, in its `motifs` list. That list is what puts the motif on the track's page and the track on the motif's page.
+"Stamping" a motif means recording where it plays in a track. Motifs themselves live in `/data/motifs` (see [Adding Motifs](./adding-motifs.md)), but where they appear is recorded on each track, in its `motifs` list. That list is what puts the motif on the track's page and the track on the motif's page.
 
 There are two ways to do it: with the interactive scripts, or by hand. Both produce the same YAML, so pick whichever you're comfortable with. If you'd rather not touch a terminal, editing the track files by hand and opening a pull request is perfectly fine.
 
@@ -21,7 +21,7 @@ motifs:
     - **A motif that plays more than once goes in the same entry.** Add another timestamp to its `at` list rather than a second entry for the same motif.
     - Always quote timestamps (`"2:52"`, not `2:52`). Unquoted, YAML can read them as numbers.
     - Keep them tight. These timestamps will be used to cut audio clips of the motif, so when a motif runs through most of a track, tag one clean stretch where it's clearly heard rather than the whole track. A single `m:ss` means "15 seconds from here", so only use it when 15 seconds captures the motif well.
-- `origin: true` (optional) marks the track the motif originates in. **Only one track per motif may have it**, across the whole site. See "About motif origins/names" in [Adding Motifs](./adding_motifs.md) for how to decide which track that is.
+- `origin: true` (optional) marks the track the motif originates in. **Only one track per motif may have it**, across the whole site. See [Motif origin/naming](./adding-motifs.md#motif-originnaming) in Adding Motifs for how to decide which track that is.
 - `note` (optional) is a short remark about this appearance, e.g. that the motif is played in a different key.
 
 ```yaml

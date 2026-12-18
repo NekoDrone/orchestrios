@@ -7,8 +7,22 @@ To add a Motif, add a YAML file with the right slug to [`data/motifs/`](../data/
 ## Expected Schema
 
 ```yaml
+# motif schema, e.g. data/motifs/uldah-i.yaml
+name: Name of the Motif # e.g. Ul'dah I
+aka: [Ul'dah] # optional
+description: Grand opening notes, the beginning of new adventure. # keep it short, one or two lines
+notes: | # optional;
+    First paragraph.
 
+    Second paragraph, separated by a blank line.
+related: # optional; other motifs related to this one
+    - motifSlug: uldah-ii # must be another motif's slug
+      relation: Same city # short note on how the two are related
 ```
+
+Note that a motif's file doesn't say which tracks it plays in. That's recorded on each track instead. See [Stamping Motifs](./stamping-motifs.md).
+
+The source of truth for this schema is [`src/lib/types/data/motif.ts`](../src/lib/types/data/motif.ts).
 
 ## What is a Motif?
 

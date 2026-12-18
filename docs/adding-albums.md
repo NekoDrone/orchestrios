@@ -9,5 +9,13 @@ To add an Album, add a YAML file with the right slug to [`data/albums/`](../data
 ## Expected Schema
 
 ```yaml
-
+# album schema, e.g. data/albums/before-the-fall.yaml
+title: "Full Title of the Album" # e.g. "Before the Fall: FINAL FANTASY XIV Original Soundtrack"
+releasedAt: 2015-08-26 # must be a date, YYYY-MM-DD
+links: # optional
+    - source: spotify # what platform, e.g. spotify, youtube
+      url: https://open.spotify.com/album/49PRWA2vUs2zT6jlq8RC4Q # must be a valid URL
+      note: An optional remark about the link. # optional
 ```
+
+The source of truth for this schema is [`src/lib/types/data/album.ts`](../src/lib/types/data/album.ts).
