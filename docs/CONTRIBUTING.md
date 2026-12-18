@@ -45,7 +45,7 @@ The third is even more complicated. Same situation as above, but you use the Orc
 
 The fourth and final is the most complex. Data mining. For now, we accept Issues reported when tracks are data mined, but we are unlikely to add anything into the project's dataset until we have a confirmed use of the track in game.
 
-### Wrong origin.
+### Wrong origin
 
 Please see the section [About motif origins/names](./adding_motifs.md#about-motif-originsnames). To keep it brief, motif origins are not strictly the first track that the motif appears in. There is plenty of ongoing discussion regarding the origins of any given motif, mostly because neither track order in an album, track order in the Orchestrion player in-game, nor track's placement in the game can tell us definitively where the origin of a motif is.
 
