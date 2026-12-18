@@ -84,3 +84,10 @@ Already created, but not stamped on any track yet: **A Fell Air**, **Amdapor Kee
 Series-wide motifs. Already added: **Chocobo**, **Main Theme**, **Prelude**, **Victory**.
 
 - [ ] **Moogles** — for XIV, origin set to _Seven Jesters_
+
+## Docs
+
+Rewrite
+
+- `cutting-clips.md`
+- `stamping-motifs.md` -> `tagging-motifs.md`
