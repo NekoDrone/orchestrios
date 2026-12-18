@@ -53,7 +53,7 @@ If there isn't already an Issue for the disputed origin of a motif, please feel 
 
 ## Making changes
 
-In addition to opening Issues, we welcome [PRs](https://github.com/NekoDrone/orchestrios/pulls) made by non-technical contributors. All of Orhcestrios' data is in plaintext `*.yaml` files within the [`data`](../data) directory, which anyone can edit. If you want to give it a shot, GitHub's web editor is perfectly suitable to make and submit changes with. If you would like a local editor, we recommend [Gram](https://gram-editor.com/)! VSCode/Codium is fine too if you want to use something more familiar.
+In addition to opening Issues, we welcome [PRs](https://github.com/NekoDrone/orchestrios/pulls) made by non-technical contributors. All of Orchestrios' data is in plaintext `*.yaml` files within the [`data`](../data) directory, which anyone can edit. If you want to give it a shot, GitHub's web editor is perfectly suitable to make and submit changes with. If you would like a local editor, we recommend [Gram](https://gram-editor.com/)! VSCode/Codium is fine too if you want to use something more familiar.
 
 Each track, motif, activity, and album is given its own separate `.yaml` file within the [`data`](../data) directory. Releases are all in one file, [`releases.yaml`](../data/releases.yaml).
 
