@@ -2,7 +2,7 @@
 
 Activities are a supplementary data object in Orchestrios. They act as another way to look up information for a track, in addition to being a data tag for tracks in and of themselves.
 
-To add an activity, add a YAML file with the right slug to [`data/activities/`](../data/activities/) and ensure that it conforms to the expected schema below.
+To add an Activity, add a YAML file with the right slug to [`data/activities/`](../data/activities/) and ensure that it conforms to the expected schema below.
 
 ## Expected Schema
 
