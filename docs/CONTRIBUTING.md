@@ -59,6 +59,16 @@ Each track, motif, activity, and album is given its own separate `.yaml` file wi
 
 Instructions on how to add and tag these are given in separate markdown files in this `docs/` directory.
 
+### Expected Schema
+
+Each data file type (Activity, Album, Motif, Track) must conform to a specified schema/format.
+
+An example schema is provided in the documentation, but the final source of truth for the schemas is located in the source code at [`src/lib/types/data`](../src/lib/types/data/).
+
+The example schema on each data file type are kept up to date on a best-effort basis. However, it is extremely likely that we will miss out on updating the documentation should any of our schemas change.
+
+In such an instance, consult the schemas as provided by the source code.
+
 ## AI Contributions
 
 Please see [Elpis'](https://github.com/NekoDrone/elpis) AI Contributions guidelines.
