@@ -1,17 +1,16 @@
 # Adding Releases
 
-A release is the specific game/expansion/season when the track was first heard in game. In Parachoral, we tag tracks according to their in-game release, not their album release. This is because the game serves as the canonical basis from which tracks are heard. If there is a track that is in an album, but not officially released in game, it is considered unreleased.
+Releases are the entry point data object in Orchestrios. In addition to being another way to look up information for a track, many data objects in Orchestrios reference a Release. Tracks must have an associated release, as must Activities.
 
-To add a release, open the releases file located at `/data/releases.yaml`. A release contains four fields, one of which is optional:
+A reminder that tracks belong to Releases not Albums. A track that occurs in game, but is never released to a commercially available album is still catalogued in Orchestrios. If such a track exists, file it under the release where it first appears in the game.
+
+To add an album, open [`data/releases.yaml`](../data/releases.yaml). This file is a list of items that conform to the expected schema below.
+
+## Expected Schema
 
 ```yaml
 # release schema
-- slug: \#_kebab-cased-slug # e.g. 10a_season-of-the-undying
-  name: Full Name of the Release # e.g. Season of the Undying
-  year: 2019 # must be a number
-  parentSlug: \#_kebab-cased-slug-of-parent # e.g. 10_shadowkeep, optional.
+- slug: \#_kebab-cased-slug # e.g. 2.5_before-the-fall
+  name: Full Name of the Release # e.g. Before the Fall
+  year: 2015 # must be a number
 ```
-
-Add the release in chronological order. In the example above, we are listing Season of the Undying, which is in Shadowkeep, the 10th release in Destiny, and the first season tagged under Shadowkeep (hence `10a` as the cardinality).
-
-As always, the above schema is provided as a best-effort example. For the accurate true source of truth for the schema of a Release, please see `/src/lib/types/data/releases.ts.`

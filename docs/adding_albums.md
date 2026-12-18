@@ -1,15 +1,13 @@
 # Adding Albums
 
-Before adding an album, please be reminded that in Parachoral, we tag tracks according to their in-game release, not their album release. This is because the game serves as the canonical basis from which tracks are heard. If there is a track that is in an album, but not officially released in game, it is considered unreleased.
+Albums are a supplementary data object in Orchestrios. They act as another way to look up information for a track, in addition to being a data tag for tracks in and of themselves.
 
-Album data is used as a purely logical organiser for tracks that happen to have an album release. For a good portion of the catalogue, there will not be an associated album. As such, we tag the origin source of truth as game/expansion/season releases.
+A reminder that tracks belong to Releases not Albums. A track that occurs in game, but is never released to a commercially available album is still catalogued in Orchestrios. If such a track exists, file it under the release where it first appears in the game.
 
-To add an album to Parachoral, open the `/data` directory located at the project root.
+To add an album, add a YAML file with the right slug to [`data/activities/`](../data/album/) and ensure that it conforms to the expected schema below.
 
-Then, open the `/albums` directory. You are now in `/data/albums`. This directory is organised as a loose collection of albums, and will be initially sorted in alphabetical order on the `/albums` route in the application.
+## Expected Schema
 
-You may optionally copy the template YAML file located at `/docs/templates/album.yaml` to the appropriate location and name.
+```yaml
 
-Fill in the required fields. The template YAML file is upkept at best-effort. For the true source of truth for the schema of a Track's YAML file, please see `/src/lib/types/data/album.ts`.
-
-Once done, you may launch the dev server (`pnpm dev`), which will attempt to load the newly created file into the site. If there are any fields missing or incorrect in the YAML file, it will appear in the output of the dev server.
+```
