@@ -17,8 +17,10 @@
  * Sheets differ slightly. The track number lives in `Track Number`,
  * `Patch + Track` or `No.`, and is either `2.0 - 01` (patch included) or a
  * plain `1`. A plain number takes its patch from a `Patch` column if the sheet
- * has one; otherwise pass `--release <slug>` to say which release it belongs
- * to. Columns a sheet doesn't have are treated as empty.
+ * has one. Point patches (`6.15`, `6.55`, `7.01`) file under their x.y0 release
+ * unless releases.yaml has one of their own. `--release <slug>` is only a
+ * fallback for rows with no usable patch; it never overrides one. Columns a
+ * sheet doesn't have are treated as empty.
  *
  * Usage: pnpm data:tracks:import <csv> [--release <slug>] [--dry-run] [--force]
  */
@@ -89,10 +91,15 @@ if (releaseOverride && !releaseSlugs.includes(releaseOverride)) {
     process.exit(1);
 }
 
-/** Sheet patch prefix (`2.1`) → release slug (`2.10_a-realm-awoken`). */
+/**
+ * Sheet patch (`2.1`, `6.15`) → release slug (`2.10_a-realm-awoken`,
+ * `6.10_newfound-adventure`). Point patches have no release of their own, so
+ * they fall back to the x.y0 release they belong to.
+ */
 const releaseFor = (major, minor) => {
-    const prefix = `${major}.${minor.padEnd(2, "0")}_`;
-    return releaseSlugs.find((slug) => slug.startsWith(prefix));
+    const find = (version) =>
+        releaseSlugs.find((slug) => slug.startsWith(`${major}.${version}_`));
+    return find(minor.padEnd(2, "0")) ?? find(`${minor[0]}0`);
 };
 
 /** Every track already on disk, by slug — slugs are global, not per release. */
@@ -161,7 +168,7 @@ for (const { line, fields: f } of records) {
     if (numberMatch) {
         const [, major, minor, n] = numberMatch;
         order = n;
-        release = releaseOverride ?? releaseFor(major, minor);
+        release = releaseFor(major, minor);
         if (!release) {
             skip(`no release in releases.yaml for patch ${major}.${minor}`);
             continue;
@@ -169,15 +176,15 @@ for (const { line, fields: f } of records) {
     } else if (PLAIN_TRACK_NUMBER.test(number)) {
         order = number;
         const patchMatch = patch.match(PATCH);
-        if (releaseOverride) {
-            release = releaseOverride;
-        } else if (patchMatch) {
+        if (patchMatch) {
             const [, major, minor] = patchMatch;
             release = releaseFor(major, minor);
             if (!release) {
                 skip(`no release in releases.yaml for patch ${patch}`);
                 continue;
             }
+        } else if (releaseOverride) {
+            release = releaseOverride;
         } else {
             skip(
                 `track number "${number}" has no usable patch ("${patch}") — pass --release <slug>`
