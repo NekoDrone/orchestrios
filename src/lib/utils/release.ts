@@ -27,7 +27,31 @@ const RELEASES_WITH_LOGO: ReadonlySet<string> = new Set([
     "3.20_the-gears-of-change",
     "3.30_revenge-of-the-horde",
     "3.40_soul-surrender",
-    "3.50_the-far-edge-of-fate"
+    "3.50_the-far-edge-of-fate",
+    "4.00_stormblood",
+    "4.10_the-legend-returns",
+    "4.20_rise-of-a-new-sun",
+    "4.30_under-the-moonlight",
+    "4.40_prelude-in-violet",
+    "4.50_a-requiem-for-heroes",
+    "5.00_shadowbringers",
+    "5.10_vows-of-virtue-deeds-of-cruelty",
+    "5.20_echoes-of-a-fallen-star",
+    "5.30_reflections-in-crystal",
+    "5.40_futures-rewritten",
+    "5.50_death-unto-dawn",
+    "6.00_endwalker",
+    "6.10_newfound-adventure",
+    "6.20_buried-memory",
+    "6.30_gods-revel-lands-tremble",
+    "6.40_the-dark-throne",
+    "6.50_growing-light",
+    "7.00_dawntrail",
+    "7.10_crossroads",
+    "7.20_seekers-of-eternity",
+    "7.30_the-promise-of-tomorrow",
+    "7.40_into-the-mist",
+    "7.50_trail-to-the-heavens"
 ]);
 
 export const releaseLogo = (
