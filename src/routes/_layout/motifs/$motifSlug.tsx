@@ -8,6 +8,7 @@ import { MotifSource } from "#/components/motifs/MotifSource";
 import { HeroStat, HeroStatUnit } from "#/components/page/HeroStat";
 import { Notes } from "#/components/page/Notes";
 import { PageWrapper } from "#/components/page/PageWrapper";
+import { ReleaseLogo } from "#/components/releases/ReleaseLogo";
 import { getMotifSummaryBySlug } from "#/lib/data/get-motif-summaries";
 import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
 import { trackCode } from "#/lib/utils/track-code";
@@ -115,17 +116,7 @@ function RouteComponent() {
                             </HeroStat>
                         </dl>
                         {/* The logo takes whatever height the notes leave, centred in it. */}
-                        {logo && (
-                            <div className="flex-1 flex items-center justify-center">
-                                <img
-                                    src={logo.src}
-                                    alt={`${logo.name} logo`}
-                                    width={740}
-                                    height={490}
-                                    className="block w-full h-auto opacity-90"
-                                />
-                            </div>
-                        )}
+                        {logo && <ReleaseLogo logo={logo} />}
                     </div>
                 </div>
             </section>

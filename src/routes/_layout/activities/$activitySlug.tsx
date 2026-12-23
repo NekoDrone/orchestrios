@@ -8,6 +8,7 @@ import { TextLink } from "#/components/misc/TextLink";
 import { HeroStat, HeroStatUnit } from "#/components/page/HeroStat";
 import { Notes } from "#/components/page/Notes";
 import { PageWrapper } from "#/components/page/PageWrapper";
+import { ReleaseLogo } from "#/components/releases/ReleaseLogo";
 import { getActivitySummaryBySlug } from "#/lib/data/get-activity-sections";
 import { useAtmosphereColor } from "#/lib/hooks/useAtmosphere";
 import { ACTIVITY_TYPE_LABEL } from "#/lib/search/songbook";
@@ -140,17 +141,7 @@ function RouteComponent() {
                                 <HeroStatUnit>{release.name}</HeroStatUnit>
                             </HeroStat>
                         </dl>
-                        {logo && (
-                            <div className="flex-1 flex items-center justify-center">
-                                <img
-                                    src={logo.src}
-                                    alt={`${logo.name} logo`}
-                                    width={740}
-                                    height={490}
-                                    className="block w-full h-auto opacity-90"
-                                />
-                            </div>
-                        )}
+                        {logo && <ReleaseLogo logo={logo} />}
                     </div>
                 </div>
             </section>

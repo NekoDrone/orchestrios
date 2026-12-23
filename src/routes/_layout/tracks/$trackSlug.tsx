@@ -5,6 +5,7 @@ import { ArcRule } from "#/components/misc/ArcRule";
 import { HeroStat, HeroStatUnit } from "#/components/page/HeroStat";
 import { Notes } from "#/components/page/Notes";
 import { PageWrapper } from "#/components/page/PageWrapper";
+import { ReleaseLogo } from "#/components/releases/ReleaseLogo";
 import { TrackCredits } from "#/components/tracks/TrackCredits";
 import { TrackMotifActivitiesWrapper } from "#/components/tracks/TrackMotifsActivitiesWrapper";
 import { TrackTimeline } from "#/components/tracks/TrackTimeline";
@@ -174,17 +175,7 @@ function RouteComponent() {
                             </HeroStat>
                         </dl>
                         {/* The logo takes whatever height the notes leave, centred in it. */}
-                        {logo && (
-                            <div className="flex-1 flex items-center justify-center">
-                                <img
-                                    src={logo.src}
-                                    alt={`${logo.name} logo`}
-                                    width={740}
-                                    height={490}
-                                    className="block w-full h-auto opacity-90"
-                                />
-                            </div>
-                        )}
+                        {logo && <ReleaseLogo logo={logo} />}
                     </div>
                 </div>
             </section>
