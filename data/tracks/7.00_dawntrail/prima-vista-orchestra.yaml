@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 35 (7.0 - 34).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Alexandria
+#   motifs used: Final Fantasy IX - Prime Vista Orchestra
+title: Prima Vista Orchestra
+composers: [Nobuo Uematsu]
+arrangers: [Nobuo Uematsu]
+order: 34
+duration: "1:47"

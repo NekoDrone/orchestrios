@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 39 (7.0 - 38).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Alexandria
+#   motifs used: Final Fantasy IX - Thy Warmth
+title: Thy Warmth
+composers: [Nobuo Uematsu]
+arrangers: [Nobuo Uematsu]
+order: 38
+duration: "0:35"

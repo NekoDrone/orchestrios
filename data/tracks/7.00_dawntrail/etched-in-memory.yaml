@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 19 (7.0 - 18).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Inquisitive
+#   motifs used: DT2 (0:11), DT1 (0:22)
+title: Etched in Memory
+composers: [Masayoshi Soken]
+arrangers: [Shoya Sunakawa]
+order: 18
+duration: "4:35"

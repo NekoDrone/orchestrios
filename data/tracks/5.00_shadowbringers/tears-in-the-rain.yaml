@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_shb_import.csv line 34 (5.0 - 69).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Sad
+#   motifs used: Tomorrow and Tomorrow (0:03), Shadowbringers (0:58)
+title: Tears in the Rain
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 69
+duration: "3:36"

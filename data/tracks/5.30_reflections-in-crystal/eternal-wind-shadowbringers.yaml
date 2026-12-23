@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_shb_import.csv line 102 (5.3 - 45).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Defeating Elidibus
+#   motifs used: Eternal Wind - Final Fantasy III
+title: Eternal Wind (Shadowbringers)
+composers: [Nobuo Uematsu]
+arrangers: [Daiki Ishikawa]
+order: 45
+duration: "4:13"

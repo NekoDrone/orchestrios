@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 26 (7.0 - 25).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Final boss
+#   motifs used: DT (0:19), DT2 (1:16)
+title: Pathmaker
+composers: [Masayoshi Soken]
+arrangers: [Takafumi Imamura]
+order: 25
+duration: "4:43"

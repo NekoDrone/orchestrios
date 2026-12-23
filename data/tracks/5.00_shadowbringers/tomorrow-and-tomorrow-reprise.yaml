@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_shb_import.csv line 27 (5.0 - 62).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Various cutscenes
+#   motifs used: Shadowbringers (0:00), Tomorrow and Tomorrow (0:39)
+title: Tomorrow and Tomorrow - Reprise
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 62
+duration: "3:30"

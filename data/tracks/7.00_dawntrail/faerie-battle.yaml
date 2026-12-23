@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 59 (7.0 - 58).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Alexandria
+#   motifs used: Final Fantasy IX - Fairy Battle
+title: Faerie Battle
+composers: [Nobuo Uematsu]
+arrangers: [Nobuo Uematsu]
+order: 58
+duration: "2:30"

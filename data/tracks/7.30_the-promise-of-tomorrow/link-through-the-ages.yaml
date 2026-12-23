@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 120 (7.3 - 52).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Reveal
+#   notes: Successor to Canticle in game files (Truth 2)
+title: Link Through the Ages
+composers: [Alisa Higuchi]
+arrangers: [Alisa Higuchi]
+order: 52
+duration: "4:56"

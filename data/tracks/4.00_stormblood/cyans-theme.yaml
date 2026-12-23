@@ -1,0 +1,12 @@
+# Imported from home/serenity/Downloads/orchestrios_sb_import.csv line 29 (4.0 - 028).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Hien
+#   notes: Also plays in the Doman Enclave
+#   motifs used: Cyan's Theme - Final Fantasy VI (0:00)
+title: Cyan's Theme
+composers: [Nobuo Uematsu]
+arrangers: [Masayoshi Soken]
+order: 28
+duration: "4:19"

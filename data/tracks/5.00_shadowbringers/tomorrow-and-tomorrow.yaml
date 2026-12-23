@@ -1,0 +1,17 @@
+# Imported from home/serenity/Downloads/orchestrios_shb_import.csv line 41 (5.0 - 76).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Various cutscenes/credits
+#   notes: Main theme
+#   motifs originating here: Shadowbringers (0:00), Tomorrow and Tomorrow (1:04)
+#   orchestral: Vol. 3
+#   concert: Vol. 3
+#   remix: Scions & Sinners (Piano)
+title: Tomorrow and Tomorrow
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+lyricists: [Michael-Christopher Koji Fox]
+performers: [Amanda Achen]
+order: 76
+duration: "4:31"

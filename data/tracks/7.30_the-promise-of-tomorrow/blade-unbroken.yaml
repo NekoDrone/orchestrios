@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 103 (7.3 - 35).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: March
+#   motifs used: Tuliyollal (0:00), Smile (0:20), DT2 (0:37), DT1 (0:52) (1:41)
+title: Blade Unbroken
+composers: [Masayoshi Soken]
+arrangers: [Noa Takada]
+order: 35
+duration: "4:38"

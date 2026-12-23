@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_shb_import.csv line 78 (5.2 - 22).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Mini-boss
+#   notes: Replaces Insatiable from 5.2 onward
+#   motifs used: Insatiable (0:00)
+#   remix: /
+title: Insatiable (Scions & Sinners)
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+performers: [Jason Charles Miller]
+order: 22
+duration: "5:26"

@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_shb_import.csv line 30 (5.0 - 65).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Various cutscenes
+#   motifs used: Tomorrow and Tomorrow (0:12)
+title: A Better Tomorrow
+composers: [Masayoshi Soken]
+arrangers: [Takafumi Imamura]
+order: 65
+duration: "3:38"

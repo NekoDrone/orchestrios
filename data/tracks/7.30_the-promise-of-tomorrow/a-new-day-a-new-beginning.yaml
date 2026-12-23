@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 106 (7.3 - 38).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Cheerful
+#   notes: Sucessor to Fragments of Forever in game files (Odayaka 2)
+title: A New Day, A New Beginning
+composers: [Noa Takada]
+arrangers: [Noa Takada]
+order: 38
+duration: "4:20"

@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 49 (7.0 - 48).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Colosseum match
+#   motifs used: Final Fantasy IX - Something to Protect
+title: Something to Protect
+composers: [Nobuo Uematsu]
+arrangers: [Nobuo Uematsu]
+order: 48
+duration: "2:24"

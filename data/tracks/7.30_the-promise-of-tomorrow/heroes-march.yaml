@@ -1,0 +1,11 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 118 (7.3 - 50).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Motivational
+#   notes: Successor to Machinations in game files (Keikaku 2)
+title: Heroes' March
+composers: [Takemichi Kawakami]
+arrangers: [Takemichi Kawakami]
+order: 50
+duration: "4:11"

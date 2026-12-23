@@ -1,0 +1,12 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 31 (7.0 - 30).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Bad
+#   motifs originating here: Cast Stones in Shadow (0:13)
+#   motifs used: DT1 (0:13)
+title: Cast Stones in Shadow
+composers: [Masayoshi Soken]
+arrangers: [Daiki Ishikawa]
+order: 30
+duration: "4:17"

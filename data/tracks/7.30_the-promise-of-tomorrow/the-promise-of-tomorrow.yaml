@@ -1,0 +1,12 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 105 (7.3 - 37).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Used throughout patch 7.3 concerning Alexandria
+#   notes: Necron
+#   motifs used: Living Memory (0:07), DT1 (0:13)
+title: The Promise of Tomorrow
+composers: [Masayoshi Soken]
+arrangers: [Saya Yasaki]
+order: 37
+duration: "5:58"

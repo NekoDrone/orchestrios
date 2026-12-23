@@ -1,0 +1,13 @@
+# Imported from home/serenity/Downloads/orchestrios_ew_import.csv line 29 (6.0 - 28).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Amon
+#   notes: Heavensward
+#   motifs used: Imagination (0:00)
+#   remix: /
+title: Imagination (Duality)
+composers: [Masayoshi Soken]
+arrangers: [Keiko]
+order: 28
+duration: "4:48"

@@ -1,0 +1,12 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 51 (7.0 - 50).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Alexandria
+#   motifs used: Living Memory 1 (0:00), Living Memory 2 (1:44)
+#   orchestral: Vol. 4 (Serenity Unending: A Bygone Medley)
+title: A Trail Unending
+composers: [Masayoshi Soken]
+arrangers: [Shoya Sunakawa]
+order: 50
+duration: "6:45"

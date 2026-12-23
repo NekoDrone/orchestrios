@@ -1,0 +1,12 @@
+# Imported from home/serenity/Downloads/orchestrios_dt_import.csv line 6 (7.0 - 5).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Preparatory cutscene
+#   notes: Orchestral arrangement of Smile
+#   motifs used: Smile
+title: For Hope and Happiness
+composers: [Masayoshi Soken]
+arrangers: [Daiki Ishikawa]
+order: 5
+duration: "4:22"
