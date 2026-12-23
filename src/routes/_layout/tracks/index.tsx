@@ -6,8 +6,8 @@ import { SortStrategy, Toolbar } from "#/components/page/Toolbar";
 import { ByRelease } from "#/components/tracks/TracksSection/ByRelease";
 import { getReleaseSections } from "#/lib/data/get-release-sections";
 import type { ReleaseSection } from "#/lib/data/get-release-sections";
-import { tracksParsed } from "#/lib/load";
-import { releasePatchLabel, releaseSectionId } from "#/lib/utils/release";
+import { releasesParsed, tracksParsed } from "#/lib/load";
+import { releaseMajor, releaseSectionId } from "#/lib/utils/release";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
@@ -31,21 +31,26 @@ function RouteComponent() {
         SortStrategy.RELEASE
     );
 
-    // One derivation, shared by the spine and the list so they cannot drift.
     const deferredQuery = useDeferredValue(query);
     const sections = useMemo(
         () => getReleaseSections({ originsOnly, query: deferredQuery }),
         [originsOnly, deferredQuery]
     );
-    const spineEntries = useMemo(
-        () =>
-            sections.map(({ release }) => ({
-                id: releaseSectionId(release.slug),
-                label: releasePatchLabel(release),
-                name: release.name
-            })),
-        [sections]
-    );
+
+    const spineEntries = useMemo(() => {
+        const firstByMajor = new Map<string, ReleaseSection["release"]>();
+        for (const { release } of sections) {
+            const major = releaseMajor(release);
+            if (!firstByMajor.has(major)) firstByMajor.set(major, release);
+        }
+        return [...firstByMajor].map(([major, first]) => ({
+            id: releaseSectionId(first.slug),
+            label: `${major}.0`,
+            name:
+                releasesParsed.find((r) => releaseMajor(r) === major)?.name ??
+                first.name
+        }));
+    }, [sections]);
     const tracksCount = sections.reduce(
         (acc, { tracks }) => acc + tracks.length,
         0

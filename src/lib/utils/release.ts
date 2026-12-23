@@ -3,7 +3,10 @@ import { releasesParsed } from "#/lib/load";
 
 export const releaseSectionId = (slug: string): string => `release-${slug}`;
 
-export const releasePatchLabel = (release: Release): string => {
+export const releaseMajor = (release: Release): string =>
+    /^(\d+)\./.exec(release.slug)?.[1] ?? release.slug;
+
+export const releasePatchLabel =(release: Release): string => {
     const match = /^(\d+)\.(\d+)_/.exec(release.slug);
     if (!match) return release.shorthand;
     const [, major, minor] = match;
@@ -56,14 +59,20 @@ const RELEASES_WITH_LOGO: ReadonlySet<string> = new Set([
 
 export const releaseLogo = (
     release: Release
-): { src: string; name: string } | undefined => {
+): { src: string; name: string; slug: string } | undefined => {
     const major = /^(\d+)\./.exec(release.slug)?.[1];
     const expansion = releasesParsed.find(
         (r) =>
             r.slug.startsWith(`${major}.00_`) && RELEASES_WITH_LOGO.has(r.slug)
     );
     const owner = RELEASES_WITH_LOGO.has(release.slug) ? release : expansion;
-    return owner && { src: `/xiv/logos/${owner.slug}.webp`, name: owner.name };
+    return (
+        owner && {
+            src: `/xiv/logos/${owner.slug}.webp`,
+            name: owner.name,
+            slug: owner.slug
+        }
+    );
 };
 
 /** The release's own logo, with no fallback to its expansion's. */
