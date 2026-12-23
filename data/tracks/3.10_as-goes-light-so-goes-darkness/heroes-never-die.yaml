@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 54 (3.1 - 52).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Trial
+#   usage: Thordan's Reign
+#   notes: Thordan Phase 1 in EX
+#   motifs used: Ominous Prognisticks (0:00) (1:14), Prelude (0:30), Ishgard (0:39), The Allag (1:25)
+title: Heroes Never Die
+composers: [Masayoshi Soken]
+arrangers: [Yoshitaka Suzuki]
+order: 10
+duration: "7:59"
+albums:
+    - albumSlug: heavensward
+      track: 52

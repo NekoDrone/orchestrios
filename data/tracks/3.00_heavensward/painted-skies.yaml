@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 23 (3.0 - 22).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: The Dravanian Forelands (night)
+#   motifs originating here: The Dravanian Forelands (0:00)
+title: Painted Skies
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 22
+duration: "3:52"
+albums:
+    - albumSlug: heavensward
+      track: 22

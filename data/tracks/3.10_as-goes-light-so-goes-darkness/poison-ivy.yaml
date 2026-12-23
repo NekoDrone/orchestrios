@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 45 (3.1 - 43).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Saint Mocainne's Arboretum
+#   motifs used: The Dravanian Hinterlands (2:08)
+title: Poison Ivy
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 1
+duration: "6:03"
+albums:
+    - albumSlug: heavensward
+      track: 43

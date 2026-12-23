@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 19 (3.0 - 18).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Moghome, The Churning Mists
+#   motifs used: Ominous Prognisticks (0:00)
+title: Safety in Numbers
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 18
+duration: "1:34"
+albums:
+    - albumSlug: heavensward
+      track: 18

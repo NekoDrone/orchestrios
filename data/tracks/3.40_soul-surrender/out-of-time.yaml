@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 100 (3.4 - 33).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Raid
+#   usage: Alexander - The Soul of the Creator
+#   notes: Enter the portals
+#   motifs used: Muted remix of "Exponential Entropy"
+title: Out of Time
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 7
+duration: "4:44"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 36

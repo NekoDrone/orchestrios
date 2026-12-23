@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 58 (3.1 - 56).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Raid
+#   usage: Alexander
+#   notes: Ambient
+title: Sins of the Father, Sins of the Son
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 14
+duration: "2:42"
+albums:
+    - albumSlug: heavensward
+      track: 56

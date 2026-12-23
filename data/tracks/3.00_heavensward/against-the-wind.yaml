@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 5 (3.0 - 04).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Coerthas Western Highlands (day)
+#   motifs used: Heavensward (0:00) (0:27)
+title: Against the Wind
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 4
+duration: "2:08"
+albums:
+    - albumSlug: heavensward
+      track: 4

@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 38 (3.0 - 37).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: The Dravanian Hinterlands (day)
+#   motifs originating here: The Dravanian Hinterlands (0:00)
+title: Missing Pages
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 37
+duration: "3:10"
+albums:
+    - albumSlug: heavensward
+      track: 37

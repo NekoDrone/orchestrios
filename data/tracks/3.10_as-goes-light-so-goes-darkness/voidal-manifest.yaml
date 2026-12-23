@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 49 (3.1 - 47).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Alliance Raid
+#   usage: The Shadow of Mhach - The Void Ark
+#   notes: Echidna
+#   motifs originating here: The Void Ark (0:00)
+title: Voidal Manifest
+composers: [Masayoshi Soken]
+arrangers: [Kenichi Kuroda]
+order: 5
+duration: "4:44"
+albums:
+    - albumSlug: heavensward
+      track: 47

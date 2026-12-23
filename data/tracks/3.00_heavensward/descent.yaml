@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 7 (3.0 - 06).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: The Dusk Vigil
+#   notes: Not to be confused with "Descent" from SHB
+#   motifs used: Heavensward (0:14)
+title: Descent
+composers: [Masayoshi Soken]
+arrangers: [Ryo Takahashi]
+order: 6
+duration: "4:56"
+albums:
+    - albumSlug: heavensward
+      track: 6

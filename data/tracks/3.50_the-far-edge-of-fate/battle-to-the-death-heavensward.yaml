@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 107 (3.5 - 42).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Trial
+#   usage: The Warring Triad
+#   notes: Phase 1
+#   motifs used: Battle to the Death - Final Fantasy VI
+title: Battle to the Death - Heavensward
+composers: [Nobuo Uematsu]
+arrangers: [Masayoshi Soken]
+order: 2
+duration: "6:08"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 42

@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 39 (3.0 - 38).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Idyllshire, The Dravanian Hinterlands (day)
+#   motifs originating here: Idyllshire (0:00)
+title: Paradise Found
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 38
+duration: "3:58"
+albums:
+    - albumSlug: heavensward
+      track: 38

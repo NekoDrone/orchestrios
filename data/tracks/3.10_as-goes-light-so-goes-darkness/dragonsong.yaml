@@ -1,0 +1,18 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 57 (3.1 - 55).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Special/Trial
+#   usage: Credits, The Final Steps of Faith
+#   motifs originating here: Dragonsong (0:00)
+#   concert: Vol. 1, 2, 3
+#   remix: Journeys (Piano)
+title: Dragonsong
+composers: [Nobuo Uematsu]
+arrangers: [Tsutomu Narita]
+lyricists: [Michael-Christopher Koji Fox]
+performers: [Susan Calloway]
+order: 13
+duration: "5:43"
+albums:
+    - albumSlug: heavensward
+      track: 55

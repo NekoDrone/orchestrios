@@ -1,0 +1,19 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 55 (3.1 - 53).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Trial
+#   usage: The Singularity Reactor
+#   notes: Thordan Phase 2 in EX, both in Normal
+#   motifs originating here: King Thordan
+#   motifs used: Ishgard (0:00) (1:28), Ominous Prognisticks (1:04)
+#   orchestral: Vol. 1
+#   concert: Vol 1, 2, 3
+#   remix: The Primals
+title: Heroes
+composers: [Masayoshi Soken]
+arrangers: [Kenichi Kuroda]
+order: 11
+duration: "3:49"
+albums:
+    - albumSlug: heavensward
+      track: 53

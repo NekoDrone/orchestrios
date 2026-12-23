@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 27 (3.0 - 26).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: The Aery
+#   motifs originating here: The Churning Mists (0:00)
+title: Roar of the Wyrm
+composers: [Masayoshi Soken]
+arrangers: [Ken Ito]
+order: 26
+duration: "4:29"
+albums:
+    - albumSlug: heavensward
+      track: 26

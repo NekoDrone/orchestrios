@@ -1,0 +1,16 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 79 (3.3 - 16).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Trial
+#   usage: The Final Steps of Faith
+#   notes: Phase 3
+#   motifs used: Ishgard (0:00)
+title: Revenge of the Horde
+composers: [Masayoshi Soken]
+arrangers: [Yoshitaka Suzuki]
+lyricists: [Michael-Christopher Koji Fox]
+order: 3
+duration: "3:35"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 16

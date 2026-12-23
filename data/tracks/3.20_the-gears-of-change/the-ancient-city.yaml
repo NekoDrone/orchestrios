@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 71 (3.2 - 09).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: The Lost City of Amdapor (Hard)
+#   motifs used: Scars of Battle (0:27)
+title: The Ancient City
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 9
+duration: "4:38"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 9

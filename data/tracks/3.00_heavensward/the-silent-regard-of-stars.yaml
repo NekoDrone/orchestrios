@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 43 (3.0 - 42).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: The Dravanian Hinterlands (night)
+#   motifs originating here: The Dravanian Hinterlands (0:00)
+title: The Silent Regard of Stars
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 42
+duration: "3:33"
+albums:
+    - albumSlug: heavensward
+      track: 42

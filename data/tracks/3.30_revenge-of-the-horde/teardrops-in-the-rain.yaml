@@ -1,0 +1,16 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 82 (3.3 - 19).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Raid
+#   usage: The Shadow of Mhach - The Weeping City of Mhach
+#   notes: Ambient
+#   motifs originating here: The Weeping City of Mhach (0:00)
+#   motifs used: Battle 1 - Final Fantasy IX (0:10)
+title: Teardrops in the Rain
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 5
+duration: "4:47"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 19

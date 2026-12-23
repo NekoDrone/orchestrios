@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 97 (3.5 - 32).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Xelphatol
+#   motifs used: Flightless Wings (0:00)
+title: Grounded
+composers: [Nobuo Uematsu]
+arrangers: [Yukiko Takada]
+order: 4
+duration: "4:52"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 33

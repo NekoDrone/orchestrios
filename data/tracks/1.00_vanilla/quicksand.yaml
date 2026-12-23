@@ -12,6 +12,8 @@ duration: "4:37"
 albums:
     - albumSlug: before-meteor
       track: 18
+    - albumSlug: the-far-edge-of-fate
+      track: 46
 playsIn:
     - activitySlug: thanalan
       note: Battle (1.0)

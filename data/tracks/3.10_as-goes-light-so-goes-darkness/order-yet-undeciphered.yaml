@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 51 (3.1 - 49).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Azys Lla
+#   motifs originating here: The Allag (0:00)
+title: Order Yet Undeciphered
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 7
+duration: "11:02"
+albums:
+    - albumSlug: heavensward
+      track: 49

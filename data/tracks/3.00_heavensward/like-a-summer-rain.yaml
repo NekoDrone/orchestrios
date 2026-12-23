@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 15 (3.0 - 14).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Neverreap
+#   motifs used: The Sea of Clouds (0:00)
+title: Like a Summer Rain
+composers: [Masayoshi Soken]
+arrangers: [Ken Ito]
+order: 14
+duration: "5:51"
+albums:
+    - albumSlug: heavensward
+      track: 14

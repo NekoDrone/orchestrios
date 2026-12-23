@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 102 (3.4 - 34).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Raid
+#   usage: Alexander - The Soul of the Creator
+#   notes: Temporal Stasis
+title: Stasis Loop
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 9
+duration: "1:28"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 38

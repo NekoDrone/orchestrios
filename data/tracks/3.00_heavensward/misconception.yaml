@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 37 (3.0 - 36).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   notes: Revelations
+#   motifs used: Dragonsong (0:00)
+title: Misconception
+composers: [Nobuo Uematsu]
+arrangers: [Ken Ito, Masayoshi Soken]
+order: 36
+duration: "4:57"
+albums:
+    - albumSlug: heavensward
+      track: 36

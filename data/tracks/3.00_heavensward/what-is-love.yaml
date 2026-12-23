@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 26 (3.0 - 25).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Moogles of Moghome
+#   motifs used: Good King Moggle Mog XII (0:00)
+title: What is Love?
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 25
+duration: "1:15"
+albums:
+    - albumSlug: heavensward
+      track: 25

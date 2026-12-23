@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 98 (3.4 - 32).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: The Great Gubal Library (Hard)
+#   motifs used: Ink Long Dry (0:00)
+title: Bibliophobia
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 5
+duration: "4:51"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 34

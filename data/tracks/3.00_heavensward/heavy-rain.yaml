@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 34 (3.0 - 33).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Tribe
+#   usage: Vundu areas, The Sea of Clouds
+#   motifs used: Zundu (0:00)
+title: Heavy Rain
+composers: [Yukiko Takada]
+arrangers: [Masayoshi Soken]
+order: 33
+duration: "2:40"
+albums:
+    - albumSlug: heavensward
+      track: 33

@@ -1,0 +1,16 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 83 (3.3 - 20).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Raid
+#   usage: The Shadow of Mhach - The Weeping City of Mhach
+#   notes: Battle
+#   motifs originating here: The Weeping City of Mhach (0:00)
+#   motifs used: Battle 1 - Final Fantasy IX (0:01)
+title: Torrent
+composers: [Masayoshi Soken]
+arrangers: [Ken Ito]
+order: 6
+duration: "4:34"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 20

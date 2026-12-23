@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 86 (3.3 - 23).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Palace of the Dead
+#   notes: Ambient
+title: The Merry Wanderer Waltz
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 9
+duration: "3:36"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 23

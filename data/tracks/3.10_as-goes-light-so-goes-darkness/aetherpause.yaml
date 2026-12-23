@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 47 (3.1 - 45).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Alliance Raid
+#   usage: The Shadow of Mhach - The Void Ark
+#   notes: Ambient
+#   motifs originating here: The Void Ark (0:00)
+title: Aetherpause
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 3
+duration: "3:41"
+albums:
+    - albumSlug: heavensward
+      track: 45

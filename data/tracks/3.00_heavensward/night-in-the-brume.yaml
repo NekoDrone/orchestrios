@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 33 (3.0 - 32).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Foundation, Ishgard (night)
+#   motifs originating here: Ishgard (0:00)
+#   remix: Duality (Piano)
+title: Night in the Brume
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada, Masayoshi Soken]
+order: 32
+duration: "10:13"
+albums:
+    - albumSlug: heavensward
+      track: 32

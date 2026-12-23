@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 42 (3.0 - 41).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Idyllshire, The Dravanian Hinterlands (night)
+#   motifs originating here: Idyllshire (0:00)
+title: Homestead
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 41
+duration: "2:52"
+albums:
+    - albumSlug: heavensward
+      track: 41

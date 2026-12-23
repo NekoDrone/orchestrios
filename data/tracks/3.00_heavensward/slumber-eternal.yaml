@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 24 (3.0 - 23).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Sohm Al
+#   motifs used: The Dravanian Forelands (0:29)
+title: Slumber Eternal
+composers: [Masayoshi Soken]
+arrangers: [Ken Ito]
+order: 23
+duration: "5:44"
+albums:
+    - albumSlug: heavensward
+      track: 23

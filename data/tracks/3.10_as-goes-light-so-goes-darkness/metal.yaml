@@ -1,0 +1,20 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 60 (3.1 - 58).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Raid
+#   usage: Alexander
+#   notes: The Manipulator
+#   motifs originating here: Metal (0:17)
+#   remix: Journeys (Band)
+#   the primals: The Primals
+#   the primals live: Zepp Tour 2018 -Trial By Shadow-, Live in Japan - Beyond the Shadow
+title: Metal
+composers: [Masayoshi Soken]
+arrangers: [Yoshitaka Suzuki, Masayoshi Soken]
+lyricists: [Michael-Christopher Koji Fox]
+performers: [Michael-Christopher Koji Fox]
+order: 16
+duration: "5:30"
+albums:
+    - albumSlug: heavensward
+      track: 58

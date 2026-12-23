@@ -1,0 +1,17 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 20 (3.0 - 19).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: The Dravanian Forelands (day)
+#   motifs originating here: The Dravanian Forelands (0:00)
+#   orchestral: Vol. 1
+#   concert: Vol. 1
+#   remix: Duality (Piano)
+title: Painted Foothills
+composers: [Masayoshi Soken]
+arrangers: [Kenichi Kuroda]
+order: 19
+duration: "5:29"
+albums:
+    - albumSlug: heavensward
+      track: 19

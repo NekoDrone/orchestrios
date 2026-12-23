@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 32 (3.0 - 31).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Charibert, The Vault
+#   notes: The Heaven's Ward
+#   motifs used: Dragonsong (0:30)
+title: The Heavens' Ward
+composers: [Masayoshi Soken]
+arrangers: [Kenichi Kuroda]
+order: 31
+duration: "3:14"
+albums:
+    - albumSlug: heavensward
+      track: 31

@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 114 (3.5 - 49).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Baelsar's Wall
+#   motifs used: Gridania (0:19), Serenity (1:29)
+title: Another Brick
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 8
+duration: "3:59"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 49

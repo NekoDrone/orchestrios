@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 36 (3.0 - 35).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Trial
+#   usage: The Limitless Blue
+#   notes: Bismarck Phase 2
+title: Woe that Is Madness
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 35
+duration: "5:07"
+albums:
+    - albumSlug: heavensward
+      track: 35

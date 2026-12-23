@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 64 (3.2 - 02).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: The Antitower
+#   notes: Used in Endwalker
+#   motifs used: The Dravanian Hinterlands (0:23), Idyllshire (1:06)
+title: Down the Up Staircase
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 2
+duration: "4:29"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 2

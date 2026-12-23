@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 18 (3.0 - 17).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Preparation
+#   motifs used: Heroes (0:00), Ominous Prognisticks (1:02)
+title: For the Sky
+composers: [Masayoshi Soken]
+arrangers: [Ken Ito]
+order: 17
+duration: "4:17"
+albums:
+    - albumSlug: heavensward
+      track: 17

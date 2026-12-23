@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 35 (3.0 - 34).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Trial
+#   usage: The Limitless Blue
+#   notes: Bismarck Phase 1
+title: Limitless Blue
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 34
+duration: "3:37"
+albums:
+    - albumSlug: heavensward
+      track: 34

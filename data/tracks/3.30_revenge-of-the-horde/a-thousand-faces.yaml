@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 84 (3.3 - 21).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Raid
+#   usage: The Shadow of Mhach - The Weeping City of Mhach
+#   notes: Black Hole phase, Ozma
+#   motifs used: The Void Ark (0:00)
+title: A Thousand Faces
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 7
+duration: "1:27"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 21

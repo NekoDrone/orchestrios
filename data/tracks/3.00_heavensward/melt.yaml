@@ -1,0 +1,13 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 6 (3.0 - 05).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Battle
+title: Melt
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 5
+duration: "3:16"
+albums:
+    - albumSlug: heavensward
+      track: 5

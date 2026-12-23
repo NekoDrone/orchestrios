@@ -12,6 +12,8 @@ duration: "5:29"
 albums:
     - albumSlug: before-meteor
       track: 4
+    - albumSlug: the-far-edge-of-fate
+      track: 18
 playsIn:
     - activitySlug: the-parrock
     - activitySlug: la-noscea

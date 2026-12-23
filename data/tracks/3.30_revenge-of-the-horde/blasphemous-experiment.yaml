@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 92 (3.3 - 29).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Palace of the Dead
+#   notes: Nybeth Obdilord, 100
+#   motifs used: Blasphemous Experiment - Tactics Ogre: Let Us Cling Together
+title: Blasphemous Experiment
+composers: [Hitoshi Sakimoto]
+arrangers: [Masaharu Iwata]
+order: 12
+duration: "2:31"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 29

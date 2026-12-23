@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 40 (3.0 - 39).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Matoya's Cave, The Dravanian Hinterlands
+#   motifs used: Matoya's Theme - Final Fantasy (0:00)
+#   the primals live: Live in Japan - Beyond the Shadow - Main Theme～Matoya's Cave Medley
+title: The Mushroomery
+composers: [Nobuo Uematsu]
+arrangers: [Yukiko Takada, Masayoshi Soken]
+order: 39
+duration: "2:55"
+albums:
+    - albumSlug: heavensward
+      track: 39

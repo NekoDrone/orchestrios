@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 9 (3.0 - 08).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Coerthas Western Highlands (night)
+#   motifs used: Heavensward (0:00) (0:29)
+title: Black and White
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 8
+duration: "2:28"
+albums:
+    - albumSlug: heavensward
+      track: 8

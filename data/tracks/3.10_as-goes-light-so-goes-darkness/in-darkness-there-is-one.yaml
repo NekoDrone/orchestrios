@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 48 (3.1 - 46).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Alliance Raid
+#   usage: The Shadow of Mhach - The Void Ark
+#   notes: Battle
+#   motifs originating here: The Void Ark (0:00)
+title: In Darkness, There Is One
+composers: [Masayoshi Soken]
+arrangers: [Kenichi Kuroda]
+order: 4
+duration: "5:04"
+albums:
+    - albumSlug: heavensward
+      track: 46

@@ -1,0 +1,13 @@
+# Imported from .import/orchestrios_hw_import.csv line 67 (3.2 - 05).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Tribe
+#   usage: Vath, Loth ast Vath, The Dravanian Forelands
+title: Piece of Mind
+composers: [Yukiko Takada]
+arrangers: [Yukiko Takada]
+order: 5
+duration: "2:53"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 5

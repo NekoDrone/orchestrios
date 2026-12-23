@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 4 (3.0 - 03).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Foundation, Ishgard (day)
+#   motifs originating here: Ishgard (0:00)
+title: Solid
+composers: [Masayoshi Soken]
+arrangers: [Yoshitaka Suzuki, Masayoshi Soken]
+order: 3
+duration: "13:21"
+albums:
+    - albumSlug: heavensward
+      track: 3

@@ -1,0 +1,13 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 68 (3.2 - 06).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Tribe
+#   usage: Vath quests
+title: No Sound, No Scutter
+composers: [Yukiko Takada]
+arrangers: [Yukiko Takada]
+order: 6
+duration: "2:22"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 6

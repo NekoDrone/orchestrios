@@ -12,6 +12,8 @@ duration: "3:32"
 albums:
     - albumSlug: before-meteor
       track: 11
+    - albumSlug: the-far-edge-of-fate
+      track: 24
 playsIn:
     - activitySlug: palace-of-the-dead
     - activitySlug: the-black-shroud

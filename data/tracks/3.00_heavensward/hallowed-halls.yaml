@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 31 (3.0 - 30).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: The Vault
+#   motifs used: Ishgard (0:00)
+title: Hallowed Halls
+composers: [Masayoshi Soken]
+arrangers: [Kenichi Kuroda]
+order: 30
+duration: "2:49"
+albums:
+    - albumSlug: heavensward
+      track: 30

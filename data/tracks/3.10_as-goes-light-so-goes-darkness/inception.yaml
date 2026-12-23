@@ -1,0 +1,13 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 56 (3.1 - 54).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Arrival in Ishgard
+title: Inception
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 12
+duration: "1:06"
+albums:
+    - albumSlug: heavensward
+      track: 54

@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 75 (3.3 - 12).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Sohr Khai
+#   motifs used: The Churning Mists (0:00)
+title: Apologies
+composers: [Masayoshi Soken]
+arrangers: [Ken Ito]
+order: 1
+duration: "4:10"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 12

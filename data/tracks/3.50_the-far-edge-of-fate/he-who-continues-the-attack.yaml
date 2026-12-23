@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 106 (3.5 - 41).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Trial
+#   usage: Regula van Hydrus, The Warring Triad
+#   notes: Alexander whirring sounds
+#   motifs used: The Allag (0:28)
+title: He who Continues the Attack
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 1
+duration: "6:55"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 41

@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 65 (3.2 - 03).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Calcabrina, The Antitower
+#   motifs used: Dancing Calcobrena - Final Fantasy IV
+title: Dancing Calcabrina
+composers: [Nobuo Uematsu]
+arrangers: [Masayoshi Soken]
+order: 3
+duration: "2:18"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 3

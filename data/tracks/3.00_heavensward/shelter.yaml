@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 12 (3.0 - 11).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: Camp Cloudtop, The Sea of Clouds
+#   motifs used: Ominous Prognisticks (0:08)
+title: Shelter
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 11
+duration: "1:07"
+albums:
+    - albumSlug: heavensward
+      track: 11

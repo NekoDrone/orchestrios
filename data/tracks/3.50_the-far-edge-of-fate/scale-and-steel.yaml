@@ -1,0 +1,17 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 115 (3.5 - 50).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Shinryu fighting Omega in MSQ "Fly Free, My Pretty"
+#   notes: Used in Stormblood, The Royal Menagerie phase 1
+#   motifs used: The Allag (0:50) (1:58), Prelude (1:58)
+#   concert: Vol. 2
+title: Scale and Steel
+composers: [Masayoshi Soken]
+arrangers: [Sachiko Miyano]
+performers: [SHANGRI-LA Inc.]
+order: 9
+duration: "4:25"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 50

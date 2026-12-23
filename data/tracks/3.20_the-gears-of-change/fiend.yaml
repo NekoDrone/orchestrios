@@ -1,0 +1,19 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 63 (3.2 - 01).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Trial
+#   usage: Containment Bay S1T7
+#   notes: Sephirot Final Phase
+#   remix: Duality (Band), Pulse Vol. 2
+#   the primals: The Primals
+#   the primals live: Live in Japan - Beyond the Shadow
+title: Fiend
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+lyricists: [Michael-Christopher Koji Fox]
+performers: [Dan Inoue, Michael-Christopher Koji Fox, Masayoshi Soken]
+order: 1
+duration: "8:16"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 1

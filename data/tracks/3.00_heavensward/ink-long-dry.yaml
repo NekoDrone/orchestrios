@@ -1,0 +1,16 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 41 (3.0 - 40).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: The Great Gubal Library
+#   notes: Replaced "The Great Gubal Library" from Before the Fall
+#   motifs used: Similar to The Dragon's Dirge
+#   remix: Journeys (Piano)
+title: Ink Long Dry
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 40
+duration: "5:34"
+albums:
+    - albumSlug: heavensward
+      track: 40

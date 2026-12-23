@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 70 (3.2 - 08).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: PVP
+#   usage: The Feast
+#   motifs used: Hard to Miss (0:49)
+title: Starved
+composers: [Masayoshi Soken]
+arrangers: [GUNN]
+order: 8
+duration: "6:19"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 8

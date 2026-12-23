@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 10 (3.0 - 09).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Area
+#   usage: The Pillars, Ishgard (night)
+#   motifs originating here: Ishgard (0:00)
+title: Nobility Sleeps
+composers: [Masayoshi Soken]
+arrangers: [Yoshitaka Suzuki]
+order: 9
+duration: "10:30"
+albums:
+    - albumSlug: heavensward
+      track: 9

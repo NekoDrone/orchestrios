@@ -11,3 +11,5 @@ duration: "4:38"
 albums:
     - albumSlug: before-meteor
       track: 37
+    - albumSlug: the-far-edge-of-fate
+      track: 11

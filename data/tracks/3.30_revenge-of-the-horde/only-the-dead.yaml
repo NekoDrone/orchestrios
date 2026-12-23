@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 80 (3.3 - 17).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: MSQ "Litany of Peace"
+#   motifs used: Remix of "Night in the Brume", Ishgard
+title: Only the Dead
+composers: [Masayoshi Soken]
+arrangers: [Masayoshi Soken]
+order: 4
+duration: "1:15"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 17

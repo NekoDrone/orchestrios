@@ -1,0 +1,14 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 50 (3.1 - 48).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Cutscene
+#   usage: Preparation
+#   motifs used: Ishgard (0:25), Ominous Prognisticks (1:11) (1:45)
+title: Stone and Steel
+composers: [Masayoshi Soken]
+arrangers: [Yoshitaka Suzuki]
+order: 6
+duration: "4:38"
+albums:
+    - albumSlug: heavensward
+      track: 48

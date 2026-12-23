@@ -1,0 +1,16 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 110 (3.5 - 45).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Alliance Raid
+#   usage: The Shadow of Mhach - Dun Scaith
+#   notes: Ambient
+#   motifs originating here: Dun Scaith
+#   motifs used: Mor Dhona (1:35), The Weeping City of Mhach (0:00)
+title: Shadow of the Body
+composers: [Masayoshi Soken]
+arrangers: [Yukiko Takada]
+order: 5
+duration: "5:15"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 45

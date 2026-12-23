@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 90 (3.3 - 27).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Palace of the Dead
+#   notes: Ambient, 97-100
+#   motifs used: Fog of Phantom - Tactics Ogre: Let Us Cling Together
+title: Fog of Phantom
+composers: [Masaharu Iwata]
+arrangers: [Yoshimi Kudo]
+order: 10
+duration: "4:42"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 27

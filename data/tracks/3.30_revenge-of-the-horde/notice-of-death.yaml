@@ -1,0 +1,15 @@
+# Imported from home/serenity/Downloads/orchestrios_hw_import.csv line 91 (3.3 - 28).
+# Sheet notes below are unverified (motifs especially) — tidy, then
+# delete this header.
+#   type: Dungeon
+#   usage: Palace of the Dead
+#   notes: Cutscenes with Nybeth Obdilord
+#   motifs used: Notice of Death - Tactics Ogre: Let Us Cling Together
+title: Notice of Death
+composers: [Masaharu Iwata]
+arrangers: [Azusa Chiba]
+order: 11
+duration: "2:41"
+albums:
+    - albumSlug: the-far-edge-of-fate
+      track: 28
