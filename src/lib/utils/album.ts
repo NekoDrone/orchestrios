@@ -5,7 +5,16 @@
 const ALBUMS_WITH_COVER: ReadonlySet<string> = new Set([
     "a-realm-reborn",
     "before-meteor",
-    "before-the-fall"
+    "before-the-fall",
+    "heavensward",
+    "stormblood",
+    "shadowbringers",
+    "death-unto-dawn",
+    "endwalker",
+    "growing-light",
+    "dawntrail",
+    "trail-to-the-heavens",
+    "the-far-edge-of-fate"
 ]);
 
 /** The album's cover art, or `undefined` when it has none yet. */
