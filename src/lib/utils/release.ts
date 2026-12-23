@@ -21,7 +21,13 @@ const RELEASES_WITH_LOGO: ReadonlySet<string> = new Set([
     "2.20_through-the-maelstrom",
     "2.30_defenders-of-eorzea",
     "2.40_dreams-of-ice",
-    "2.50_before-the-fall"
+    "2.50_before-the-fall",
+    "3.00_heavensward",
+    "3.10_as-goes-light-so-goes-darkness",
+    "3.20_the-gears-of-change",
+    "3.30_revenge-of-the-horde",
+    "3.40_soul-surrender",
+    "3.50_the-far-edge-of-fate"
 ]);
 
 export const releaseLogo = (

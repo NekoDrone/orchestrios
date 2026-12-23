@@ -36,22 +36,22 @@
   name: As Goes Light, So Goes Darkness
   year: 2015
   shorthand: HW1
-# - slug: 3.20_the-gears-of-change
-#   name: The Gears of Change
-#   year: 2016
-#   shorthand: HW2
+- slug: 3.20_the-gears-of-change
+  name: The Gears of Change
+  year: 2016
+  shorthand: HW2
 - slug: 3.30_revenge-of-the-horde
   name: Revenge of the Horde
   year: 2016
   shorthand: HW3
-# - slug: 3.40_soul-surrender
-#   name: Soul Surrender
-#   year: 2016
-#   shorthand: HW4
-# - slug: 3.50_the-far-edge-of-fate
-#   name: The Far Edge of Fate
-#   year: 2017
-#   shorthand: HW5
+- slug: 3.40_soul-surrender
+  name: Soul Surrender
+  year: 2016
+  shorthand: HW4
+- slug: 3.50_the-far-edge-of-fate
+  name: The Far Edge of Fate
+  year: 2017
+  shorthand: HW5
 # - slug: 4.00_stormblood
 #   name: Stormblood
 #   year: 2017
