@@ -14,9 +14,11 @@
  * The schema this emits against lives in `/src/lib/types/data/track.ts` — if
  * the two disagree, that wins.
  *
- * Sheets differ slightly: some number tracks `2.0 - 01` (patch included),
- * others plain `1`. For the latter, pass `--release <slug>` to say which
- * release they belong to. Columns a sheet doesn't have are treated as empty.
+ * Sheets differ slightly. The track number lives in `Track Number`,
+ * `Patch + Track` or `No.`, and is either `2.0 - 01` (patch included) or a
+ * plain `1`. A plain number takes its patch from a `Patch` column if the sheet
+ * has one; otherwise pass `--release <slug>` to say which release it belongs
+ * to. Columns a sheet doesn't have are treated as empty.
  *
  * Usage: pnpm data:tracks:import <csv> [--release <slug>] [--dry-run] [--force]
  */
@@ -119,8 +121,11 @@ const list = (s) => clean(s).split(",").map(clean).filter(Boolean);
 /** `2.0 - 01` → { major, minor, number }; tolerates stray spaces. */
 const TRACK_NUMBER = /^(\d+)\.(\d+)\s*-\s*(\d+)$/;
 
-/** A bare `12`, for sheets that leave the patch out — needs `--release`. */
+/** A bare `12`, for sheets that keep the patch elsewhere, or leave it out. */
 const PLAIN_TRACK_NUMBER = /^\d+$/;
+
+/** A `Patch` column cell, e.g. `6.0` or `6.11`. */
+const PATCH = /^(\d+)\.(\d+)$/;
 
 /** `05:11` → `5:11`, matching how timestamps are written elsewhere. */
 const DURATION = /^(\d+):(\d{2})$/;
@@ -138,7 +143,8 @@ const claimed = new Map(); // slug → line, for collisions within this CSV
 const counts = { written: 0, kept: 0, skipped: 0 };
 
 for (const { line, fields: f } of records) {
-    const number = clean(f["Track Number"]);
+    const number = clean(f["Track Number"] ?? f["Patch + Track"] ?? f["No."]);
+    const patch = clean(f["Patch"]);
     const title = clean(f["Track Name"]).replace(/^"(.*)"$/, "$1");
 
     // Section dividers like `2.1 - 000 A Realm Awoken` have no title.
@@ -161,14 +167,23 @@ for (const { line, fields: f } of records) {
             continue;
         }
     } else if (PLAIN_TRACK_NUMBER.test(number)) {
-        if (!releaseOverride) {
+        order = number;
+        const patchMatch = patch.match(PATCH);
+        if (releaseOverride) {
+            release = releaseOverride;
+        } else if (patchMatch) {
+            const [, major, minor] = patchMatch;
+            release = releaseFor(major, minor);
+            if (!release) {
+                skip(`no release in releases.yaml for patch ${patch}`);
+                continue;
+            }
+        } else {
             skip(
-                `track number "${number}" has no patch — pass --release <slug>`
+                `track number "${number}" has no usable patch ("${patch}") — pass --release <slug>`
             );
             continue;
         }
-        order = number;
-        release = releaseOverride;
     } else {
         skip(`no usable track number ("${number}")`);
         continue;
@@ -224,7 +239,7 @@ for (const { line, fields: f } of records) {
     ].filter(([, value]) => value);
 
     const banner = [
-        `Imported from ${source} line ${line} (${number}).`,
+        `Imported from ${source} line ${line} (${patch ? `${patch} - ${number}` : number}).`,
         ...(sheet.length
             ? [
                   "Sheet notes below are unverified (motifs especially) — tidy, then",
