@@ -11,3 +11,7 @@ duration: "4:12"
 albums:
     - albumSlug: a-realm-reborn
       track: 9
+motifs:
+    - motifSlug: hard-to-miss
+      origin: true
+      at: ["0:23-0:47", "1:11-1:35", "1:59-2:23", "2:47-3:11", "3:34-3:58"]

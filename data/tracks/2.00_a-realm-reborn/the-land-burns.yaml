@@ -25,3 +25,7 @@ playsIn:
       note: Battle
     - activitySlug: northern-thanalan
       note: Battle
+motifs:
+    - motifSlug: the-land
+      origin: true
+      at: ["0:00-0:12"]

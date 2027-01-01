@@ -6,19 +6,19 @@ This is just a simple todo list for tracks and motifs that I know I need to add,
 
 How far through each release's tracks (by `order`) I've listened.
 
-- [ ] **Before Meteor (1.0)** 83/104. Next up: _Quick as Silver, Hard as Stone_ (84).
-- [ ] **A Realm Reborn (2.0)** 5/97
+- [x] **Before Meteor (1.0)** 104/104. Motif-complete; activities pass still to come.
+- [ ] **A Realm Reborn (2.0)** 9/97. Next up: _Sultana Dreaming_ (10).
 
 ## 1.0 Motifs
 
 Mostly weird and rarely reused in the rest of XIV, so low priority. These motifs all exist already; they just need their origin stamped.
 
-- [ ] **Kobolds** — origin: _Quick as Silver, Hard as Stone_
-- [ ] **Ixal** — origin: _Flightless Wings_
-- [ ] **Relics** — origin: _Relics_
-- [ ] **Manderville** — origin: _Agent of Inquiry_. Only relevant in 6.5 (Manderville relic weapons, Endwalker).
-- [ ] **To the Fore** — origin: _To the Fore_. Only relevant from 5.0's _Paradisaical Predicaments_.
-- [ ] **Garuda** — origin: _Fallen Angel_
+- [x] **Kobolds** — origin: _Quick as Silver, Hard as Stone_
+- [x] **Ixal** — origin: _Flightless Wings_
+- [x] **Relics** — origin: _Relics_
+- [x] **Manderville** — origin: _Agent of Inquiry_. Only relevant in 6.5 (Manderville relic weapons, Endwalker).
+- [x] **To the Fore** — origin: _To the Fore_. Only relevant from 5.0's _Paradisaical Predicaments_.
+- [x] **Garuda** — origin: _Fallen Angel_
 - [ ] **Twilight over Thanalan** — origin already stamped. Stamp its 6.5 reappearance once 6.5 tracks are added.
 
 ## 2.0 Motifs
@@ -77,13 +77,13 @@ These motifs exist, but no track is marked as their origin yet. Origins come fro
 
 ## Other Motifs Without an Origin
 
-Already created, but not stamped on any track yet: **A Fell Air**, **Amdapor Keep**, **Bahamut**, **Crystal Tower**, **Labyrinth of the Ancients**, **Leviathan**, **Lost City of Amdapor**, **Mor Dhona**, **Pharos Sirius**, **Qarn**, **Ramuh**, **Sastasha**, **Shiva I**, **Shiva II**, **Shiva III**, **Sylph**, **Syrcus**, **The Land**, **Titan**, **Ultima**, **Voidsent**, **World of Darkness**.
+Already created, but not stamped on any track yet: **A Fell Air**, **Amdapor Keep**, **Bahamut**, **Crystal Tower**, **Labyrinth of the Ancients**, **Leviathan**, **Lost City of Amdapor**, **Mor Dhona**, **Pharos Sirius**, **Qarn**, **Ramuh**, **Sastasha**, **Shiva I**, **Shiva II**, **Shiva III**, **Sylph**, **Syrcus**, **Titan**, **Ultima**, **Voidsent**, **World of Darkness**.
 
 ## FF Staple Motifs
 
 Series-wide motifs. Already added: **Chocobo**, **Main Theme**, **Prelude**, **Victory**.
 
-- [ ] **Moogles** — for XIV, origin set to _Seven Jesters_
+- [x] **Moogles** — for XIV, origin set to _Seven Jesters_
 
 ## Docs
 

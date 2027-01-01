@@ -12,3 +12,7 @@ duration: "1:07"
 albums:
     - albumSlug: a-realm-reborn
       track: 7
+motifs:
+    - motifSlug: gift-of-life
+      origin: true
+      at: ["0:00-0:08"]
