@@ -7,3 +7,7 @@ duration: "1:57"
 albums:
     - albumSlug: before-meteor
       track: 93
+motifs:
+    - motifSlug: relics
+      origin: true
+      at: ["0:15-1:19", "1:36-1:57"]

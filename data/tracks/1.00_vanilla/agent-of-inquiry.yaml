@@ -14,3 +14,7 @@ albums:
       track: 95
     - albumSlug: a-realm-reborn
       track: 50
+motifs:
+    - motifSlug: manderville
+      origin: true
+      at: ["0:00-0:15", "1:14-1:29", "2:27-2:42"]

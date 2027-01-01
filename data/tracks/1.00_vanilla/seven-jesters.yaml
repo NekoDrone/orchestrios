@@ -13,3 +13,7 @@ duration: "3:02"
 albums:
     - albumSlug: before-meteor
       track: 89
+motifs:
+    - motifSlug: moogles
+      origin: true
+      at: ["0:34-0:55", "1:52-2:10"]

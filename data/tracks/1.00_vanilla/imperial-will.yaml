@@ -17,4 +17,4 @@ albums:
 motifs:
     - motifSlug: garlean-empire
       origin: true
-      at: ["0:00"]
+      at: ["0:00-0:25", "2:13-2:38", "4:27-4:52"]

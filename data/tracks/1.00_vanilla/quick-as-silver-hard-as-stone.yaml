@@ -14,3 +14,7 @@ albums:
       track: 84
     - albumSlug: a-realm-reborn
       track: 62
+motifs:
+    - motifSlug: kobolds
+      origin: true
+      at: ["0:13-0:36", "2:01-2:48", "3:25-3:48"]

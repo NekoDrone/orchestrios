@@ -13,3 +13,6 @@ albums:
       track: 92
     - albumSlug: a-realm-reborn
       track: 95
+motifs:
+    - motifSlug: relics
+      at: ["0:14-0:38", "1:04-1:28", "1:41-2:05", "2:31-2:55", "3:08-3:19"]

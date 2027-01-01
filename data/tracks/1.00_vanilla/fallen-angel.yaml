@@ -17,3 +17,7 @@ albums:
       track: 101
     - albumSlug: a-realm-reborn
       track: 82
+motifs:
+    - motifSlug: garuda
+      origin: true
+      at: ["0:34-1:02", "2:01-2:29", "3:39-4:07", "5:08-5:33", "6:44-7:08"]

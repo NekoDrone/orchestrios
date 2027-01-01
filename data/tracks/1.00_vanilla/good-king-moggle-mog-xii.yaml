@@ -17,3 +17,6 @@ albums:
       track: 90
     - albumSlug: a-realm-reborn
       track: 90
+motifs:
+    - motifSlug: moogles
+      at: ["0:03-0:24", "1:14-1:39", "2:39-3:01", "3:52-4:16", "5:17-5:37"]
